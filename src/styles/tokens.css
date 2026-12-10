@@ -1,0 +1,146 @@
+/* ============================================================================
+ * Baseline Design System Tokens — Single Source of Truth
+ * Dark mode default, refined light mode parity, single Cobalt accent,
+ * gain/loss strictly reserved for returns, purposeful blur, 60fps motion.
+ * ========================================================================== */
+
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Surfaces (near-black, warm/cool neutral greys, subtle layering) */
+  --bg-canvas: #0b0c0e;
+  --bg-surface: #121418;
+  --bg-elevated: #181b20;
+  --bg-subtle: #1f2329;
+  --bg-glass: rgba(18, 20, 24, 0.78);
+  --bg-glass-strong: rgba(24, 27, 32, 0.88);
+
+  /* Text hierarchy (WCAG AA contrast on #0B0C0E & #121418) */
+  --text-primary: #f4f5f7;
+  --text-secondary: #a1a7b3;
+  --text-muted: #707784;
+
+  /* Hairline borders */
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.16);
+
+  /* Single restrained primary accent (Calm Cobalt) */
+  --accent-primary: #3b82f6;
+  --accent-hover: #60a5fa;
+  --accent-soft: rgba(59, 130, 246, 0.14);
+  --accent-contrast: #ffffff;
+
+  /* Gain / Loss (strictly paired with +/- signs and arrows) */
+  --gain-text: #34d399;
+  --gain-soft: rgba(52, 211, 153, 0.12);
+  --loss-text: #f87171;
+  --loss-soft: rgba(248, 113, 113, 0.12);
+  --warning-text: #fbbf24;
+  --warning-soft: rgba(251, 191, 36, 0.12);
+
+  /* Shadows */
+  --shadow-surface: 0 1px 2px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(255, 255, 255, 0.03);
+  --shadow-floating: 0 20px 48px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.08);
+
+  /* Skeleton shimmer */
+  --skeleton-base: #171a1f;
+  --skeleton-highlight: #232830;
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+
+  /* Surfaces (quiet alabaster, pure paper cards, soft neutral depth) */
+  --bg-canvas: #f8f9fb;
+  --bg-surface: #ffffff;
+  --bg-elevated: #f2f4f7;
+  --bg-subtle: #e9ecf2;
+  --bg-glass: rgba(255, 255, 255, 0.82);
+  --bg-glass-strong: rgba(255, 255, 255, 0.92);
+
+  /* Text hierarchy (WCAG AA contrast) */
+  --text-primary: #111318;
+  --text-secondary: #4e5664;
+  --text-muted: #6c7585;
+
+  /* Hairline borders */
+  --border-subtle: rgba(17, 19, 24, 0.08);
+  --border-strong: rgba(17, 19, 24, 0.16);
+
+  /* Single restrained primary accent */
+  --accent-primary: #2563eb;
+  --accent-hover: #1d4ed8;
+  --accent-soft: rgba(37, 99, 235, 0.1);
+  --accent-contrast: #ffffff;
+
+  /* Gain / Loss */
+  --gain-text: #059669;
+  --gain-soft: rgba(5, 150, 105, 0.1);
+  --loss-text: #dc2626;
+  --loss-soft: rgba(220, 38, 38, 0.1);
+  --warning-text: #b45309;
+  --warning-soft: rgba(180, 83, 9, 0.1);
+
+  /* Shadows */
+  --shadow-surface: 0 1px 2px rgba(17, 19, 24, 0.05), 0 0 0 1px rgba(17, 19, 24, 0.05);
+  --shadow-floating: 0 20px 44px rgba(17, 19, 24, 0.14), 0 0 0 1px rgba(17, 19, 24, 0.07);
+
+  /* Skeleton shimmer */
+  --skeleton-base: #ebeef3;
+  --skeleton-highlight: #f5f7fa;
+}
+
+:root {
+  /* Spacing rhythm */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+
+  /* Radii */
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.25rem;
+
+  /* Blur levels (used intentionally on nav, modals, drawers, tooltips) */
+  --blur-glass: 14px;
+  --blur-modal: 20px;
+
+  /* Motion durations & physical spring easings */
+  --motion-fast: 180ms;
+  --motion-base: 280ms;
+  --motion-slow: 460ms;
+  --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Temporary Accent Color Presets (live-switchable in header) */
+[data-accent="emerald"] {
+  --accent-primary: #10b981;
+  --accent-hover: #34d399;
+  --accent-soft: rgba(16, 185, 129, 0.14);
+}
+
+[data-accent="amber"] {
+  --accent-primary: #f59e0b;
+  --accent-hover: #fbbf24;
+  --accent-soft: rgba(245, 158, 11, 0.14);
+}
+
+[data-accent="violet"] {
+  --accent-primary: #8b5cf6;
+  --accent-hover: #a78bfa;
+  --accent-soft: rgba(139, 92, 246, 0.14);
+}
+
+[data-accent="rose"] {
+  --accent-primary: #f43f5e;
+  --accent-hover: #fb7185;
+  --accent-soft: rgba(244, 63, 94, 0.14);
+}

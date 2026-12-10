@@ -1,0 +1,130 @@
+@import "../styles/tokens.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    min-height: 100vh;
+    overflow-x: clip;
+  }
+
+  /* Accessible visible focus rings across keyboard navigation */
+  *:focus-visible {
+    outline: 2px solid var(--accent-primary);
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Purposeful frosted glass with graceful fallback for low-end / no-backdrop devices */
+.glass-surface {
+  background-color: var(--bg-surface);
+}
+
+@supports (backdrop-filter: blur(1px)) {
+  .glass-surface {
+    background-color: var(--bg-glass);
+    backdrop-filter: blur(var(--blur-glass));
+    -webkit-backdrop-filter: blur(var(--blur-glass));
+  }
+
+  .glass-modal {
+    background-color: var(--bg-glass-strong);
+    backdrop-filter: blur(var(--blur-modal));
+    -webkit-backdrop-filter: blur(var(--blur-modal));
+  }
+}
+
+/* Low-motion & low-power fallback */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .glass-surface,
+  .glass-modal {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    background-color: var(--bg-surface) !important;
+  }
+}
+
+[data-low-power="true"] .glass-surface,
+[data-low-power="true"] .glass-modal {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  background-color: var(--bg-surface) !important;
+}
+
+/* Subtle shimmer skeleton loader (GPU transform) */
+@keyframes shimmerSlide {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.skeleton-shimmer {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--skeleton-base);
+}
+
+.skeleton-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, var(--skeleton-highlight), transparent);
+  animation: shimmerSlide 1.5s infinite;
+}
+
+/* Live price tick soft flashes */
+@keyframes tickFlashGain {
+  0% {
+    background-color: var(--gain-soft);
+  }
+  100% {
+    background-color: transparent;
+  }
+}
+
+@keyframes tickFlashLoss {
+  0% {
+    background-color: var(--loss-soft);
+  }
+  100% {
+    background-color: transparent;
+  }
+}
+
+.animate-tick-gain {
+  animation: tickFlashGain 650ms var(--ease-out);
+}
+
+.animate-tick-loss {
+  animation: tickFlashLoss 650ms var(--ease-out);
+}

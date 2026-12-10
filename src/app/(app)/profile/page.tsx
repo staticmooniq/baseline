@@ -1,0 +1,161 @@
+"use client";
+
+import React, { useEffect, useState } from "react";
+import Link from "next/link";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { Award, Flame } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import { Input } from "@/components/ui/input";
+import { Skeleton } from "@/components/ui/skeleton";
+
+export default function ProfilePage() {
+  const queryClient = useQueryClient();
+  const [isPublic, setIsPublic] = useState(false);
+  const [bio, setBio] = useState("");
+  const [savedMsg, setSavedMsg] = useState<string | null>(null);
+
+  const meQuery = useQuery({
+    queryKey: ["me"],
+    queryFn: async () => {
+      const r = await fetch("/api/auth/me");
+      if (!r.ok) throw new Error("Failed");
+      return r.json();
+    },
+  });
+
+  const certsQuery = useQuery({
+    queryKey: ["certificates"],
+    queryFn: async () => {
+      const r = await fetch("/api/certificates");
+      if (!r.ok) throw new Error("Failed");
+      return r.json();
+    },
+  });
+
+  useEffect(() => {
+    if (meQuery.data?.user?.profile) {
+      setIsPublic(Boolean(meQuery.data.user.profile.isPublicProfile));
+      setBio(meQuery.data.user.profile.bio ?? "");
+    }
+  }, [meQuery.data]);
+
+  async function saveProfile(e: React.FormEvent) {
+    e.preventDefault();
+    setSavedMsg(null);
+    const res = await fetch("/api/settings", {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ isPublicProfile: isPublic, bio }),
+    });
+    if (res.ok) {
+      setSavedMsg("Profile settings updated.");
+      queryClient.invalidateQueries({ queryKey: ["me"] });
+    }
+  }
+
+  if (meQuery.isLoading) {
+    return <Skeleton className="h-64 w-full" />;
+  }
+
+  if (meQuery.isError) {
+    return (
+      <div className="mx-auto max-w-3xl rounded-2xl border border-border-subtle bg-bg-surface p-8 text-center text-xs">
+        <p className="text-text-secondary">Couldn&apos;t load your profile right now.</p>
+        <Button size="sm" className="mt-3" onClick={() => meQuery.refetch()}>
+          Try again
+        </Button>
+      </div>
+    );
+  }
+
+  const user = meQuery.data?.user;
+
+  return (
+    <div className="mx-auto max-w-3xl space-y-8">
+      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-border-subtle pb-6">
+        <div>
+          <h1 className="text-2xl font-semibold text-text-primary">{user?.name}</h1>
+          <p className="mt-1 text-xs text-text-muted">
+            {user?.email} ·{" "}
+            {user?.profile?.skillLevel === "SOME_KNOWLEDGE" ? "Some knowledge" : "Beginner path"}
+          </p>
+        </div>
+
+        <div className="flex items-center gap-3">
+          <Badge tone="accent">
+            <Flame className="h-3.5 w-3.5" strokeWidth={1.5} />
+            {user?.profile?.currentStreak ?? 0}-day streak
+          </Badge>
+          <Badge>{user?.profile?.xp ?? 0} XP</Badge>
+        </div>
+      </div>
+
+      {/* Earned Badges & Certificates */}
+      <section className="rounded-2xl border border-border-subtle bg-bg-surface p-5">
+        <div className="flex items-center justify-between">
+          <div className="flex items-center gap-2 text-sm font-semibold text-text-primary">
+            <Award className="h-4 w-4 text-accent" strokeWidth={1.5} />
+            <span>Achievements &amp; Certificates</span>
+          </div>
+          <Link href="/learn/certificates" className="text-xs text-accent hover:underline">
+            Download PDF certificates
+          </Link>
+        </div>
+
+        <div className="mt-4 grid gap-3 sm:grid-cols-2">
+          {(certsQuery.data?.badges ?? []).length === 0 ? (
+            <p className="text-xs text-text-muted">
+              Complete lessons, quizzes, and virtual trades to collect achievements.
+            </p>
+          ) : (
+            (certsQuery.data?.badges ?? []).map(
+              (b: { id: string; title: string; description: string }) => (
+                <div key={b.id} className="rounded-xl border border-border-subtle p-3.5 text-xs">
+                  <p className="font-semibold text-text-primary">{b.title}</p>
+                  <p className="mt-1 text-text-secondary">{b.description}</p>
+                </div>
+              )
+            )
+          )}
+        </div>
+      </section>
+
+      {/* Public Profile Opt-In */}
+      <form
+        onSubmit={saveProfile}
+        className="space-y-4 rounded-2xl border border-border-subtle bg-bg-surface p-5 text-xs"
+      >
+        <h2 className="text-sm font-semibold text-text-primary">Community visibility</h2>
+        <label className="flex cursor-pointer items-center justify-between gap-4">
+          <span className="text-text-secondary">
+            Make my profile visible in Community (shows name, XP, streak, and badges — never your
+            private portfolio requests or email)
+          </span>
+          <input
+            type="checkbox"
+            checked={isPublic}
+            onChange={(e) => setIsPublic(e.target.checked)}
+            className="h-4 w-4 accent-accent"
+          />
+        </label>
+
+        <label className="block text-text-secondary">
+          Short bio
+          <Input
+            value={bio}
+            onChange={(e) => setBio(e.target.value)}
+            placeholder="e.g. Learning index funds and calm investing"
+            className="mt-1"
+          />
+        </label>
+
+        {savedMsg ? <p className="text-gain">{savedMsg}</p> : null}
+
+        <Button type="submit" size="sm">
+          Save profile
+        </Button>
+      </form>
+    </div>
+  );
+}

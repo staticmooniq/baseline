@@ -1,0 +1,895 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+// ============================================================================
+// ENUMS
+// ============================================================================
+
+enum UserRole {
+  LEARNER
+  ADMIN
+}
+
+enum Currency {
+  INR
+  USD
+}
+
+enum SkillLevel {
+  BEGINNER
+  SOME_KNOWLEDGE
+}
+
+enum PublishStatus {
+  DRAFT
+  PUBLISHED
+}
+
+enum QuestionType {
+  MULTIPLE_CHOICE
+  TRUE_FALSE
+}
+
+enum Exchange {
+  NSE
+  NASDAQ
+  NYSE
+  INDEX
+  SIM
+}
+
+enum AssetType {
+  STOCK
+  BOND
+  ETF
+  MUTUAL_FUND
+  COMMODITY
+  CRYPTO_BASICS
+  INDEX
+}
+
+enum UnlockFeature {
+  SHORTING
+  LEVERAGE
+  OPTIONS_STYLE
+}
+
+enum Timeframe {
+  D1
+  W1
+  M1
+  M3
+  Y1
+  Y5
+}
+
+enum CandleSource {
+  MOCK
+  REAL
+  FROZEN
+}
+
+enum OrderSide {
+  BUY
+  SELL
+  SHORT
+  COVER
+}
+
+enum OrderType {
+  MARKET
+  LIMIT
+  STOP_LOSS
+  TAKE_PROFIT
+}
+
+enum OrderStatus {
+  WAITING
+  DONE
+  CANCELLED
+  REJECTED
+}
+
+enum HoldingSide {
+  LONG
+  SHORT
+}
+
+enum ChallengeStatus {
+  UPCOMING
+  ACTIVE
+  COMPLETED
+}
+
+enum LeaderboardScope {
+  GLOBAL
+  FRIENDS
+  GROUP
+}
+
+enum ReportTargetType {
+  THREAD
+  COMMENT
+}
+
+enum ReportStatus {
+  OPEN
+  REVIEWED
+  DISMISSED
+  REMOVED
+}
+
+enum TutorEngine {
+  RULE_BASED
+  LLM
+}
+
+enum PortfolioRequestStatus {
+  DRAFT
+  WAITING_FOR_PAYMENT
+  IN_PROGRESS
+  DELIVERED
+}
+
+// ============================================================================
+// IDENTITY, ONBOARDING & SESSIONS
+// ============================================================================
+
+model User {
+  id              String    @id @default(cuid())
+  email           String    @unique
+  passwordHash    String?
+  googleId        String?   @unique
+  name            String
+  role            UserRole  @default(LEARNER)
+  emailVerifiedAt DateTime?
+  deletedAt       DateTime?
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  profile             Profile?
+  sessions            Session[]
+  lessonProgress      LessonProgress[]
+  quizAttempts        QuizAttempt[]
+  badges              UserBadge[]
+  certificates        Certificate[]
+  watchlists          Watchlist[]
+  portfolios          Portfolio[]
+  journalEntries      JournalEntry[]
+  challengeEntries    ChallengeEntry[]
+  leaderboardEntries  LeaderboardSnapshot[]
+  following           Follow[]              @relation("UserFollowing")
+  followers           Follow[]              @relation("UserFollowers")
+  threads             Thread[]
+  comments            Comment[]
+  reportsSubmitted    Report[]              @relation("ReporterReports")
+  reportsResolved     Report[]              @relation("ResolverReports")
+  notifications       Notification[]
+  tutorUsages         TutorUsage[]
+  portfolioBlueprints PortfolioBlueprint[]
+  portfolioRequests   PortfolioRequest[]
+  paymentInterests    PaymentInterest[]
+  auditLogs           AuditLog[]
+
+  @@index([role])
+  @@index([deletedAt])
+}
+
+model Profile {
+  id                   String     @id @default(cuid())
+  userId               String     @unique
+  experienceLevel      String?
+  goals                String[]
+  riskComfort          String?
+  weeklyTimeMinutes    Int?
+  skillLevel           SkillLevel @default(BEGINNER)
+  preferredCurrency    Currency   @default(INR)
+  theme                String     @default("dark")
+  afterHoursPractice   Boolean    @default(false)
+  onboardingCompleted  Boolean    @default(false)
+  tourCompleted        Boolean    @default(false)
+  tourStep             Int        @default(0)
+  xp                   Int        @default(0)
+  currentStreak        Int        @default(0)
+  longestStreak        Int        @default(0)
+  lastActiveDate       DateTime?
+  isPublicProfile      Boolean    @default(false)
+  bio                  String?
+  collegeOrGroup       String?
+  recommendedCourseIds String[]
+  createdAt            DateTime   @default(now())
+  updatedAt            DateTime   @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Session {
+  id        String   @id @default(cuid())
+  userId    String
+  tokenHash String   @unique
+  expiresAt DateTime
+  userAgent String?
+  ipHash    String?
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([expiresAt])
+}
+
+// ============================================================================
+// LEARNING ENGINE & GLOSSARY
+// ============================================================================
+
+model Course {
+  id               String         @id @default(cuid())
+  slug             String         @unique
+  title            String
+  subtitle         String
+  description      String
+  orderIndex       Int
+  difficulty       SkillLevel     @default(BEGINNER)
+  estimatedMinutes Int
+  status           PublishStatus  @default(PUBLISHED)
+  isOutlineOnly    Boolean        @default(false)
+  unlockFeature    UnlockFeature?
+  createdAt        DateTime       @default(now())
+  updatedAt        DateTime       @updatedAt
+
+  modules      Module[]
+  quizzes      Quiz[]
+  certificates Certificate[]
+
+  @@index([orderIndex])
+  @@index([status])
+}
+
+model Module {
+  id          String   @id @default(cuid())
+  courseId    String
+  title       String
+  description String
+  orderIndex  Int
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  course  Course   @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  lessons Lesson[]
+  quizzes Quiz[]
+
+  @@index([courseId, orderIndex])
+}
+
+model Lesson {
+  id                       String        @id @default(cuid())
+  moduleId                 String
+  slug                     String        @unique
+  title                    String
+  summary                  String
+  contentJson              Json
+  interactiveWidgetType    String?
+  interactiveWidgetConfig  Json?
+  videoEmbedUrl            String?
+  keyTakeaways             String[]
+  practiceInstrumentSymbol String?
+  practiceScenarioJson     Json?
+  estimatedMinutes         Int           @default(6)
+  orderIndex               Int
+  xpReward                 Int           @default(25)
+  status                   PublishStatus @default(PUBLISHED)
+  createdAt                DateTime      @default(now())
+  updatedAt                DateTime      @updatedAt
+
+  module   Module           @relation(fields: [moduleId], references: [id], onDelete: Cascade)
+  progress LessonProgress[]
+  threads  Thread[]
+
+  @@index([moduleId, orderIndex])
+  @@index([status])
+}
+
+model Quiz {
+  id             String         @id @default(cuid())
+  courseId       String?
+  moduleId       String?
+  title          String
+  description    String
+  passPercentage Int            @default(70)
+  isCourseFinal  Boolean        @default(false)
+  unlockFeature  UnlockFeature?
+  createdAt      DateTime       @default(now())
+  updatedAt      DateTime       @updatedAt
+
+  course    Course?       @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  module    Module?       @relation(fields: [moduleId], references: [id], onDelete: Cascade)
+  questions Question[]
+  attempts  QuizAttempt[]
+
+  @@index([courseId])
+  @@index([moduleId])
+}
+
+model Question {
+  id                 String       @id @default(cuid())
+  quizId             String
+  type               QuestionType @default(MULTIPLE_CHOICE)
+  prompt             String
+  optionsJson        Json
+  correctAnswerIndex Int
+  explanation        String
+  orderIndex         Int
+
+  quiz Quiz @relation(fields: [quizId], references: [id], onDelete: Cascade)
+
+  @@index([quizId, orderIndex])
+}
+
+model QuizAttempt {
+  id           String   @id @default(cuid())
+  userId       String
+  quizId       String
+  scorePercent Int
+  passed       Boolean
+  answersJson  Json
+  createdAt    DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  quiz Quiz @relation(fields: [quizId], references: [id], onDelete: Cascade)
+
+  @@index([userId, quizId])
+}
+
+model LessonProgress {
+  id               String    @id @default(cuid())
+  userId           String
+  lessonId         String
+  completed        Boolean   @default(false)
+  completedAt      DateTime?
+  lastReadPercent  Int       @default(0)
+  timeSpentSeconds Int       @default(0)
+  updatedAt        DateTime  @updatedAt
+
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  lesson Lesson @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, lessonId])
+}
+
+model Badge {
+  id           String   @id @default(cuid())
+  slug         String   @unique
+  title        String
+  description  String
+  iconName     String
+  category     String
+  criteriaJson Json
+  createdAt    DateTime @default(now())
+
+  users UserBadge[]
+}
+
+model UserBadge {
+  id       String   @id @default(cuid())
+  userId   String
+  badgeId  String
+  earnedAt DateTime @default(now())
+
+  user  User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  badge Badge @relation(fields: [badgeId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, badgeId])
+}
+
+model Certificate {
+  id              String   @id @default(cuid())
+  userId          String
+  courseId        String
+  certificateCode String   @unique
+  recipientName   String
+  issuedAt        DateTime @default(now())
+
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  course Course @relation(fields: [courseId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, courseId])
+}
+
+model GlossaryTerm {
+  id                String   @id @default(cuid())
+  slug              String   @unique
+  term              String
+  plainLabel        String
+  shortExplanation  String
+  exampleText       String
+  category          String
+  relatedLessonSlug String?
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  @@index([category])
+}
+
+// ============================================================================
+// MARKET DATA, WATCHLISTS & PAPER TRADING
+// ============================================================================
+
+model Instrument {
+  id                 String         @id @default(cuid())
+  symbol             String         @unique
+  name               String
+  exchange           Exchange
+  assetType          AssetType
+  sector             String
+  currency           Currency
+  description        String
+  plainExplainer     String
+  isBenchmark        Boolean        @default(false)
+  isCuratedReal      Boolean        @default(false)
+  unlockFeature      UnlockFeature?
+  latestPriceMinor   BigInt
+  previousCloseMinor BigInt
+  dayHighMinor       BigInt
+  dayLowMinor        BigInt
+  volume             BigInt         @default(0)
+  peRatio            Decimal?       @db.Decimal(10, 2)
+  marketCapMinor     BigInt?
+  quoteUpdatedAt     DateTime       @default(now())
+  isDelayed          Boolean        @default(false)
+  createdAt          DateTime       @default(now())
+  updatedAt          DateTime       @updatedAt
+
+  candles        PriceCandle[]
+  watchlistItems WatchlistItem[]
+  holdings       Holding[]
+  orders         Order[]
+  trades         Trade[]
+  journalEntries JournalEntry[]
+  newsItems      NewsItem[]
+
+  @@index([exchange, assetType])
+  @@index([sector])
+}
+
+model PriceCandle {
+  id           String       @id @default(cuid())
+  instrumentId String
+  timeframe    Timeframe
+  timestamp    DateTime
+  openMinor    BigInt
+  highMinor    BigInt
+  lowMinor     BigInt
+  closeMinor   BigInt
+  volume       BigInt       @default(0)
+  source       CandleSource @default(MOCK)
+
+  instrument Instrument @relation(fields: [instrumentId], references: [id], onDelete: Cascade)
+
+  @@unique([instrumentId, timeframe, timestamp, source])
+  @@index([instrumentId, timeframe, timestamp])
+}
+
+model NewsItem {
+  id           String   @id @default(cuid())
+  instrumentId String
+  headline     String
+  summary      String
+  sourceName   String
+  sentiment    String   @default("neutral")
+  publishedAt  DateTime
+
+  instrument Instrument @relation(fields: [instrumentId], references: [id], onDelete: Cascade)
+
+  @@index([instrumentId, publishedAt])
+}
+
+model Watchlist {
+  id        String   @id @default(cuid())
+  userId    String
+  name      String
+  isDefault Boolean  @default(false)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user  User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  items WatchlistItem[]
+
+  @@index([userId])
+}
+
+model WatchlistItem {
+  id           String   @id @default(cuid())
+  watchlistId  String
+  instrumentId String
+  addedAt      DateTime @default(now())
+
+  watchlist  Watchlist  @relation(fields: [watchlistId], references: [id], onDelete: Cascade)
+  instrument Instrument @relation(fields: [instrumentId], references: [id], onDelete: Cascade)
+
+  @@unique([watchlistId, instrumentId])
+}
+
+model Portfolio {
+  id                 String   @id @default(cuid())
+  userId             String
+  name               String
+  styleLabel         String   @default("Balanced")
+  currency           Currency @default(INR)
+  startingCashMinor  BigInt
+  cashBalanceMinor   BigInt
+  isDefault          Boolean  @default(false)
+  isChallengeSandbox Boolean  @default(false)
+  challengeId        String?
+  scenarioId         String?
+  scenarioStepIndex  Int      @default(0)
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+
+  user           User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  holdings       Holding[]
+  orders         Order[]
+  trades         Trade[]
+  journalEntries JournalEntry[]
+  challengeEntry ChallengeEntry?
+
+  @@index([userId])
+}
+
+model Holding {
+  id           String      @id @default(cuid())
+  portfolioId  String
+  instrumentId String
+  side         HoldingSide @default(LONG)
+  quantity     Decimal     @db.Decimal(18, 6)
+  avgCostMinor BigInt
+  leverage     Decimal     @default(1.00) @db.Decimal(6, 2)
+  updatedAt    DateTime    @updatedAt
+
+  portfolio  Portfolio  @relation(fields: [portfolioId], references: [id], onDelete: Cascade)
+  instrument Instrument @relation(fields: [instrumentId], references: [id], onDelete: Cascade)
+
+  @@unique([portfolioId, instrumentId, side])
+}
+
+model Order {
+  id                   String      @id @default(cuid())
+  portfolioId          String
+  instrumentId         String
+  idempotencyKey       String      @unique
+  side                 OrderSide
+  orderType            OrderType
+  quantity             Decimal     @db.Decimal(18, 6)
+  filledQuantity       Decimal     @default(0) @db.Decimal(18, 6)
+  limitPriceMinor      BigInt?
+  stopPriceMinor       BigInt?
+  takeProfitPriceMinor BigInt?
+  leverage             Decimal     @default(1.00) @db.Decimal(6, 2)
+  status               OrderStatus @default(WAITING)
+  statusReason         String
+  brokerageFeeMinor    BigInt      @default(0)
+  slippageMinor        BigInt      @default(0)
+  isOutsideMarketHours Boolean     @default(false)
+  createdAt            DateTime    @default(now())
+  updatedAt            DateTime    @updatedAt
+  executedAt           DateTime?
+
+  portfolio    Portfolio     @relation(fields: [portfolioId], references: [id], onDelete: Cascade)
+  instrument   Instrument    @relation(fields: [instrumentId], references: [id], onDelete: Cascade)
+  trades       Trade[]
+  journalEntry JournalEntry?
+
+  @@index([portfolioId, createdAt])
+  @@index([status])
+}
+
+model Trade {
+  id               String    @id @default(cuid())
+  orderId          String
+  portfolioId      String
+  instrumentId     String
+  side             OrderSide
+  quantity         Decimal   @db.Decimal(18, 6)
+  priceMinor       BigInt
+  totalMinor       BigInt
+  feeMinor         BigInt
+  slippageMinor    BigInt
+  realizedPnlMinor BigInt?
+  executedAt       DateTime  @default(now())
+
+  order        Order         @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  portfolio    Portfolio     @relation(fields: [portfolioId], references: [id], onDelete: Cascade)
+  instrument   Instrument    @relation(fields: [instrumentId], references: [id], onDelete: Cascade)
+  journalEntry JournalEntry?
+
+  @@index([portfolioId, executedAt])
+}
+
+model JournalEntry {
+  id               String   @id @default(cuid())
+  userId           String
+  orderId          String?  @unique
+  tradeId          String?  @unique
+  portfolioId      String
+  instrumentId     String
+  reasonText       String
+  confidenceLevel  Int      @default(3)
+  outcomePnlMinor  BigInt?
+  reflectionPrompt String?
+  reflectionText   String?
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  user       User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  order      Order?     @relation(fields: [orderId], references: [id], onDelete: SetNull)
+  trade      Trade?     @relation(fields: [tradeId], references: [id], onDelete: SetNull)
+  portfolio  Portfolio  @relation(fields: [portfolioId], references: [id], onDelete: Cascade)
+  instrument Instrument @relation(fields: [instrumentId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
+}
+
+// ============================================================================
+// PORTFOLIO STUDIO
+// ============================================================================
+
+model PortfolioBlueprint {
+  id                   String   @id @default(cuid())
+  userId               String
+  name                 String
+  goal                 String
+  timeHorizonYears     Int
+  drawdownComfortLevel Int
+  drawdownReactionNote String?
+  targetMixJson        Json
+  likedThemes          String[]
+  avoidedThemes        String[]
+  startingAmountMinor  BigInt
+  monthlyTopUpMinor    BigInt   @default(0)
+  currency             Currency @default(INR)
+  rulesJson            Json
+  summaryText          String
+  createdAt            DateTime @default(now())
+  updatedAt            DateTime @updatedAt
+
+  user     User               @relation(fields: [userId], references: [id], onDelete: Cascade)
+  requests PortfolioRequest[]
+
+  @@index([userId])
+}
+
+model PortfolioRequest {
+  id                     String                 @id @default(cuid())
+  userId                 String
+  blueprintId            String?
+  goal                   String
+  timeHorizonYears       Int
+  riskComfort            String
+  startingAmountMinor    BigInt
+  currency               Currency               @default(INR)
+  preferencesText        String
+  exclusionsText         String
+  notesText              String
+  preferredContactMethod String
+  status                 PortfolioRequestStatus @default(DRAFT)
+  adminNotes             String?
+  pricePlaceholderText   String                 @default("Price shown at launch")
+  createdAt              DateTime               @default(now())
+  updatedAt              DateTime               @updatedAt
+
+  user             User                @relation(fields: [userId], references: [id], onDelete: Cascade)
+  blueprint        PortfolioBlueprint? @relation(fields: [blueprintId], references: [id], onDelete: SetNull)
+  paymentInterests PaymentInterest[]
+
+  @@index([userId, createdAt])
+  @@index([status])
+}
+
+model PaymentInterest {
+  id             String   @id @default(cuid())
+  userId         String
+  requestId      String?
+  notifyWhenLive Boolean  @default(true)
+  createdAt      DateTime @default(now())
+
+  user    User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  request PortfolioRequest? @relation(fields: [requestId], references: [id], onDelete: SetNull)
+
+  @@index([userId])
+}
+
+// ============================================================================
+// CHALLENGES, SCENARIOS, COMMUNITY, TUTOR & AUDIT
+// ============================================================================
+
+model Challenge {
+  id                String          @id @default(cuid())
+  slug              String          @unique
+  title             String
+  description       String
+  startsAt          DateTime
+  endsAt            DateTime
+  currency          Currency        @default(INR)
+  startingCashMinor BigInt
+  status            ChallengeStatus @default(ACTIVE)
+  createdAt         DateTime        @default(now())
+
+  entries ChallengeEntry[]
+}
+
+model ChallengeEntry {
+  id                 String   @id @default(cuid())
+  challengeId        String
+  userId             String
+  portfolioId        String   @unique
+  returnPercent      Decimal  @default(0) @db.Decimal(10, 4)
+  riskAdjustedScore  Decimal  @default(0) @db.Decimal(10, 4)
+  maxDrawdownPercent Decimal  @default(0) @db.Decimal(10, 4)
+  rank               Int?
+  updatedAt          DateTime @updatedAt
+
+  challenge Challenge @relation(fields: [challengeId], references: [id], onDelete: Cascade)
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  portfolio Portfolio @relation(fields: [portfolioId], references: [id], onDelete: Cascade)
+
+  @@unique([challengeId, userId])
+  @@index([challengeId, riskAdjustedScore])
+}
+
+model Scenario {
+  id                String   @id @default(cuid())
+  slug              String   @unique
+  title             String
+  subtitle          String
+  description       String
+  periodLabel       String
+  startingCashMinor BigInt
+  currency          Currency @default(USD)
+  frozenDataJson    Json
+  createdAt         DateTime @default(now())
+}
+
+model LeaderboardSnapshot {
+  id                 String           @id @default(cuid())
+  scope              LeaderboardScope
+  groupName          String?
+  periodKey          String
+  userId             String
+  rank               Int
+  riskAdjustedScore  Decimal          @db.Decimal(10, 4)
+  totalReturnPercent Decimal          @db.Decimal(10, 4)
+  maxDrawdownPercent Decimal          @db.Decimal(10, 4)
+  capturedAt         DateTime         @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([scope, periodKey, rank])
+}
+
+model Follow {
+  id          String   @id @default(cuid())
+  followerId  String
+  followingId String
+  createdAt   DateTime @default(now())
+
+  follower  User @relation("UserFollowing", fields: [followerId], references: [id], onDelete: Cascade)
+  following User @relation("UserFollowers", fields: [followingId], references: [id], onDelete: Cascade)
+
+  @@unique([followerId, followingId])
+}
+
+model Thread {
+  id        String   @id @default(cuid())
+  lessonId  String
+  authorId  String
+  title     String
+  body      String
+  isPinned  Boolean  @default(false)
+  isHidden  Boolean  @default(false)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  lesson   Lesson    @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+  author   User      @relation(fields: [authorId], references: [id], onDelete: Cascade)
+  comments Comment[]
+
+  @@index([lessonId, createdAt])
+}
+
+model Comment {
+  id              String   @id @default(cuid())
+  threadId        String
+  authorId        String
+  parentCommentId String?
+  body            String
+  isHidden        Boolean  @default(false)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  thread Thread @relation(fields: [threadId], references: [id], onDelete: Cascade)
+  author User   @relation(fields: [authorId], references: [id], onDelete: Cascade)
+
+  @@index([threadId, createdAt])
+}
+
+model Report {
+  id           String           @id @default(cuid())
+  reporterId   String
+  targetType   ReportTargetType
+  targetId     String
+  reason       String
+  status       ReportStatus     @default(OPEN)
+  resolvedById String?
+  resolvedNote String?
+  createdAt    DateTime         @default(now())
+  resolvedAt   DateTime?
+
+  reporter   User  @relation("ReporterReports", fields: [reporterId], references: [id], onDelete: Cascade)
+  resolvedBy User? @relation("ResolverReports", fields: [resolvedById], references: [id], onDelete: SetNull)
+
+  @@index([status, createdAt])
+}
+
+model Notification {
+  id        String   @id @default(cuid())
+  userId    String
+  type      String
+  title     String
+  body      String
+  actionUrl String?
+  isRead    Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, isRead, createdAt])
+}
+
+model TutorUsage {
+  id            String      @id @default(cuid())
+  userId        String?
+  ipHash        String
+  dateKey       String
+  engineUsed    TutorEngine
+  requestCount  Int         @default(0)
+  tokenEstimate Int         @default(0)
+  updatedAt     DateTime    @updatedAt
+
+  user User? @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, dateKey, engineUsed])
+  @@index([ipHash, dateKey])
+}
+
+model TutorCache {
+  id           String   @id @default(cuid())
+  questionHash String   @unique
+  contextKey   String
+  answerText   String
+  hits         Int      @default(1)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model AuditLog {
+  id           String   @id @default(cuid())
+  userId       String?
+  portfolioId  String?
+  action       String
+  entityType   String
+  entityId     String
+  metadataJson Json
+  ipHash       String?
+  createdAt    DateTime @default(now())
+
+  user User? @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([userId, createdAt])
+  @@index([entityType, entityId])
+}
