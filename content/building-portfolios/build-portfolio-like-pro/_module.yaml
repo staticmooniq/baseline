@@ -1,0 +1,14 @@
+slug: build-portfolio-like-pro
+title: Build a Portfolio Like a Pro
+description: Institutional portfolio hygiene distilled for everyday savers.
+order: 10
+visibility: hidden
+unlockRule:
+  slug: unlock-build-like-pro
+  title: Build a Portfolio Like a Pro
+  description: >-
+    Create an Ideal Portfolio Blueprint inside Portfolio Studio to unlock pro
+    portfolio architecture.
+  hintText: Build 1 Ideal Blueprint inside Portfolio Studio to unlock.
+  ruleJson:
+    type: PORTFOLIO_BLUEPRINT

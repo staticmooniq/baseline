@@ -1,0 +1,19 @@
+slug: advanced-scam-hunting
+title: 'Hidden Vault: Advanced Scam Hunting Casebook'
+description: Analyze subtle multi-stage affinity and pig-butchering scams.
+order: 10
+visibility: hidden
+unlockRule:
+  slug: unlock-advanced-scam-hunting
+  title: Advanced Scam Hunting Casebook
+  description: >-
+    Complete 8 lessons and maintain a 3-day streak to unlock advanced defense
+    drills.
+  hintText: Complete 8 lessons & maintain a 3-day streak to unlock.
+  ruleJson:
+    type: ALL
+    conditions:
+      - type: LESSONS_COMPLETED
+        count: 8
+      - type: MIN_STREAK
+        days: 3

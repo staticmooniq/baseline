@@ -1,0 +1,14 @@
+slug: inside-exchange-order-book
+title: Inside an Exchange Order Book
+description: Deep dive into bid-ask spreads, liquidity depth, and limit vs market fills.
+order: 10
+visibility: hidden
+unlockRule:
+  slug: unlock-order-book
+  title: Inside an Exchange Order Book
+  description: >-
+    Place your first virtual trade in the simulator to inspect real order book
+    mechanics.
+  hintText: Place at least 1 simulated trade to unlock this module.
+  ruleJson:
+    type: FIRST_TRADE

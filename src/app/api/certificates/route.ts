@@ -12,7 +12,10 @@ export async function GET() {
     const [certificates, badges] = await Promise.all([
       prisma.certificate.findMany({
         where: { userId: user.id },
-        include: { course: { select: { slug: true, title: true } } },
+        include: {
+          course: { select: { slug: true, title: true } },
+          track: { select: { slug: true, title: true } },
+        },
         orderBy: { issuedAt: "desc" },
       }),
       prisma.userBadge.findMany({
@@ -27,8 +30,8 @@ export async function GET() {
         id: c.id,
         certificateCode: c.certificateCode,
         recipientName: c.recipientName,
-        courseTitle: c.course.title,
-        courseSlug: c.course.slug,
+        courseTitle: c.course?.title ?? c.track?.title ?? "Learning Track",
+        courseSlug: c.course?.slug ?? c.track?.slug ?? "learn",
         issuedAt: c.issuedAt.toISOString(),
       })),
       badges: badges.map((ub) => ({

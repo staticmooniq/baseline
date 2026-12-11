@@ -1,0 +1,19 @@
+slug: inside-banking-traps
+title: Inside Banking Traps & Hidden Fees
+description: Hidden vault revealing pre-checked add-ons and currency conversion traps.
+order: 10
+visibility: hidden
+unlockRule:
+  slug: unlock-banking-traps
+  title: Inside Banking Traps
+  description: >-
+    Earn 150 XP and maintain a 2-day learning streak to inspect bank fine-print
+    traps.
+  hintText: Reach 150 XP and a 2-day streak to reveal this module.
+  ruleJson:
+    type: ALL
+    conditions:
+      - type: MIN_XP
+        xp: 150
+      - type: MIN_STREAK
+        days: 2

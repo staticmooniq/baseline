@@ -1,0 +1,10 @@
+slug: reading-charts
+title: Reading Charts
+subtitle: Candlesticks, trends, volume, SMA/EMA, RSI, MACD & traps
+description: >-
+  Read price charts cleanly as visual context tools — without ever confusing
+  lines with crystal-ball guarantees.
+order: 5
+difficulty: core
+region: global
+isOptional: false

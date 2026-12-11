@@ -1,0 +1,17 @@
+slug: chart-pattern-survival-lab
+title: 'Hidden Vault: Chart Pattern Survival Lab'
+description: Interactive breakout vs trap drills for careful practitioners.
+order: 10
+visibility: hidden
+unlockRule:
+  slug: unlock-chart-survival
+  title: Chart Pattern Survival Lab
+  description: Reach 250 XP and pass any quiz with 80%+ to unlock advanced chart drills.
+  hintText: Reach 250 XP & score 80%+ on any quiz to unlock.
+  ruleJson:
+    type: ALL
+    conditions:
+      - type: MIN_XP
+        xp: 250
+      - type: QUIZ_HIGH_SCORE
+        minScore: 80

@@ -3,6 +3,8 @@ import { NextRequest } from "next/server";
 import { z } from "zod";
 import { prisma } from "@/lib/db";
 import { getCurrentUser, verifyRequestOrigin } from "@/lib/auth/session";
+import { recordSpacedReviewAndMisses } from "@/lib/learn/adaptive";
+import { syncAndCheckUserUnlocks } from "@/lib/learn/unlock-engine";
 import { jsonError, jsonOk, serverError } from "@/lib/api-response";
 
 const submitSchema = z.object({
@@ -110,6 +112,20 @@ export async function POST(req: NextRequest, context: { params: Promise<{ id: st
       passed,
       passPercentage: quiz.passPercentage,
       feedback,
+      newlyUnlocked: (
+        await (async () => {
+          await recordSpacedReviewAndMisses(
+            user.id,
+            quiz.questions.map((q, idx) => ({
+              questionId: q.id,
+              conceptTag: q.conceptTag,
+              isCorrect: feedback[idx]?.isCorrect ?? false,
+            }))
+          );
+          const { newlyUnlocked } = await syncAndCheckUserUnlocks(user.id);
+          return newlyUnlocked;
+        })()
+      ),
       message: passed
         ? `Great job — you scored ${scorePercent}% and passed!`
         : `You scored ${scorePercent}%. You need ${quiz.passPercentage}% to pass — read the notes below and try again anytime.`,

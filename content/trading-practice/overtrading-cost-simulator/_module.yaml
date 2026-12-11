@@ -1,0 +1,13 @@
+slug: overtrading-cost-simulator
+title: 'Hidden Vault: Overtrading Cost Lab'
+description: See exactly how high turnover drains compounding over time.
+order: 10
+visibility: hidden
+unlockRule:
+  slug: unlock-overtrading-lab
+  title: Overtrading Cost Lab
+  description: Place 3 simulated trades and pass a quiz to inspect turnover drag.
+  hintText: Complete 3 virtual trades to unlock this lab.
+  ruleJson:
+    type: TRADES_COUNT
+    count: 3

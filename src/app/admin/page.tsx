@@ -8,6 +8,8 @@ import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import { Skeleton } from "@/components/ui/skeleton";
 import { cn } from "@/lib/utils";
+import { ContentReviewCmsTab } from "@/components/admin/content-review-cms-tab";
+import { AboutFeedbackAdminTab } from "@/components/admin/about-feedback-tab";
 
 interface AdminAnalytics {
   analytics: {
@@ -85,9 +87,9 @@ interface AdminReport {
 
 export default function AdminPage() {
   const queryClient = useQueryClient();
-  const [tab, setTab] = useState<"inbox" | "curriculum" | "glossary" | "users" | "moderation">(
-    "inbox"
-  );
+  const [tab, setTab] = useState<
+    "inbox" | "curriculum" | "review" | "about" | "glossary" | "users" | "moderation"
+  >("inbox");
   const [reqFilter, setReqFilter] = useState("ALL");
   const [notesDraft, setNotesDraft] = useState<Record<string, string>>({});
 
@@ -296,6 +298,8 @@ export default function AdminPage() {
           {[
             { id: "inbox", label: "Request inbox" },
             { id: "curriculum", label: "Courses & lessons" },
+            { id: "review", label: "Review & CMS" },
+            { id: "about", label: "About & reports" },
             { id: "glossary", label: "Glossary" },
             { id: "users", label: "Users" },
             { id: "moderation", label: "Moderation" },
@@ -697,6 +701,12 @@ export default function AdminPage() {
           )}
         </div>
       ) : null}
+
+      {/* TAB: Review Queue & Versioned Content CMS */}
+      {tab === "review" ? <ContentReviewCmsTab /> : null}
+
+      {/* TAB: About Editor, Site Feedback & Lesson Mistake Reports */}
+      {tab === "about" ? <AboutFeedbackAdminTab /> : null}
     </div>
   );
 }

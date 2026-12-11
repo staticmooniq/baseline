@@ -1,0 +1,14 @@
+slug: reading-central-bank-day
+title: 'Hidden Vault: Decoding Central Bank Rate Days'
+description: Read policy announcements without getting spooked by financial jargon.
+order: 10
+visibility: hidden
+unlockRule:
+  slug: unlock-central-bank-day
+  title: Decoding Central Bank Rate Days
+  description: >-
+    Complete 1 Historical Scenario in Challenges to unlock macro policy
+    playbooks.
+  hintText: Start or complete a Historical Scenario in Challenges to unlock.
+  ruleJson:
+    type: SCENARIO_COMPLETED

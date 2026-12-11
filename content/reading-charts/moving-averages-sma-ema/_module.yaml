@@ -1,0 +1,6 @@
+slug: moving-averages-sma-ema
+title: Smooth Average Price (SMA & EMA)
+description: Filter daily zigzags with rolling averages.
+order: 6
+visibility: public
+unlockRule: null

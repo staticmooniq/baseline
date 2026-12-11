@@ -14,16 +14,22 @@ export async function GET(_req: NextRequest, context: { params: Promise<{ id: st
     const { id } = await context.params;
     const cert = await prisma.certificate.findFirst({
       where: { id, userId: user.id },
-      include: { course: { select: { title: true, slug: true } } },
+      include: {
+        course: { select: { title: true, slug: true } },
+        track: { select: { title: true, slug: true } },
+      },
     });
 
     if (!cert) {
       return jsonError("We couldn't find that certificate.", 404);
     }
 
+    const parentTitle = cert.course?.title ?? cert.track?.title ?? "Learning Track";
+    const parentSlug = cert.course?.slug ?? cert.track?.slug ?? "track";
+
     const pdfBytes = await buildCompletionCertificatePdf({
       recipientName: cert.recipientName,
-      courseTitle: cert.course.title,
+      courseTitle: parentTitle,
       certificateCode: cert.certificateCode,
       issuedDate: cert.issuedAt,
     });
@@ -32,7 +38,7 @@ export async function GET(_req: NextRequest, context: { params: Promise<{ id: st
       status: 200,
       headers: {
         "Content-Type": "application/pdf",
-        "Content-Disposition": `attachment; filename="baseline-certificate-${cert.course.slug}.pdf"`,
+        "Content-Disposition": `attachment; filename="baseline-certificate-${parentSlug}.pdf"`,
       },
     });
   } catch (err) {

@@ -1,6 +1,8 @@
+import crypto from "crypto";
 import { NextRequest } from "next/server";
 import { prisma } from "@/lib/db";
 import { getCurrentUser, verifyRequestOrigin } from "@/lib/auth/session";
+import { syncAndCheckUserUnlocks } from "@/lib/learn/unlock-engine";
 import { jsonError, jsonOk, serverError } from "@/lib/api-response";
 
 function isSameDay(a: Date, b: Date): boolean {
@@ -28,7 +30,10 @@ export async function POST(req: NextRequest, context: { params: Promise<{ slug: 
     }
 
     const { slug } = await context.params;
-    const lesson = await prisma.lesson.findUnique({ where: { slug } });
+    const lesson = await prisma.lesson.findUnique({
+      where: { slug },
+      include: { module: { select: { trackId: true } } },
+    });
     if (!lesson) {
       return jsonError("We couldn't find that lesson.", 404);
     }
@@ -87,9 +92,49 @@ export async function POST(req: NextRequest, context: { params: Promise<{ slug: 
       }
     });
 
+    // Award Track completion certificate if all approved public lessons in Track are done
+    if (lesson.module.trackId) {
+      const trackApproved = await prisma.lesson.findMany({
+        where: {
+          module: { trackId: lesson.module.trackId, visibility: "PUBLIC" },
+          status: "PUBLISHED",
+          reviewStatus: "APPROVED",
+          isOutlineOnly: false,
+        },
+        select: { id: true },
+      });
+      if (trackApproved.length > 0) {
+        const doneCount = await prisma.lessonProgress.count({
+          where: {
+            userId: user.id,
+            completed: true,
+            lessonId: { in: trackApproved.map((l) => l.id) },
+          },
+        });
+        if (doneCount === trackApproved.length) {
+          const existingTrackCert = await prisma.certificate.findUnique({
+            where: { userId_trackId: { userId: user.id, trackId: lesson.module.trackId } },
+          });
+          if (!existingTrackCert) {
+            await prisma.certificate.create({
+              data: {
+                userId: user.id,
+                trackId: lesson.module.trackId,
+                certificateCode: `BLT-${crypto.randomBytes(4).toString("hex").toUpperCase()}`,
+                recipientName: user.name,
+              },
+            });
+          }
+        }
+      }
+    }
+
+    const { newlyUnlocked } = await syncAndCheckUserUnlocks(user.id);
+
     return jsonOk({
       ok: true,
       xpAwarded: alreadyCompleted ? 0 : lesson.xpReward,
+      newlyUnlocked,
       message: alreadyCompleted
         ? "Lesson reviewed — nice refresher."
         : `Nice work! You earned ${lesson.xpReward} learning points.`,

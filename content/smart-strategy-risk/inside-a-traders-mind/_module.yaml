@@ -1,0 +1,18 @@
+slug: inside-a-traders-mind
+title: Inside a Trader's Mind
+description: Loss aversion, sunk costs, and stopping revenge trading.
+order: 10
+visibility: hidden
+unlockRule:
+  slug: unlock-traders-mind
+  title: Inside a Trader's Mind
+  description: >-
+    Save 1 Ideal Blueprint in Portfolio Studio or record 2 trades to unlock
+    behavioral insights.
+  hintText: Save 1 Studio blueprint or place 2 trades to unlock.
+  ruleJson:
+    type: ANY
+    conditions:
+      - type: PORTFOLIO_BLUEPRINT
+      - type: TRADES_COUNT
+        count: 2

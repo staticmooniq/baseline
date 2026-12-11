@@ -24,9 +24,9 @@ Prerequisites: **Node.js 20+ LTS**, **Docker** (or native **PostgreSQL 16**).
    npm run db:up
    ```
    *(If hardware virtualization / Docker is unavailable on your machine, point `DATABASE_URL` and `DIRECT_URL` in `.env` at any local PostgreSQL 16 database named `baseline`.)*
-4. **Push schema & seed beginner curriculum, tickers, glossary, and demo users**
+4. **Push schema & seed beginner curriculum, tickers, glossary, content library, and demo users**
    ```bash
-   npx prisma db push && npm run db:seed
+   npx prisma db push && npm run db:seed && npm run content:import
    ```
 5. **Start the development server**
    ```bash
@@ -85,11 +85,30 @@ and complete the regulatory/compliance review documented in [docs/PROPOSALS.md](
 ## Running Quality Checks & Tests
 
 ```bash
-npm run typecheck   # Strict TypeScript check
-npm run lint        # ESLint
-npm run test        # Vitest unit tests (money, market, tutor guardrails, copy/disclaimer audit)
-npm run test:e2e    # Playwright end-to-end tests across Phases 1–4
+npm run content:validate # Validate all /content markdown, licences, DAG prerequisites & plain-language lint
+npm run content:import   # Idempotent upsert into PostgreSQL + full-text search vectors
+npm run typecheck        # Strict TypeScript check
+npm run lint             # ESLint
+npm run test             # Vitest unit tests (money, finance math, unlocks, content validator, copy audit)
+npm run test:e2e         # Playwright end-to-end tests across Phases 1–4 and Addendum flows
 ```
+
+---
+
+## Content Library & Projected Database Storage Size
+
+Lessons live cleanly as Markdown + YAML frontmatter under [`/content`](content) (`/content/<track>/<module>/<lesson>.md`) and are synced into PostgreSQL via `npm run content:import` (zero redeploy needed for Admin CMS edits or new lessons). All new Addendum lessons ship in `DRAFT` status until approved in Admin -> **Review & CMS**.
+
+### Projected Free-Tier Database Size (for 1,000 Full Lessons)
+| Entity / Index Category | Average Row Footprint | 1,000-Lesson Projection |
+| :--- | :--- | :--- |
+| `Lesson` (`bodyMarkdown` + `contentJson` + `searchText` + `tsvector` GIN) | `~32 KB` per lesson + `~18 KB` GIN/B-tree index | `~50.0 MB` |
+| `Track`, `Module`, `UnlockRule`, `ContentSource`, `LessonSource`, `GlossaryTerm` | Metadata + search indexes | `~3.8 MB` |
+| `Quiz`, `Question` (~3 questions/lesson), `LessonRevision` (~2 revisions/lesson) | Structured text & version snapshots | `~15.0 MB` |
+| User data (`User`, `Portfolio`, `Order`, `Trade`, `LessonProgress`, `MissedConcept`, etc. at 500 learners) | Simulation + adaptive spaced-review rows | `~10.0 MB` |
+| **Total Projected Footprint** | **PostgreSQL (Neon / Supabase 500 MB Free Tier)** | **`~78.8 MB` (`~15.8%` of free tier)** |
+
+Because images/videos are never stored as blobs in PostgreSQL (interactive diagrams and widgets run in TypeScript/SVG), 1,000+ lessons fit comfortably inside the `$0/month` database ceiling.
 
 ---
 
@@ -97,5 +116,7 @@ npm run test:e2e    # Playwright end-to-end tests across Phases 1–4
 - [Demo Walkthrough Script](docs/DEMO_SCRIPT.md)
 - [Design System & Verified Screenshots](docs/DESIGN_SYSTEM.md)
 - [Plain-Language Copy Guide](docs/COPY_GUIDE.md)
+- [Sources & Open Licences Registry](docs/SOURCES.md)
+- [Content Editorial Review Checklist](docs/CONTENT_REVIEW.md)
 - [Assumptions Log](docs/ASSUMPTIONS.md)
 - [Proposals & Regulatory Notes](docs/PROPOSALS.md)

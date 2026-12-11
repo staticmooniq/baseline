@@ -1,0 +1,19 @@
+slug: spotting-fragile-cashflows
+title: 'Hidden Vault: Spotting Fragile Cash Flows'
+description: Detect growing profits accompanied by shrinking cash collections.
+order: 10
+visibility: hidden
+unlockRule:
+  slug: unlock-fragile-cashflow
+  title: Spotting Fragile Cash Flows
+  description: >-
+    Complete 6 lessons across any track and reach 200 XP to unlock company
+    forensics.
+  hintText: Complete 6 lessons & earn 200 XP to unlock.
+  ruleJson:
+    type: ALL
+    conditions:
+      - type: LESSONS_COMPLETED
+        count: 6
+      - type: MIN_XP
+        xp: 200

@@ -1,0 +1,17 @@
+slug: legendary-market-crashes
+title: 'Hidden Vault: Legendary Market Crashes (1929–2020)'
+description: Pattern history across four major financial turning points.
+order: 10
+visibility: hidden
+unlockRule:
+  slug: unlock-legendary-crashes
+  title: Legendary Market Crashes
+  description: Finish 10 lessons and earn 400 XP to unlock the century crash archive.
+  hintText: Complete 10 lessons & earn 400 XP to unlock.
+  ruleJson:
+    type: ALL
+    conditions:
+      - type: LESSONS_COMPLETED
+        count: 10
+      - type: MIN_XP
+        xp: 400

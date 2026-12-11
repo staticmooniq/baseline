@@ -332,7 +332,24 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         </div>
       </header>
 
-      <main className="mx-auto max-w-7xl px-4 pb-24 pt-6 sm:px-6 lg:pb-12">{children}</main>
+      <main className="mx-auto max-w-7xl px-4 pb-8 pt-6 sm:px-6">{children}</main>
+
+      <footer className="mx-auto max-w-7xl border-t border-border-subtle/70 px-4 pb-24 pt-5 text-xs text-text-muted sm:px-6 lg:pb-8">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <span>{BRAND.name} · Made by Vismay</span>
+          <div className="flex flex-wrap items-center gap-4">
+            <Link href="/about" className="hover:text-text-primary">
+              About
+            </Link>
+            <Link href="/credits" className="hover:text-text-primary">
+              Credits
+            </Link>
+            <Link href="/corrections" className="hover:text-text-primary">
+              Corrections
+            </Link>
+          </div>
+        </div>
+      </footer>
 
       {/* Mobile & tablet bottom navigation bar (< 1024px) */}
       <nav

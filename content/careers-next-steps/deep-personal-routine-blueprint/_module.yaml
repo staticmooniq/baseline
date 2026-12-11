@@ -1,0 +1,16 @@
+slug: deep-personal-routine-blueprint
+title: 'Hidden Vault: Complete Personal Finance Checklist'
+description: End-to-end lifelong checklist uniting protection, buffers & growth.
+order: 11
+visibility: hidden
+unlockRule:
+  slug: unlock-deep-routine
+  title: Complete Personal Finance Checklist
+  description: Reach 500 XP and complete 1 Portfolio Studio blueprint to unlock.
+  hintText: Reach 500 XP & build 1 Studio blueprint to unlock.
+  ruleJson:
+    type: ALL
+    conditions:
+      - type: MIN_XP
+        xp: 500
+      - type: PORTFOLIO_BLUEPRINT

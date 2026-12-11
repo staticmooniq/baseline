@@ -9,7 +9,9 @@ import {
   ArrowUpRight,
   BookOpen,
   CandlestickChart,
+  Clock,
   PieChart,
+  RotateCcw,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -92,6 +94,28 @@ export default function DashboardPage() {
     queryFn: async () => {
       const r = await fetch(`/api/portfolios/${portId}`);
       if (!r.ok) throw new Error("Failed");
+      return r.json();
+    },
+  });
+
+  const recsQuery = useQuery<{
+    dailyOneMinuteLesson: {
+      slug: string;
+      title: string;
+      summary: string;
+      estimatedMinutes: number;
+    } | null;
+    revisitThese: Array<{
+      conceptTag: string;
+      recommendedLesson: { slug: string; title: string } | null;
+    }>;
+    dueReviews: Array<{ scheduleId: string }>;
+  }>({
+    queryKey: ["learn-recommendations"],
+    retry: false,
+    queryFn: async () => {
+      const r = await fetch("/api/learn/recommendations");
+      if (!r.ok) throw new Error("Skipped");
       return r.json();
     },
   });
@@ -300,6 +324,54 @@ export default function DashboardPage() {
           )}
         </section>
       </div>
+
+      {/* Daily One-Minute Lesson & Revisit Strip */}
+      {recsQuery.data?.dailyOneMinuteLesson || (recsQuery.data?.revisitThese.length ?? 0) > 0 ? (
+        <section className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-border-subtle bg-bg-surface p-5">
+          {recsQuery.data?.dailyOneMinuteLesson ? (
+            <div className="max-w-xl">
+              <span className="inline-flex items-center gap-1.5 text-xs font-medium text-accent">
+                <Clock className="h-3.5 w-3.5" strokeWidth={1.5} />
+                One-minute money lesson
+              </span>
+              <h2 className="mt-1 text-base font-medium text-text-primary">
+                {recsQuery.data.dailyOneMinuteLesson.title}
+              </h2>
+              <p className="mt-0.5 text-xs text-text-secondary">
+                {recsQuery.data.dailyOneMinuteLesson.summary}
+              </p>
+            </div>
+          ) : (
+            <div className="max-w-xl">
+              <span className="inline-flex items-center gap-1.5 text-xs font-medium text-accent">
+                <RotateCcw className="h-3.5 w-3.5" strokeWidth={1.5} />
+                Refresher waiting
+              </span>
+              <p className="mt-1 text-xs text-text-secondary">
+                Revisit concepts from your recent quizzes to strengthen what you&apos;ve learned.
+              </p>
+            </div>
+          )}
+
+          <div className="flex flex-wrap items-center gap-2">
+            {(recsQuery.data?.revisitThese.length ?? 0) > 0 ? (
+              <Link href="/learn">
+                <Button variant="secondary" size="sm">
+                  Revisit ({recsQuery.data?.revisitThese.length})
+                </Button>
+              </Link>
+            ) : null}
+            {recsQuery.data?.dailyOneMinuteLesson ? (
+              <Link href={`/learn/lessons/${recsQuery.data.dailyOneMinuteLesson.slug}`}>
+                <Button size="sm">
+                  Read quick lesson
+                  <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
+                </Button>
+              </Link>
+            ) : null}
+          </div>
+        </section>
+      ) : null}
     </div>
   );
 }

@@ -275,7 +275,18 @@ export default function LandingPage() {
       {/* Footer */}
       <footer className="border-t border-border-subtle py-10">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 text-xs text-text-muted sm:px-6">
-          <span>{BRAND.name} · Free educational FinTech &amp; paper-trading lab</span>
+          <div className="flex flex-wrap items-center gap-4">
+            <span>{BRAND.name} · Made by Vismay</span>
+            <Link href="/about" className="hover:text-text-primary">
+              About
+            </Link>
+            <Link href="/credits" className="hover:text-text-primary">
+              Credits
+            </Link>
+            <Link href="/corrections" className="hover:text-text-primary">
+              Corrections
+            </Link>
+          </div>
           <Disclaimer />
         </div>
       </footer>

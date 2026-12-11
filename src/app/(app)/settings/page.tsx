@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Compass, Download, RotateCcw, Trash2 } from "lucide-react";
@@ -188,6 +189,30 @@ export default function SettingsPage() {
             <Trash2 className="h-4 w-4" strokeWidth={1.5} />
             Delete account
           </Button>
+        </div>
+      </section>
+
+      <section className="space-y-3 rounded-2xl border border-border-subtle bg-bg-surface p-6">
+        <h2 className="text-sm font-medium text-text-primary">About, sources &amp; transparency</h2>
+        <p className="text-xs text-text-secondary">
+          Read the story behind Baseline, open source licences, and the public corrections log.
+        </p>
+        <div className="flex flex-wrap gap-2">
+          <Link href="/about">
+            <Button variant="secondary" size="sm">
+              About Baseline
+            </Button>
+          </Link>
+          <Link href="/credits">
+            <Button variant="secondary" size="sm">
+              Sources &amp; credits
+            </Button>
+          </Link>
+          <Link href="/corrections">
+            <Button variant="secondary" size="sm">
+              Corrections log
+            </Button>
+          </Link>
         </div>
       </section>
 

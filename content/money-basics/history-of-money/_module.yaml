@@ -1,0 +1,17 @@
+slug: history-of-money
+title: The History of Money
+description: From barter and coinage to modern instant digital rails.
+order: 10
+visibility: hidden
+unlockRule:
+  slug: unlock-history-of-money
+  title: The History of Money Vault
+  description: Complete 4 lessons and reach 100 XP to unlock how human trust built money.
+  hintText: Complete 4 lessons & earn 100 XP to unlock this hidden vault.
+  ruleJson:
+    type: ALL
+    conditions:
+      - type: LESSONS_COMPLETED
+        count: 4
+      - type: MIN_XP
+        xp: 100
