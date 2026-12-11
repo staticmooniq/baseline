@@ -1,6 +1,6 @@
 {
-  "name": "Baseline — FinTech Learning & Paper Trading",
-  "short_name": "Baseline",
+  "name": "idkStock — FinTech Learning & Paper Trading",
+  "short_name": "idkStock",
   "description": "Learn investing, stocks, and portfolios from zero with virtual money. Educational simulation only.",
   "start_url": "/dashboard",
   "scope": "/",

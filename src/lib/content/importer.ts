@@ -314,7 +314,8 @@ export async function importValidatedContent(
           : mappedReview;
 
       if (!preserveAdmin) {
-        const bodyChanged = existing.bodyMarkdown !== item.bodyMarkdown || existing.title !== fm.title;
+        const bodyChanged =
+          existing.bodyMarkdown !== item.bodyMarkdown || existing.title !== fm.title;
         const nextVersion = bodyChanged ? existing.version + 1 : existing.version;
         await prisma.lesson.update({
           where: { id: existing.id },
@@ -456,7 +457,9 @@ export async function importValidatedContent(
   const grouped = await prisma.lesson.findMany({
     select: {
       reviewStatus: true,
-      module: { select: { track: { select: { title: true } }, course: { select: { title: true } } } },
+      module: {
+        select: { track: { select: { title: true } }, course: { select: { title: true } } },
+      },
     },
   });
 

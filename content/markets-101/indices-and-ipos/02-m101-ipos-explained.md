@@ -19,17 +19,17 @@ widget: null
 practiceSymbol: null
 visibility: public
 unlockRule: null
-region: global
+region: india
 reviewStatus: draft
 reviewedBy: null
 lastReviewed: null
 isOutlineOnly: false
 structuredConfig: null
 sources:
-  - title: Initial Public Offerings (IPOs) — Investor Bulletin
-    publisher: Investor.gov (U.S. SEC)
-    url: https://www.investor.gov/introduction-investing/investing-basics/investment-products/stocks
-    licence: Public Domain (US Government)
+  - title: SEBI Investor Awareness — Initial Public Offerings (IPOs)
+    publisher: Securities and Exchange Board of India (SEBI)
+    url: https://investor.sebi.gov.in/
+    licence: SEBI Educational Attribution
     retrievedOn: '2026-12-11'
 ---
 
@@ -42,7 +42,7 @@ An **IPO (Initial Public Offering)** is when a private business sells shares to 
 Before touching any IPO hype, check official prospectus documents (like DRHP filings): is the money growing the business, or merely cashing out early backers at steep prices?
 
 ## Real-life example
-Historical lesson: Across global IPO waves (including 2021 tech listings in both the US and India), many high-hype loss-making debuts traded sharply lower a year after listing day once lock-ups ended.
+Historical lesson: Across Indian IPO waves (including high-hype 2021 tech listings on NSE and BSE), many loss-making debuts traded sharply below listing price within a year once lock-ins expired.
 
 ## Try it
 Search any recently public ticker in Trade and compare steady profitable businesses against volatile hype cycles.
@@ -72,4 +72,4 @@ Applying blindly to every IPO based solely on social 'Grey Market Premium' rumor
 ```
 
 ## Sources
-- **Initial Public Offerings (IPOs) — Investor Bulletin** — Investor.gov (U.S. SEC) (Public Domain (US Government), retrieved 2026-12-11): https://www.investor.gov/introduction-investing/investing-basics/investment-products/stocks
+- **SEBI Investor Awareness — Initial Public Offerings (IPOs)** — Securities and Exchange Board of India (SEBI) (SEBI Educational Attribution, retrieved 2026-12-11): https://investor.sebi.gov.in/

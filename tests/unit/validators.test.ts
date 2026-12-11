@@ -13,12 +13,12 @@ describe("API input validators", () => {
     expect(badSignup.success).toBe(false);
 
     const goodLogin = loginSchema.safeParse({
-      email: "Learner@Baseline.Demo",
+      email: "Learner@idkStock.Demo",
       password: "Password123",
     });
     expect(goodLogin.success).toBe(true);
     if (goodLogin.success) {
-      expect(goodLogin.data.email).toBe("learner@baseline.demo");
+      expect(goodLogin.data.email).toBe("learner@idkstock.demo");
     }
   });
 

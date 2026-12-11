@@ -9,7 +9,7 @@ export function jsonError(message: string, status = 400) {
 }
 
 export function serverError(err: unknown) {
-  console.error("[Baseline Server Error]", err);
+  console.error("[idkStock Server Error]", err);
   return NextResponse.json(
     { error: "Something went wrong on our side. Try again in a moment." },
     { status: 500 }

@@ -17,7 +17,7 @@ widget: null
 practiceSymbol: null
 visibility: hidden
 unlockRule: unlock-deep-routine
-region: global
+region: india
 reviewStatus: draft
 reviewedBy: null
 lastReviewed: null
@@ -25,9 +25,9 @@ isOutlineOnly: true
 structuredConfig: null
 sources:
   - title: Personal Financial Fluency Roadmap
-    publisher: Investor.gov (U.S. SEC)
-    url: https://www.investor.gov/introduction-investing/getting-started/saving-and-investing-roadmap
-    licence: Public Domain (US Government)
+    publisher: Securities and Exchange Board of India (SEBI)
+    url: https://investor.sebi.gov.in/
+    licence: SEBI Educational Attribution
     retrievedOn: '2026-12-11'
 ---
 

@@ -19,7 +19,7 @@ widget: null
 practiceSymbol: null
 visibility: public
 unlockRule: null
-region: global
+region: india
 reviewStatus: draft
 reviewedBy: null
 lastReviewed: null
@@ -34,7 +34,7 @@ sources:
 ---
 
 ## Hook
-In March 2020, Indian and US markets hit brief '15-minute pauses' — why did exchanges hit pause?
+In March 2020, Indian stock exchanges hit brief '45-minute cooling pauses' — why did exchanges hit pause?
 
 ## Plain explanation
 Just like a home circuit breaker trips before overloaded wires burn, stock exchanges build in **circuit breakers** (automatic brief trading halts when market indices fall 10%, 15%, or 20% in one day).
@@ -42,7 +42,7 @@ Just like a home circuit breaker trips before overloaded wires burn, stock excha
 Those short pauses give panicked humans and automated bots 15–45 minutes to catch their breath and read facts calmly.
 
 ## Real-life example
-Historical fact: Both India's NSE/BSE and US NYSE triggered brief lower circuit cooling halts during March 2020 panic mornings cleanly without breaking settlement.
+Historical fact: Both India's NSE and BSE triggered automatic lower circuit cooling halts under SEBI rules during March 2020 volatility without breaking T+ settlement.
 
 ## Try it
 Remember that calm halts exist to protect orderly price discovery — avoid frantically spamming orders into freezes.

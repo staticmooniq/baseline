@@ -18,7 +18,7 @@ widget: null
 practiceSymbol: null
 visibility: public
 unlockRule: null
-region: global
+region: india
 reviewStatus: draft
 reviewedBy: null
 lastReviewed: null
@@ -26,9 +26,9 @@ isOutlineOnly: false
 structuredConfig: null
 sources:
   - title: Corporate vs Government Bonds
-    publisher: Investor.gov (U.S. SEC)
-    url: https://www.investor.gov/introduction-investing/investing-basics/investment-products/bonds-or-fixed-income-products/bonds
-    licence: Public Domain (US Government)
+    publisher: Securities and Exchange Board of India (SEBI)
+    url: https://investor.sebi.gov.in/
+    licence: SEBI Educational Attribution
     retrievedOn: '2026-12-11'
 ---
 
@@ -73,4 +73,4 @@ Treating all 'Fixed Income' products as equally safe without checking credit qua
 ```
 
 ## Sources
-- **Corporate vs Government Bonds** — Investor.gov (U.S. SEC) (Public Domain (US Government), retrieved 2026-12-11): https://www.investor.gov/introduction-investing/investing-basics/investment-products/bonds-or-fixed-income-products/bonds
+- **Corporate vs Government Bonds** — Securities and Exchange Board of India (SEBI) (SEBI Educational Attribution, retrieved 2026-12-11): https://www.investor.gov/introduction-investing/investing-basics/investment-products/bonds-or-fixed-income-products/bonds

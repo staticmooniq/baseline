@@ -17,7 +17,7 @@ widget: null
 practiceSymbol: null
 visibility: public
 unlockRule: null
-region: global
+region: india
 reviewStatus: draft
 reviewedBy: null
 lastReviewed: null

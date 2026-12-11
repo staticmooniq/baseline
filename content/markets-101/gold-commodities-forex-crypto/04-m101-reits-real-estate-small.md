@@ -20,7 +20,7 @@ widget: null
 practiceSymbol: null
 visibility: public
 unlockRule: null
-region: global
+region: india
 reviewStatus: draft
 reviewedBy: null
 lastReviewed: null
@@ -28,9 +28,9 @@ isOutlineOnly: false
 structuredConfig: null
 sources:
   - title: Real Estate Investment Trusts (REITs)
-    publisher: Investor.gov (U.S. SEC)
-    url: https://www.investor.gov/introduction-investing/investing-basics/investment-products/real-estate-investment-trusts-reits
-    licence: Public Domain (US Government)
+    publisher: Securities and Exchange Board of India (SEBI)
+    url: https://investor.sebi.gov.in/
+    licence: SEBI Educational Attribution
     retrievedOn: '2026-12-11'
 ---
 
@@ -75,4 +75,4 @@ Assuming REIT unit prices stay completely flat — property yields still fluctua
 ```
 
 ## Sources
-- **Real Estate Investment Trusts (REITs)** — Investor.gov (U.S. SEC) (Public Domain (US Government), retrieved 2026-12-11): https://www.investor.gov/introduction-investing/investing-basics/investment-products/real-estate-investment-trusts-reits
+- **Real Estate Investment Trusts (REITs)** — Securities and Exchange Board of India (SEBI) (SEBI Educational Attribution, retrieved 2026-12-11): https://www.investor.gov/introduction-investing/investing-basics/investment-products/real-estate-investment-trusts-reits

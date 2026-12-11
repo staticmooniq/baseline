@@ -256,7 +256,10 @@ function parseQuestions(
       const parsed = JSON.parse(fs.readFileSync(siblingQuizPath, "utf8"));
       const arr = z.array(quickCheckQuestionSchema).min(2).max(4).safeParse(parsed);
       if (!arr.success) {
-        return { questions: [], error: `Sibling quiz JSON invalid: ${arr.error.issues[0]?.message}` };
+        return {
+          questions: [],
+          error: `Sibling quiz JSON invalid: ${arr.error.issues[0]?.message}`,
+        };
       }
       return { questions: arr.data };
     } catch {
@@ -275,7 +278,10 @@ function parseQuestions(
     const loaded = loadYaml(fenceMatch[1]!);
     const arr = z.array(quickCheckQuestionSchema).min(2).max(4).safeParse(loaded);
     if (!arr.success) {
-      return { questions: [], error: `Quick check schema invalid: ${arr.error.issues[0]?.message}` };
+      return {
+        questions: [],
+        error: `Quick check schema invalid: ${arr.error.issues[0]?.message}`,
+      };
     }
     for (const q of arr.data) {
       if (q.correctAnswerIndex >= q.options.length) {
@@ -299,7 +305,11 @@ function lintPlainLanguage(
 ) {
   for (const { label, re } of BANNED_PROSE_REGEXES) {
     if (re.test(text)) {
-      issues.push({ file: fileRel, severity: "error", message: `Banned prose (${label}) detected.` });
+      issues.push({
+        file: fileRel,
+        severity: "error",
+        message: `Banned prose (${label}) detected.`,
+      });
     }
   }
 
@@ -376,7 +386,10 @@ export function validateContentDirectory(rootDir: string): ValidatedContentSet {
           sourceTitle: z.string().min(2),
           sourceLicence: z
             .string()
-            .refine((v) => (PERMITTED_LICENCES as readonly string[]).includes(v), "Invalid glossary licence"),
+            .refine(
+              (v) => (PERMITTED_LICENCES as readonly string[]).includes(v),
+              "Invalid glossary licence"
+            ),
           sourceUrl: z.string().url(),
         })
       );
@@ -537,7 +550,10 @@ export function validateContentDirectory(rootDir: string): ValidatedContentSet {
         }
         seenLessonIds.add(fm.id);
 
-        if ((fm.reviewStatus === "reviewed" || fm.reviewStatus === "approved") && (!fm.reviewedBy || !fm.lastReviewed)) {
+        if (
+          (fm.reviewStatus === "reviewed" || fm.reviewStatus === "approved") &&
+          (!fm.reviewedBy || !fm.lastReviewed)
+        ) {
           issues.push({
             file: relPath,
             severity: "error",

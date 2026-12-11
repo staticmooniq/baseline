@@ -20,7 +20,7 @@ widget: null
 practiceSymbol: HDFCBANK.NS
 visibility: hidden
 unlockRule: unlock-order-book
-region: global
+region: india
 reviewStatus: draft
 reviewedBy: null
 lastReviewed: null

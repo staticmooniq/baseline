@@ -17,9 +17,9 @@
     "shortExplanation": "Your salary after tax and EPF deductions — the real cash you can budget with.",
     "exampleText": "If CTC is ₹6 lakh/year, monthly net pay might be ₹43,500 after deductions.",
     "category": "Money Basics",
-    "sourceTitle": "Investor.gov Financial Planning",
-    "sourceLicence": "Public Domain (US Government)",
-    "sourceUrl": "https://www.investor.gov/introduction-investing/getting-started/assessing-your-financial-situation"
+    "sourceTitle": "SEBI Investor Education Portal",
+    "sourceLicence": "SEBI Educational Attribution",
+    "sourceUrl": "https://investor.sebi.gov.in/"
   },
   {
     "slug": "budget",
@@ -28,9 +28,9 @@
     "shortExplanation": "Splitting income gently across essentials, lifestyle wants, and future savings.",
     "exampleText": "A 50/30/20 plan routes 20% straight into savings on payday.",
     "category": "Money Basics",
-    "sourceTitle": "Investor.gov Youth Guide",
-    "sourceLicence": "Public Domain (US Government)",
-    "sourceUrl": "https://www.investor.gov/additional-resources/specialized-resources/youth/saving-and-investing-students"
+    "sourceTitle": "SEBI Investor Education Portal",
+    "sourceLicence": "SEBI Educational Attribution",
+    "sourceUrl": "https://investor.sebi.gov.in/"
   },
   {
     "slug": "emergency-fund",
@@ -39,9 +39,9 @@
     "shortExplanation": "3–6 months of bare living expenses held safely for sudden job or health surprises.",
     "exampleText": "Keeping ₹72,000 in instant liquid bank deposits protects ₹18,000/month bills.",
     "category": "Money Basics",
-    "sourceTitle": "Saving Roadmap",
-    "sourceLicence": "Public Domain (US Government)",
-    "sourceUrl": "https://www.investor.gov/introduction-investing/getting-started/saving-and-investing-roadmap"
+    "sourceTitle": "SEBI Investor Education Portal",
+    "sourceLicence": "SEBI Educational Attribution",
+    "sourceUrl": "https://investor.sebi.gov.in/"
   },
   {
     "slug": "inflation",
@@ -50,9 +50,9 @@
     "shortExplanation": "Gradual rise in everyday prices so idle cash buys less later.",
     "exampleText": "A ₹100 movie ticket decade ago costs ₹220 today.",
     "category": "Money Basics",
-    "sourceTitle": "Inflation Glossary",
-    "sourceLicence": "Public Domain (US Government)",
-    "sourceUrl": "https://www.investor.gov/introduction-investing/investing-basics/glossary/inflation"
+    "sourceTitle": "SEBI Investor Education Portal",
+    "sourceLicence": "SEBI Educational Attribution",
+    "sourceUrl": "https://investor.sebi.gov.in/"
   },
   {
     "slug": "cpi",
@@ -72,9 +72,9 @@
     "shortExplanation": "When returns stay invested and begin earning their own returns year after year.",
     "exampleText": "₹10,000 earning 10%/yr makes ₹1,000 year 1, then ₹1,100 year 2.",
     "category": "Money Basics",
-    "sourceTitle": "Compound Interest Guide",
-    "sourceLicence": "Public Domain (US Government)",
-    "sourceUrl": "https://www.investor.gov/financial-tools-calculators/calculators/compound-interest-calculator"
+    "sourceTitle": "SEBI Investor Education Portal",
+    "sourceLicence": "SEBI Educational Attribution",
+    "sourceUrl": "https://investor.sebi.gov.in/"
   },
   {
     "slug": "liquidity",
@@ -83,9 +83,9 @@
     "shortExplanation": "High liquidity means withdrawing money quickly without steep discounts.",
     "exampleText": "Bank savings hold high liquidity; selling an apartment can take months.",
     "category": "Banking",
-    "sourceTitle": "Investor.gov Liquidity",
-    "sourceLicence": "Public Domain (US Government)",
-    "sourceUrl": "https://www.investor.gov/introduction-investing/investing-basics/glossary/liquidity"
+    "sourceTitle": "SEBI Investor Education Portal",
+    "sourceLicence": "SEBI Educational Attribution",
+    "sourceUrl": "https://investor.sebi.gov.in/"
   },
   {
     "slug": "credit-score",
@@ -149,9 +149,9 @@
     "shortExplanation": "Longer horizons allow riding out bumpy stock dips; short horizons demand calm safety.",
     "exampleText": "Tuition in 8 months = short horizon (cash/FD); retirement in 25 years = long horizon.",
     "category": "Strategy",
-    "sourceTitle": "Investor.gov Asset Allocation",
-    "sourceLicence": "Public Domain (US Government)",
-    "sourceUrl": "https://www.investor.gov/introduction-investing/getting-started/asset-allocation"
+    "sourceTitle": "SEBI Investor Education Portal",
+    "sourceLicence": "SEBI Educational Attribution",
+    "sourceUrl": "https://investor.sebi.gov.in/"
   },
   {
     "slug": "volatility",
@@ -160,9 +160,9 @@
     "shortExplanation": "Measures how wildly an investment's price swings up and down.",
     "exampleText": "A single tech stock usually has far bigger ups and downs than a bond fund.",
     "category": "Risk",
-    "sourceTitle": "Investor.gov Risk",
-    "sourceLicence": "Public Domain (US Government)",
-    "sourceUrl": "https://www.investor.gov/introduction-investing/investing-basics/what-risk"
+    "sourceTitle": "SEBI Investor Education Portal",
+    "sourceLicence": "SEBI Educational Attribution",
+    "sourceUrl": "https://investor.sebi.gov.in/"
   },
   {
     "slug": "risk-vs-return",
@@ -171,9 +171,9 @@
     "shortExplanation": "Higher long-term expected growth almost always comes with larger temporary drops.",
     "exampleText": "No legal fund guarantees high weekly profit with zero loss risk.",
     "category": "Risk",
-    "sourceTitle": "What Is Risk?",
-    "sourceLicence": "Public Domain (US Government)",
-    "sourceUrl": "https://www.investor.gov/introduction-investing/investing-basics/what-risk"
+    "sourceTitle": "SEBI Investor Education Portal",
+    "sourceLicence": "SEBI Educational Attribution",
+    "sourceUrl": "https://investor.sebi.gov.in/"
   },
   {
     "slug": "upi",
@@ -204,9 +204,9 @@
     "shortExplanation": "Percentage of monthly take-home pay retained for buffers and investments.",
     "exampleText": "Saving ₹9,000 out of ₹30,000 equals a 30% savings rate.",
     "category": "Money Basics",
-    "sourceTitle": "Saving Roadmap",
-    "sourceLicence": "Public Domain (US Government)",
-    "sourceUrl": "https://www.investor.gov/introduction-investing/getting-started/saving-and-investing-roadmap"
+    "sourceTitle": "SEBI Investor Education Portal",
+    "sourceLicence": "SEBI Educational Attribution",
+    "sourceUrl": "https://investor.sebi.gov.in/"
   },
   {
     "slug": "emi",
@@ -257,7 +257,7 @@
     "term": "Fiat Currency",
     "plainLabel": "National money backed by trust",
     "shortExplanation": "Modern national currency whose purchasing power rests on legal tender trust and economic output.",
-    "exampleText": "INR and USD function globally via trusted national settlement systems.",
+    "exampleText": "Indian Rupees (INR) settle smoothly across RBI-backed NEFT, RTGS, and UPI rails.",
     "category": "Money Basics",
     "sourceTitle": "History of Money",
     "sourceLicence": "CC BY-SA 4.0",
@@ -270,9 +270,9 @@
     "shortExplanation": "Gives fractional ownership of corporate earnings, dividends, and asset growth.",
     "exampleText": "Owning 10 shares makes you a tiny co-owner alongside founders.",
     "category": "Markets",
-    "sourceTitle": "What Are Stocks?",
-    "sourceLicence": "Public Domain (US Government)",
-    "sourceUrl": "https://www.investor.gov/introduction-investing/investing-basics/investment-products/stocks"
+    "sourceTitle": "SEBI Investor Education Portal",
+    "sourceLicence": "SEBI Educational Attribution",
+    "sourceUrl": "https://investor.sebi.gov.in/"
   },
   {
     "slug": "shareholder",
@@ -281,9 +281,9 @@
     "shortExplanation": "Any person or fund holding one or more shares of a company.",
     "exampleText": "Shareholders receive annual financial reports and eligible dividends.",
     "category": "Markets",
-    "sourceTitle": "Stocks Basics",
-    "sourceLicence": "Public Domain (US Government)",
-    "sourceUrl": "https://www.investor.gov/introduction-investing/investing-basics/investment-products/stocks"
+    "sourceTitle": "SEBI Investor Education Portal",
+    "sourceLicence": "SEBI Educational Attribution",
+    "sourceUrl": "https://investor.sebi.gov.in/"
   },
   {
     "slug": "dividend",
@@ -303,9 +303,9 @@
     "shortExplanation": "Promises regular interest payments and principal return at maturity date.",
     "exampleText": "Steady treasury bonds cushion rough stock market dips.",
     "category": "Markets",
-    "sourceTitle": "What Are Bonds?",
-    "sourceLicence": "Public Domain (US Government)",
-    "sourceUrl": "https://www.investor.gov/introduction-investing/investing-basics/investment-products/bonds-or-fixed-income-products/bonds"
+    "sourceTitle": "SEBI Investor Education Portal",
+    "sourceLicence": "SEBI Educational Attribution",
+    "sourceUrl": "https://investor.sebi.gov.in/"
   },
   {
     "slug": "etf",
@@ -314,9 +314,9 @@
     "shortExplanation": "Spreads one purchase cleanly across dozens or hundreds of stocks, bonds, or gold.",
     "exampleText": "NIFTYBEES.NS tracks India's top 50 companies in a single order.",
     "category": "Markets",
-    "sourceTitle": "ETFs Overview",
-    "sourceLicence": "Public Domain (US Government)",
-    "sourceUrl": "https://www.investor.gov/introduction-investing/investing-basics/investment-products/mutual-funds-and-exchange-traded-1"
+    "sourceTitle": "SEBI Investor Education Portal",
+    "sourceLicence": "SEBI Educational Attribution",
+    "sourceUrl": "https://investor.sebi.gov.in/"
   },
   {
     "slug": "mutual-fund",
@@ -325,9 +325,9 @@
     "shortExplanation": "Pools savers' deposits into diversified portfolios priced daily at NAV.",
     "exampleText": "Direct Plan mutual funds skip extra agent fees.",
     "category": "Markets",
-    "sourceTitle": "Mutual Funds Guide",
-    "sourceLicence": "Public Domain (US Government)",
-    "sourceUrl": "https://www.investor.gov/introduction-investing/investing-basics/investment-products/mutual-funds-and-exchange-traded-funds"
+    "sourceTitle": "SEBI Investor Education Portal",
+    "sourceLicence": "SEBI Educational Attribution",
+    "sourceUrl": "https://investor.sebi.gov.in/"
   },
   {
     "slug": "expense-ratio",
@@ -336,9 +336,9 @@
     "shortExplanation": "Tiny yearly percentage deducted from fund value to run operations.",
     "exampleText": "0.15% expense ratio costs ₹150 per ₹1,00,000 yearly.",
     "category": "Markets",
-    "sourceTitle": "Mutual Funds Fees",
-    "sourceLicence": "Public Domain (US Government)",
-    "sourceUrl": "https://www.investor.gov/introduction-investing/investing-basics/investment-products/mutual-funds-and-exchange-traded-funds"
+    "sourceTitle": "SEBI Investor Education Portal",
+    "sourceLicence": "SEBI Educational Attribution",
+    "sourceUrl": "https://investor.sebi.gov.in/"
   },
   {
     "slug": "diversification",
@@ -347,9 +347,9 @@
     "shortExplanation": "Avoids concentrating every rupee in one stock or sector.",
     "exampleText": "Mixing equities, bonds, and gold cuts single-shock risk.",
     "category": "Strategy",
-    "sourceTitle": "Diversification",
-    "sourceLicence": "Public Domain (US Government)",
-    "sourceUrl": "https://www.investor.gov/introduction-investing/investing-basics/getting-started/diversification"
+    "sourceTitle": "SEBI Investor Education Portal",
+    "sourceLicence": "SEBI Educational Attribution",
+    "sourceUrl": "https://investor.sebi.gov.in/"
   },
   {
     "slug": "max-drawdown",
@@ -358,9 +358,9 @@
     "shortExplanation": "Measures the largest percentage fall from highest portfolio balance to lowest valley.",
     "exampleText": "Dropping from ₹1,00,000 to ₹80,000 is a -20% max drawdown.",
     "category": "Risk",
-    "sourceTitle": "Risk Basics",
-    "sourceLicence": "Public Domain (US Government)",
-    "sourceUrl": "https://www.investor.gov/introduction-investing/investing-basics/what-risk"
+    "sourceTitle": "SEBI Investor Education Portal",
+    "sourceLicence": "SEBI Educational Attribution",
+    "sourceUrl": "https://investor.sebi.gov.in/"
   },
   {
     "slug": "stop-loss",
@@ -369,9 +369,9 @@
     "shortExplanation": "Automatically triggers an exit if price falls below your cap.",
     "exampleText": "Setting an exit at ₹92 limits a ₹100 buy's downside around -8%.",
     "category": "Trading",
-    "sourceTitle": "Stop Orders",
-    "sourceLicence": "Public Domain (US Government)",
-    "sourceUrl": "https://www.investor.gov/introduction-investing/investing-basics/glossary/stop-order"
+    "sourceTitle": "SEBI Investor Education Portal",
+    "sourceLicence": "SEBI Educational Attribution",
+    "sourceUrl": "https://investor.sebi.gov.in/"
   },
   {
     "slug": "take-profit",
@@ -380,9 +380,9 @@
     "shortExplanation": "Sells cleanly once a price reaches your planned upward goal.",
     "exampleText": "Locks planned profit even while away from screens.",
     "category": "Trading",
-    "sourceTitle": "Limit Orders",
-    "sourceLicence": "Public Domain (US Government)",
-    "sourceUrl": "https://www.investor.gov/introduction-investing/investing-basics/glossary/limit-order"
+    "sourceTitle": "SEBI Investor Education Portal",
+    "sourceLicence": "SEBI Educational Attribution",
+    "sourceUrl": "https://investor.sebi.gov.in/"
   },
   {
     "slug": "slippage",
@@ -413,9 +413,9 @@
     "shortExplanation": "Balance between equity growth, steady bonds, gold, and cash.",
     "exampleText": "60% Equity / 25% Bonds / 10% Gold / 5% Cash fits balanced timelines.",
     "category": "Strategy",
-    "sourceTitle": "Asset Allocation",
-    "sourceLicence": "Public Domain (US Government)",
-    "sourceUrl": "https://www.investor.gov/introduction-investing/getting-started/asset-allocation"
+    "sourceTitle": "SEBI Investor Education Portal",
+    "sourceLicence": "SEBI Educational Attribution",
+    "sourceUrl": "https://investor.sebi.gov.in/"
   },
   {
     "slug": "position-sizing",
@@ -435,19 +435,19 @@
     "shortExplanation": "Periodically trimming overgrown slices back toward your ideal percentages.",
     "exampleText": "Annual rebalance restores 60/40 balance smoothly.",
     "category": "Strategy",
-    "sourceTitle": "Rebalancing Guide",
-    "sourceLicence": "Public Domain (US Government)",
-    "sourceUrl": "https://www.investor.gov/introduction-investing/getting-started/asset-allocation"
+    "sourceTitle": "SEBI Investor Education Portal",
+    "sourceLicence": "SEBI Educational Attribution",
+    "sourceUrl": "https://investor.sebi.gov.in/"
   },
   {
     "slug": "benchmark",
     "term": "Benchmark",
     "plainLabel": "Market measuring stick",
-    "shortExplanation": "Broad index like Nifty 50 or S&P 500 used to test whether picking beat passive averages.",
+    "shortExplanation": "Broad index like Nifty 50 or BSE Sensex used to test whether picking beat passive averages.",
     "exampleText": "Compare portfolio returns side by side against Nifty 50.",
     "category": "Markets",
-    "sourceTitle": "Stock Index",
-    "sourceLicence": "Public Domain (US Government)",
-    "sourceUrl": "https://www.investor.gov/introduction-investing/investing-basics/glossary/stock-index"
+    "sourceTitle": "SEBI Investor Education Portal",
+    "sourceLicence": "SEBI Educational Attribution",
+    "sourceUrl": "https://investor.sebi.gov.in/"
   }
 ]

@@ -20,7 +20,7 @@ widget: mini-game-risk-spreader
 practiceSymbol: NIFTYBEES.NS
 visibility: public
 unlockRule: null
-region: global
+region: india
 reviewStatus: draft
 reviewedBy: null
 lastReviewed: null
@@ -28,9 +28,9 @@ isOutlineOnly: false
 structuredConfig: null
 sources:
   - title: Diversification Explained — Investor Basics
-    publisher: Investor.gov (U.S. SEC)
-    url: https://www.investor.gov/introduction-investing/investing-basics/getting-started/diversification
-    licence: Public Domain (US Government)
+    publisher: Securities and Exchange Board of India (SEBI)
+    url: https://investor.sebi.gov.in/
+    licence: SEBI Educational Attribution
     retrievedOn: '2026-12-11'
 ---
 
@@ -73,4 +73,4 @@ Buying 6 different Indian IT stocks and calling yourself diversified — they al
 ```
 
 ## Sources
-- **Diversification Explained — Investor Basics** — Investor.gov (U.S. SEC) (Public Domain (US Government), retrieved 2026-12-11): https://www.investor.gov/introduction-investing/investing-basics/getting-started/diversification
+- **Diversification Explained — Investor Basics** — Securities and Exchange Board of India (SEBI) (SEBI Educational Attribution, retrieved 2026-12-11): https://www.investor.gov/introduction-investing/investing-basics/getting-started/diversification

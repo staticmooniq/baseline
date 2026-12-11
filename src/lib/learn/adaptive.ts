@@ -64,7 +64,10 @@ export async function recordSpacedReviewAndMisses(
       });
     } else {
       const nextInterval = item.isCorrect
-        ? Math.min(30, Math.max(1, Math.round(existing.intervalDays * (existing.repetitions === 0 ? 3 : 2))))
+        ? Math.min(
+            30,
+            Math.max(1, Math.round(existing.intervalDays * (existing.repetitions === 0 ? 3 : 2)))
+          )
         : 1;
       await prisma.reviewSchedule.update({
         where: { id: existing.id },
@@ -85,53 +88,81 @@ export async function recordSpacedReviewAndMisses(
  * spaced review prompts, and a daily 1-minute approved money lesson.
  */
 export async function getAdaptiveLearningFeed(userId: string) {
-  const [profile, completedRows, missedRows, dueReviews, recentOrders, feedbackRows, approvedLessons] =
-    await Promise.all([
-      prisma.profile.findUnique({ where: { userId } }),
-      prisma.lessonProgress.findMany({
-        where: { userId, completed: true },
-        select: { lessonId: true },
-      }),
-      prisma.missedConcept.findMany({
-        where: { userId, resolvedAt: null },
-        orderBy: { lastMissedAt: "desc" },
-        take: 6,
-      }),
-      prisma.reviewSchedule.findMany({
-        where: { userId, nextDueAt: { lte: new Date() } },
-        include: { question: { select: { id: true, prompt: true, optionsJson: true, explanation: true, correctAnswerIndex: true } } },
-        orderBy: { nextDueAt: "asc" },
-        take: 3,
-      }),
-      prisma.order.findMany({
-        where: { portfolio: { userId } },
-        orderBy: { createdAt: "desc" },
-        take: 5,
-        select: { orderType: true, side: true },
-      }),
-      prisma.lessonFeedback.findMany({
-        where: { userId, type: { in: ["TOO_EASY", "TOO_HARD"] } },
-        orderBy: { createdAt: "desc" },
-        take: 5,
-      }),
-      prisma.lesson.findMany({
-        where: { status: "PUBLISHED", reviewStatus: "APPROVED", isOutlineOnly: false, visibility: "PUBLIC" },
-        orderBy: [{ estimatedMinutes: "asc" }, { orderIndex: "asc" }],
-        select: {
-          id: true,
-          slug: true,
-          title: true,
-          summary: true,
-          estimatedMinutes: true,
-          difficulty: true,
-          tags: true,
-          prerequisites: true,
-          contentKey: true,
-          module: { select: { title: true, track: { select: { slug: true, title: true } }, course: { select: { slug: true, title: true } } } },
+  const [
+    profile,
+    completedRows,
+    missedRows,
+    dueReviews,
+    recentOrders,
+    feedbackRows,
+    approvedLessons,
+  ] = await Promise.all([
+    prisma.profile.findUnique({ where: { userId } }),
+    prisma.lessonProgress.findMany({
+      where: { userId, completed: true },
+      select: { lessonId: true },
+    }),
+    prisma.missedConcept.findMany({
+      where: { userId, resolvedAt: null },
+      orderBy: { lastMissedAt: "desc" },
+      take: 6,
+    }),
+    prisma.reviewSchedule.findMany({
+      where: { userId, nextDueAt: { lte: new Date() } },
+      include: {
+        question: {
+          select: {
+            id: true,
+            prompt: true,
+            optionsJson: true,
+            explanation: true,
+            correctAnswerIndex: true,
+          },
         },
-        take: 100,
-      }),
-    ]);
+      },
+      orderBy: { nextDueAt: "asc" },
+      take: 3,
+    }),
+    prisma.order.findMany({
+      where: { portfolio: { userId } },
+      orderBy: { createdAt: "desc" },
+      take: 5,
+      select: { orderType: true, side: true },
+    }),
+    prisma.lessonFeedback.findMany({
+      where: { userId, type: { in: ["TOO_EASY", "TOO_HARD"] } },
+      orderBy: { createdAt: "desc" },
+      take: 5,
+    }),
+    prisma.lesson.findMany({
+      where: {
+        status: "PUBLISHED",
+        reviewStatus: "APPROVED",
+        isOutlineOnly: false,
+        visibility: "PUBLIC",
+      },
+      orderBy: [{ estimatedMinutes: "asc" }, { orderIndex: "asc" }],
+      select: {
+        id: true,
+        slug: true,
+        title: true,
+        summary: true,
+        estimatedMinutes: true,
+        difficulty: true,
+        tags: true,
+        prerequisites: true,
+        contentKey: true,
+        module: {
+          select: {
+            title: true,
+            track: { select: { slug: true, title: true } },
+            course: { select: { slug: true, title: true } },
+          },
+        },
+      },
+      take: 100,
+    }),
+  ]);
 
   const doneIds = new Set(completedRows.map((c) => c.lessonId));
   const doneKeys = new Set(
@@ -147,7 +178,9 @@ export async function getAdaptiveLearningFeed(userId: string) {
   if (tooHardCount > tooEasyCount) targetDiff = "STARTER";
 
   const missedTags = new Set(missedRows.map((m) => m.conceptTag.toLowerCase()));
-  const placedLimitOrStop = recentOrders.some((o) => o.orderType === "LIMIT" || o.orderType === "STOP_LOSS");
+  const placedLimitOrStop = recentOrders.some(
+    (o) => o.orderType === "LIMIT" || o.orderType === "STOP_LOSS"
+  );
 
   // Revisit-these items matched to missed concepts
   const revisitThese = missedRows.map((m) => {

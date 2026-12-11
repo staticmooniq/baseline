@@ -10,7 +10,7 @@ test("Phase 4 polish: scroll-driven landing visuals, reading progress, PWA manif
   const manifestRes = await page.request.get("/manifest.webmanifest");
   expect(manifestRes.status()).toBe(200);
   const manifestJson = await manifestRes.json();
-  expect(manifestJson.name).toContain("Baseline");
+  expect(manifestJson.name).toContain("idkStock");
 
   // 2. Landing page scroll progress bar + interactive scroll-scrubbed compounding curve
   await page.goto("/");
@@ -32,7 +32,7 @@ test("Phase 4 polish: scroll-driven landing visuals, reading progress, PWA manif
   // Reset motion preference and sign in as learner to check sticky lesson scroll meter
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("/auth/login");
-  await page.getByLabel("Email address").fill("learner@baseline.demo");
+  await page.getByLabel("Email address").fill("learner@idkstock.demo");
   await page.getByLabel("Password").fill("LearnSafe123!");
   await page.getByRole("button", { name: "Sign in" }).click();
   await page.waitForURL("**/dashboard");

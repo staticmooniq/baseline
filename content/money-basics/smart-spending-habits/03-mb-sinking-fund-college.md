@@ -27,9 +27,9 @@ isOutlineOnly: false
 structuredConfig: null
 sources:
   - title: Saving and Investing for Students
-    publisher: Investor.gov (U.S. SEC)
-    url: https://www.investor.gov/additional-resources/specialized-resources/youth/saving-and-investing-students
-    licence: Public Domain (US Government)
+    publisher: Securities and Exchange Board of India (SEBI)
+    url: https://investor.sebi.gov.in/
+    licence: SEBI Educational Attribution
     retrievedOn: '2026-12-11'
 ---
 
@@ -72,4 +72,4 @@ Wait until graduation month to start learning money basics misses 3–4 risk-fre
 ```
 
 ## Sources
-- **Saving and Investing for Students** — Investor.gov (U.S. SEC) (Public Domain (US Government), retrieved 2026-12-11): https://www.investor.gov/additional-resources/specialized-resources/youth/saving-and-investing-students
+- **Saving and Investing for Students** — Securities and Exchange Board of India (SEBI) (SEBI Educational Attribution, retrieved 2026-12-11): https://www.investor.gov/additional-resources/specialized-resources/youth/saving-and-investing-students

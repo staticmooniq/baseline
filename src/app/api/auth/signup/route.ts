@@ -74,7 +74,11 @@ export async function POST(req: NextRequest) {
       });
       if (wl) {
         const starterInstruments = await tx.instrument.findMany({
-          where: { symbol: { in: ["RELIANCE.NS", "TCS.NS", "NIFTYBEES.NS", "AAPL", "SPY"] } },
+          where: {
+            symbol: {
+              in: ["RELIANCE.NS", "TCS.NS", "HDFCBANK.NS", "NIFTYBEES.NS", "GOLDBEES.NS"],
+            },
+          },
         });
         for (const inst of starterInstruments) {
           await tx.watchlistItem.create({

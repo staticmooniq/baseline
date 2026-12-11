@@ -33,7 +33,11 @@ export async function GET(req: NextRequest, context: { params: Promise<{ slug: s
                   orderBy: { orderIndex: "asc" },
                   include: {
                     lessons: {
-                      where: { status: "PUBLISHED", reviewStatus: "APPROVED", isOutlineOnly: false },
+                      where: {
+                        status: "PUBLISHED",
+                        reviewStatus: "APPROVED",
+                        isOutlineOnly: false,
+                      },
                       orderBy: { orderIndex: "asc" },
                       select: { id: true, slug: true, title: true },
                     },
@@ -50,7 +54,11 @@ export async function GET(req: NextRequest, context: { params: Promise<{ slug: s
                   orderBy: { orderIndex: "asc" },
                   include: {
                     lessons: {
-                      where: { status: "PUBLISHED", reviewStatus: "APPROVED", isOutlineOnly: false },
+                      where: {
+                        status: "PUBLISHED",
+                        reviewStatus: "APPROVED",
+                        isOutlineOnly: false,
+                      },
                       orderBy: { orderIndex: "asc" },
                       select: { id: true, slug: true, title: true },
                     },
@@ -69,7 +77,11 @@ export async function GET(req: NextRequest, context: { params: Promise<{ slug: s
 
     const isAdminPreview = wantsPreview && user?.role === "ADMIN";
     if (!isAdminPreview) {
-      if (lesson.isOutlineOnly || lesson.status !== "PUBLISHED" || lesson.reviewStatus !== "APPROVED") {
+      if (
+        lesson.isOutlineOnly ||
+        lesson.status !== "PUBLISHED" ||
+        lesson.reviewStatus !== "APPROVED"
+      ) {
         return jsonError("This lesson is currently in review and not yet published.", 404);
       }
 
@@ -89,8 +101,7 @@ export async function GET(req: NextRequest, context: { params: Promise<{ slug: s
       }
     }
 
-    const containerModules =
-      lesson.module.track?.modules ?? lesson.module.course?.modules ?? [];
+    const containerModules = lesson.module.track?.modules ?? lesson.module.course?.modules ?? [];
     const orderedLessons = containerModules.flatMap((m) => m.lessons);
     const idx = orderedLessons.findIndex((l) => l.id === lesson.id);
     const prevLesson = idx > 0 ? (orderedLessons[idx - 1] ?? null) : null;

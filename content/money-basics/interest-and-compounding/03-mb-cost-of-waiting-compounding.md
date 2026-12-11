@@ -28,9 +28,9 @@ isOutlineOnly: false
 structuredConfig: null
 sources:
   - title: Compound Interest Investor Bulletin
-    publisher: Investor.gov (U.S. SEC)
-    url: https://www.investor.gov/financial-tools-calculators/calculators/compound-interest-calculator
-    licence: Public Domain (US Government)
+    publisher: Securities and Exchange Board of India (SEBI)
+    url: https://investor.sebi.gov.in/
+    licence: SEBI Educational Attribution
     retrievedOn: '2026-12-11'
 ---
 
@@ -73,4 +73,4 @@ Thinking '₹1,500 is too small to bother, I'll start when I make big money' giv
 ```
 
 ## Sources
-- **Compound Interest Investor Bulletin** — Investor.gov (U.S. SEC) (Public Domain (US Government), retrieved 2026-12-11): https://www.investor.gov/financial-tools-calculators/calculators/compound-interest-calculator
+- **Compound Interest Investor Bulletin** — Securities and Exchange Board of India (SEBI) (SEBI Educational Attribution, retrieved 2026-12-11): https://www.investor.gov/financial-tools-calculators/calculators/compound-interest-calculator

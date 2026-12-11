@@ -3,7 +3,7 @@ id: eco-centralbanks-d2
 track: economy-explained
 module: central-banks-rbi-and-fed
 order: 2
-title: 'Central Banks (RBI & Federal Reserve): Real-World Walkthrough'
+title: 'RBI & Monetary Policy Committee: Real-World Walkthrough'
 summary: Planned draft lesson covering guardians of price stability and banking confidence.
 estimatedMinutes: 4
 difficulty: starter
@@ -17,7 +17,7 @@ widget: null
 practiceSymbol: null
 visibility: public
 unlockRule: null
-region: global
+region: india
 reviewStatus: draft
 reviewedBy: null
 lastReviewed: null
@@ -32,7 +32,7 @@ sources:
 ---
 
 ## Hook
-Coming soon in Central Banks (RBI & Federal Reserve).
+Coming soon in RBI & Monetary Policy Committee.
 
 ## Sources
 - Macroeconomics & Central Banking (CC BY-SA 4.0)

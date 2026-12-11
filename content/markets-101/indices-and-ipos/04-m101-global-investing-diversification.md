@@ -3,77 +3,74 @@ id: m101-global-investing-diversification
 track: markets-101
 module: indices-and-ipos
 order: 4
-title: 'Home bias: why adding global leaders rounds out Indian holdings'
-summary: Understand why combining Indian NSE leaders with global S&P 500 leaders reduces single-economy bumps.
+title: 'Beyond large caps: mixing Nifty 50, Nifty Next 50, and gilt debt'
+summary: Understand why combining Nifty 50 blue chips with Nifty Next 50, gold, and gilt funds balances Indian sector concentration.
 estimatedMinutes: 4
 difficulty: core
 lessonType: concept
 prerequisites: []
 tags:
-  - global
   - diversification
-  - sp500
+  - nifty-next-50
+  - india-first
   - nifty-50
 glossaryTerms:
   - diversification
   - benchmark
 widget: null
-practiceSymbol: SPY
+practiceSymbol: JUNIORBEES.NS
 visibility: public
 unlockRule: null
-region: global
+region: india
 reviewStatus: draft
 reviewedBy: null
 lastReviewed: null
 isOutlineOnly: false
 structuredConfig: null
 sources:
-  - title: International Investing Guide
-    publisher: Investor.gov (U.S. SEC)
-    url: https://www.investor.gov/introduction-investing/investing-basics/what-risk
-    licence: Public Domain (US Government)
+  - title: SEBI Investor Awareness — Diversification & Asset Mix
+    publisher: Securities and Exchange Board of India (SEBI)
+    url: https://investor.sebi.gov.in/
+    licence: SEBI Educational Attribution
     retrievedOn: '2026-12-11'
 ---
 
 ## Hook
-India produces world-class banks and IT giants — yet semiconductors and cloud platforms sit heavily across the US.
+Even inside India's Nifty 50, banking and IT make up a giant slice — adding Next 50 leaders and non-stock buffers spreads risk wider.
 
 ## Plain explanation
-Investors everywhere love businesses they see on street corners (home bias). Mixing 70%–85% local Indian core funds with 15%–30% global US/international exposure taps industries underrepresented locally while spreading country currency risk.
-
-Remember: check cross-border remittance and fund rules via official regulator pages before investing real cash internationally.
+Putting every rupee into one familiar sector (concentration bias) leaves portfolios vulnerable whenever that sector slows. Mixing **Nifty 50 (`NIFTYBEES.NS`)**, **Nifty Next 50 (`JUNIORBEES.NS`)**, Indian government gilt ETFs (`GILT5YBEES.NS`), and gold (`GOLDBEES.NS`) broadens industry representation cleanly under Indian SEBI rules.
 
 ## Real-life example
-Our Paper Trading simulator stocks both Indian NSE tickers (`NIFTYBEES.NS`, `RELIANCE.NS`) and US tickers (`SPY`, `AAPL`, `MSFT`, `BND`) side-by-side so you practice balanced global thinking!
+Our Paper Trading simulator stocks Nifty 50 (`NIFTYBEES.NS`), Next 50 (`JUNIORBEES.NS`), Indian government debt (`GILT5YBEES.NS`), and Gold (`GOLDBEES.NS`) side-by-side so you practice multi-asset diversification in INR.
 
 ## Try it
-Try adding a 15% SPY holding alongside NIFTYBEES.NS in a virtual portfolio and inspect your sector ring.
+Try adding a small `JUNIORBEES.NS` and `GILT5YBEES.NS` allocation alongside `NIFTYBEES.NS` in a virtual portfolio and inspect your sector ring.
 
 ## Common mistake
-Putting 100% into one country's single top sector because local headlines feel familiar.
+Putting 100% into five large Indian bank stocks thinking five tickers equals real diversification.
 
 ## Quick check
 ```yaml
-- prompt: Why blend international index exposure modestly with Indian equities?
+- prompt: Why blend Nifty Next 50 and non-equity buffers alongside Nifty 50 ETFs?
   type: multiple_choice
   options:
-    - It accesses sectors rare locally and reduces reliance on any single country's economic cycle
-    - Because local stocks pay zero dividends ever
-    - To eliminate currency conversion math completely
+    - It broadens exposure beyond banking-heavy blue chips and cushions single-sector slowdowns
+    - Because large Indian companies never trade on NSE
+    - To double daily brokerage fees
   correctAnswerIndex: 0
-  explanation: Cross-geography exposure smooths domestic slowdowns and adds global sector breadth.
-  conceptTag: global-investing
+  explanation: Multi-cap and multi-asset mixes reduce reliance on just one or two sectors.
+  conceptTag: diversification
 - prompt: >-
-    True or false: Investing outside your home country adds currency-exchange movement on top of asset
-    movement.
+    True or false: Checking sector weights helps catch accidental concentration across five similar stocks.
   type: true_false
   options:
     - 'True'
     - 'False'
   correctAnswerIndex: 0
-  explanation: Foreign returns convert back into your home currency at live exchange rates.
-  conceptTag: global-investing
+  explanation: Owning five banks moves like one industry bet; sector rings reveal true spread.
+  conceptTag: diversification
 ```
 
 ## Sources
-- **International Investing Guide** — Investor.gov (U.S. SEC) (Public Domain (US Government), retrieved 2026-12-11): https://www.investor.gov/introduction-investing/investing-basics/what-risk
+- **SEBI Investor Awareness — Diversification & Asset Mix** — Securities and Exchange Board of India (SEBI) (SEBI Educational Attribution, retrieved 2026-12-11): https://investor.sebi.gov.in/

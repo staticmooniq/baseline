@@ -17,7 +17,7 @@ widget: null
 practiceSymbol: null
 visibility: hidden
 unlockRule: unlock-central-bank-day
-region: global
+region: india
 reviewStatus: draft
 reviewedBy: null
 lastReviewed: null

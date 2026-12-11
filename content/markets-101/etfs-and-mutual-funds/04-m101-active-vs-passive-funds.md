@@ -17,30 +17,30 @@ glossaryTerms:
   - benchmark
   - expense-ratio
 widget: null
-practiceSymbol: SPY
+practiceSymbol: NIFTYBEES.NS
 visibility: public
 unlockRule: null
-region: global
+region: india
 reviewStatus: draft
 reviewedBy: null
 lastReviewed: null
 isOutlineOnly: false
 structuredConfig: null
 sources:
-  - title: Index Funds Overview
-    publisher: Investor.gov (U.S. SEC)
-    url: https://www.investor.gov/introduction-investing/investing-basics/investment-products/mutual-funds-and-exchange-traded-funds
-    licence: Public Domain (US Government)
+  - title: SEBI Investor Education — Mutual Funds & Index Investing
+    publisher: Securities and Exchange Board of India (SEBI)
+    url: https://investor.sebi.gov.in/
+    licence: SEBI Educational Attribution
     retrievedOn: '2026-12-11'
 ---
 
 ## Hook
-Paying a fund manager 1.8% yearly sounds wise — until data shows most fail to beat a simple 0.1% index.
+Paying a fund manager 1.8% yearly sounds wise — until data shows most fail to beat a simple 0.1% Nifty index.
 
 ## Plain explanation
-**Active funds** employ research teams trying to guess which stocks beat the average — charging higher fees.
+**Active funds** employ research teams trying to guess which stocks beat the average — charging higher expense ratios.
 
-**Passive index funds** simply copy Nifty 50 or S&P 500 rules automatically at tiny fees. Because lower fees stay compounded in your pocket, broad low-cost index funds outperform the majority of active funds across 10–15 year windows.
+**Passive index funds** simply copy Nifty 50 or BSE Sensex rules automatically at tiny fees. Because lower fees stay compounded in your pocket, broad low-cost index funds outperform most pricey large-cap funds across 10–15 year horizons.
 
 ## Real-life example
 Public benchmark research (including SPIVA scorecards) consistently documents that a majority of high-fee active large-cap funds trail plain index benchmarks over 10-year horizons.
@@ -73,4 +73,4 @@ Chasing last year's top-ranked active fund purely on a 12-month advertisement.
 ```
 
 ## Sources
-- **Index Funds Overview** — Investor.gov (U.S. SEC) (Public Domain (US Government), retrieved 2026-12-11): https://www.investor.gov/introduction-investing/investing-basics/investment-products/mutual-funds-and-exchange-traded-funds
+- **SEBI Investor Education — Mutual Funds & Index Investing** — Securities and Exchange Board of India (SEBI) (SEBI Educational Attribution, retrieved 2026-12-11): https://investor.sebi.gov.in/

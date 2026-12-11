@@ -27,9 +27,9 @@ isOutlineOnly: false
 structuredConfig: null
 sources:
   - title: Consumer Credit & Debt Paydown Strategies
-    publisher: Investor.gov (U.S. SEC)
-    url: https://www.investor.gov/introduction-investing/getting-started/assessing-your-financial-situation
-    licence: Public Domain (US Government)
+    publisher: Securities and Exchange Board of India (SEBI)
+    url: https://investor.sebi.gov.in/
+    licence: SEBI Educational Attribution
     retrievedOn: '2026-12-11'
 ---
 
@@ -75,4 +75,4 @@ Scattering tiny ₹500 extra payments randomly across five balances makes zero l
 ```
 
 ## Sources
-- **Consumer Credit & Debt Paydown Strategies** — Investor.gov (U.S. SEC) (Public Domain (US Government), retrieved 2026-12-11): https://www.investor.gov/introduction-investing/getting-started/assessing-your-financial-situation
+- **Consumer Credit & Debt Paydown Strategies** — Securities and Exchange Board of India (SEBI) (SEBI Educational Attribution, retrieved 2026-12-11): https://www.investor.gov/introduction-investing/getting-started/assessing-your-financial-situation

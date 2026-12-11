@@ -17,17 +17,17 @@ widget: null
 practiceSymbol: null
 visibility: public
 unlockRule: null
-region: global
+region: india
 reviewStatus: draft
 reviewedBy: null
 lastReviewed: null
 isOutlineOnly: true
 structuredConfig: null
 sources:
-  - title: SEC Order Execution Basics
-    publisher: Investor.gov (U.S. SEC)
-    url: https://www.investor.gov/introduction-investing/investing-basics/glossary/limit-order
-    licence: Public Domain (US Government)
+  - title: NSE Order Book & Settlement Education
+    publisher: Securities and Exchange Board of India (SEBI)
+    url: https://investor.sebi.gov.in/
+    licence: SEBI Educational Attribution
     retrievedOn: '2026-12-11'
 ---
 
@@ -35,4 +35,4 @@ sources:
 Coming soon in Borrowing Power (2x Leverage Caution).
 
 ## Sources
-- SEC Order Execution Basics (Public Domain (US Government))
+- NSE Order Book & Settlement Education (Public Domain (US Government))

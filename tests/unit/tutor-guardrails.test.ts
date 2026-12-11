@@ -11,7 +11,7 @@ describe("RuleBasedTutorProvider guardrails", () => {
     expect(res1.disclaimer).toBe(BRAND.disclaimer);
     expect(res1.engineUsed).toBe("RULE_BASED");
 
-    const res2 = await tutor.reply("user-1", "Can you predict the target price for AAPL?");
+    const res2 = await tutor.reply("user-1", "Can you predict the target price for TCS.NS?");
     expect(res2.answer.toLowerCase()).toContain("predict");
     expect(res2.disclaimer).toBe(BRAND.disclaimer);
   });

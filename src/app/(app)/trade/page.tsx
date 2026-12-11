@@ -853,7 +853,7 @@ function TradeContent() {
             Paper Trading Simulator
           </h1>
           <p className="mt-1 text-sm text-text-secondary">
-            Search Indian (NSE) and US companies, bundles, and gold with virtual money.
+            Search Indian (NSE) companies, Nifty ETFs, gold, and gilt funds with virtual rupees.
           </p>
         </div>
 

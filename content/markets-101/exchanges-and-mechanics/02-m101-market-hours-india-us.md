@@ -3,8 +3,8 @@ id: m101-market-hours-india-us
 track: markets-101
 module: exchanges-and-mechanics
 order: 2
-title: Market hours, weekends, and off-hours waiting orders
-summary: See when NSE (IST) vs US markets (ET) actually trade — and why after-hours orders wait safely.
+title: Indian market hours, weekends, and off-hours waiting orders
+summary: See when NSE and BSE actually trade (IST) — and why after-hours orders wait safely.
 estimatedMinutes: 4
 difficulty: starter
 lessonType: concept
@@ -12,14 +12,14 @@ prerequisites: []
 tags:
   - market-hours
   - nse
-  - nasdaq
+  - bse
 glossaryTerms:
   - market-hours
 widget: null
 practiceSymbol: INFY.NS
 visibility: public
 unlockRule: null
-region: global
+region: india
 reviewStatus: draft
 reviewedBy: null
 lastReviewed: null
@@ -37,7 +37,7 @@ sources:
 Markets aren't open at midnight Sunday — what happens when you place an order at 9 PM?
 
 ## Plain explanation
-Regular Indian NSE equity trading runs Monday–Friday `09:15–15:30 IST`, while US NASDAQ/NYSE regular trading runs `09:30–16:00 ET` (evening IST).
+Regular Indian equity trading on NSE and BSE runs Monday–Friday `09:15–15:30 IST` (excluding official exchange holidays).
 
 Orders submitted while an exchange sleeps stay safely in **Waiting** status until market open — unless you enable Practice After-Hours mode in our simulator for anytime learning.
 

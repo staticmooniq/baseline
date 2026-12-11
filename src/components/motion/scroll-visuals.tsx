@@ -14,8 +14,8 @@ const LOOP_STEPS = [
   },
   {
     step: "02",
-    title: "2. Apply it with ₹10,00,000 or $100,000 virtual cash",
-    body: "Practise on NSE and US companies, ETFs, gold, and bond bundles with realistic fees, market hours, and live-feeling price movement.",
+    title: "2. Apply it with ₹10,00,000 virtual cash",
+    body: "Practise on Indian NSE companies, Nifty ETFs, gold, and government-bond funds with realistic brokerage, IST market hours, and live-feeling price movement.",
     icon: CandlestickChart,
   },
   {
@@ -278,7 +278,7 @@ export function ScrollCompoundingSection() {
                   );
                 })}
 
-                {/* Flat / eroding cash baseline */}
+                {/* Flat / eroding cash comparison path */}
                 <motion.path
                   d={CASH_PATH}
                   fill="none"

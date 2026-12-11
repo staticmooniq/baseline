@@ -17,10 +17,10 @@ glossaryTerms:
   - max-drawdown
   - diversification
 widget: null
-practiceSymbol: BND
+practiceSymbol: GILT5YBEES.NS
 visibility: public
 unlockRule: null
-region: global
+region: india
 reviewStatus: draft
 reviewedBy: null
 lastReviewed: null
@@ -38,15 +38,15 @@ sources:
 Between late 2007 and early 2009, global stock markets fell nearly 45%–55% as hidden mortgage debt unraveled.
 
 ## Plain explanation
-Excess leverage buried inside complex bundled mortgage securities triggered major US and European bank failures in 2008.
+Excess leverage buried inside complex foreign mortgage securities triggered severe banking failures globally in 2008 and pulled Nifty down sharply alongside world markets.
 
-Pure stock portfolios suffered painful -45%+ drawdowns that took several years to heal, whereas diversified mixes holding high-grade treasury/bond sleeves (`BND`) and gold (`GLD`) stayed dramatically steadier.
+Pure equity portfolios suffered painful -45%+ INR drawdowns that took years to heal, whereas diversified mixes holding Indian government debt (`GILT5YBEES.NS`) and gold (`GOLDBEES.NS`) stayed dramatically steadier.
 
 ## Real-life example
-Experience 2008 firsthand inside Challenges → '2008 Global Crash' where 12 frozen market checkpoints show BND & GLD protecting portfolio stability while stocks slide.
+Experience 2008 firsthand inside Challenges → '2008 Global Market Shock (India Replay)' where 12 frozen INR checkpoints show `GILT5YBEES.NS` and `GOLDBEES.NS` protecting stability while equity slides.
 
 ## Try it
-Start the '2008 Global Crash' scenario in Challenges to compare mixed allocations step by step.
+Start the '2008 Global Market Shock (India Replay)' scenario in Challenges to compare mixed INR allocations step by step.
 
 ## Common mistake
 Assuming markets recover from structural debt bubbles in three weeks every time.

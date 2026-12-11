@@ -3,7 +3,7 @@ import { expect, test } from "@playwright/test";
 test("complete Phase 1 learner flow: signup, onboarding, lesson, quiz, order fill, portfolio", async ({
   page,
 }) => {
-  const uniqueEmail = `e2e-${Date.now()}@baseline.test`;
+  const uniqueEmail = `e2e-${Date.now()}@idkstock.test`;
 
   // 1. Landing page renders hero and disclaimer
   await page.goto("/");

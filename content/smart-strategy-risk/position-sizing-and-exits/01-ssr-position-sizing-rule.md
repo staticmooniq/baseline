@@ -20,7 +20,7 @@ widget: null
 practiceSymbol: INFY.NS
 visibility: public
 unlockRule: null
-region: global
+region: india
 reviewStatus: draft
 reviewedBy: null
 lastReviewed: null
@@ -40,7 +40,7 @@ You picked 9 solid winners — then put 55% of your cash into #10, which dropped
 ## Plain explanation
 **Position sizing** sets how big any one bet may grow relative to your total portfolio.
 
-A sensible rule many learners follow: keep single individual companies under **5%–10% each** (broad index ETFs like Nifty 50 or S&P 500 can safely hold 40%–70% since they already split risk across 50–500 firms!).
+A sensible rule many learners follow: keep single individual companies under **5%–10% each** (broad Indian index ETFs like Nifty 50 or BSE Sensex can safely hold 40%–70% since they already split risk across 30–50 firms!).
 
 ## Real-life example
 Our Study Guide Tutor automatically flags over-concentration whenever one single company exceeds 25% of your simulated portfolio!

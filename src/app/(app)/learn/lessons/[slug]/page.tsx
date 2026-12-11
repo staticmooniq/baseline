@@ -522,7 +522,7 @@ export default function LessonPage() {
             <div className="flex flex-wrap items-center gap-2 text-text-muted">
               <Badge>{lesson.reviewStatus === "APPROVED" ? "Reviewed" : "In review"}</Badge>
               <span>
-                By {lesson.reviewedByName ?? "Baseline editorial team"}
+                By {lesson.reviewedByName ?? "idkStock editorial team"}
                 {lesson.lastReviewedAt
                   ? ` · Reviewed ${new Date(lesson.lastReviewedAt).toLocaleDateString("en-IN", {
                       year: "numeric",

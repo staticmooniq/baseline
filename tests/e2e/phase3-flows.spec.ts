@@ -5,7 +5,7 @@ test("Phase 3 flows: unlock gates, scenarios, community leaderboard & discussion
 }) => {
   // 1. Sign in as learner
   await page.goto("/auth/login");
-  await page.getByLabel("Email address").fill("learner@baseline.demo");
+  await page.getByLabel("Email address").fill("learner@idkstock.demo");
   await page.getByLabel("Password").fill("LearnSafe123!");
   await page.getByRole("button", { name: "Sign in" }).click();
   await page.waitForURL("**/dashboard");
@@ -53,7 +53,7 @@ test("Phase 3 flows: unlock gates, scenarios, community leaderboard & discussion
   ).toBeVisible();
 
   await page.getByPlaceholder("Search ticker or name...").fill("NIFTY-OPT-SIM");
-  await page.getByRole("button", { name: /NIFTY-OPT-SIM/i }).click();
+  await page.getByRole("button", { name: /^NIFTY-OPT-SIM/i }).click();
   await expect(page.getByText(/Quiz unlock required/i)).toBeVisible();
   await expect(
     page.getByRole("button", { name: "Complete required quiz to unlock" })
@@ -114,8 +114,8 @@ test("Phase 3 flows: unlock gates, scenarios, community leaderboard & discussion
   await page.waitForURL("**/");
 
   await page.goto("/auth/login");
-  await page.getByLabel("Email address").fill("admin@baseline.demo");
-  await page.getByLabel("Password").fill("AdminBaseline123!");
+  await page.getByLabel("Email address").fill("admin@idkstock.demo");
+  await page.getByLabel("Password").fill("AdminIdkStock123!");
   await page.getByRole("button", { name: "Sign in" }).click();
   await page.waitForURL("**/dashboard");
 

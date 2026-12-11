@@ -13,21 +13,21 @@ describe("MockMarketDataProvider", () => {
     expect(first.isDelayed).toBe(false);
   });
 
-  it("respects NSE and US weekday trading hours accurately", () => {
-    // Monday 11:00 AM IST = 05:30 UTC (NSE open, US closed)
-    const nseOpenTime = new Date("2026-12-07T05:30:00.000Z");
-    expect(provider.getMarketStatus("NSE", nseOpenTime).isOpen).toBe(true);
-    expect(provider.getMarketStatus("NASDAQ", nseOpenTime).isOpen).toBe(false);
+  it("respects NSE, BSE, and SIM trading hours in IST accurately", () => {
+    // Monday 11:00 AM IST = 05:30 UTC (NSE & BSE open)
+    const indianOpenTime = new Date("2026-12-07T05:30:00.000Z");
+    expect(provider.getMarketStatus("NSE", indianOpenTime).isOpen).toBe(true);
+    expect(provider.getMarketStatus("BSE", indianOpenTime).isOpen).toBe(true);
 
-    // Monday 11:00 AM EST = 16:00 UTC (US open, NSE closed)
-    const usOpenTime = new Date("2026-12-07T16:00:00.000Z");
-    expect(provider.getMarketStatus("NASDAQ", usOpenTime).isOpen).toBe(true);
-    expect(provider.getMarketStatus("NSE", usOpenTime).isOpen).toBe(false);
+    // Monday 9:00 PM IST = 15:30 UTC (NSE & BSE closed)
+    const indianEveningTime = new Date("2026-12-07T15:30:00.000Z");
+    expect(provider.getMarketStatus("NSE", indianEveningTime).isOpen).toBe(false);
+    expect(provider.getMarketStatus("BSE", indianEveningTime).isOpen).toBe(false);
 
-    // Saturday (both closed, SIM always open)
+    // Saturday (Indian exchanges closed, SIM always open 24/7)
     const weekend = new Date("2026-12-12T12:00:00.000Z");
     expect(provider.getMarketStatus("NSE", weekend).isOpen).toBe(false);
-    expect(provider.getMarketStatus("NASDAQ", weekend).isOpen).toBe(false);
+    expect(provider.getMarketStatus("BSE", weekend).isOpen).toBe(false);
     expect(provider.getMarketStatus("SIM", weekend).isOpen).toBe(true);
   });
 });

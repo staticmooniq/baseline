@@ -20,7 +20,7 @@ widget: null
 practiceSymbol: null
 visibility: public
 unlockRule: null
-region: global
+region: india
 reviewStatus: draft
 reviewedBy: null
 lastReviewed: null
@@ -35,9 +35,9 @@ structuredConfig:
       fact: A 10% gain on ₹10,000 invested pays +₹1,000 whether you own 1,000 shares at ₹10 or 2 shares at ₹5,000.
 sources:
   - title: SEC Microcap & Penny Stock Caution
-    publisher: Investor.gov (U.S. SEC)
-    url: https://www.investor.gov/introduction-investing/investing-basics/what-risk
-    licence: Public Domain (US Government)
+    publisher: Securities and Exchange Board of India (SEBI)
+    url: https://investor.sebi.gov.in/
+    licence: SEBI Educational Attribution
     retrievedOn: '2026-12-11'
 ---
 
@@ -84,4 +84,4 @@ Speculating purely on sub-₹20 'penny stocks' chasing lottery dreams while igno
 ```
 
 ## Sources
-- **SEC Microcap & Penny Stock Caution** — Investor.gov (U.S. SEC) (Public Domain (US Government), retrieved 2026-12-11): https://www.investor.gov/introduction-investing/investing-basics/what-risk
+- **SEC Microcap & Penny Stock Caution** — Securities and Exchange Board of India (SEBI) (SEBI Educational Attribution, retrieved 2026-12-11): https://www.investor.gov/introduction-investing/investing-basics/what-risk

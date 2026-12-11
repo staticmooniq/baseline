@@ -20,7 +20,7 @@ widget: null
 practiceSymbol: TCS.NS
 visibility: public
 unlockRule: null
-region: global
+region: india
 reviewStatus: draft
 reviewedBy: null
 lastReviewed: null

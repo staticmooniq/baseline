@@ -90,17 +90,17 @@ export class MockMarketDataProvider implements MarketDataProvider {
       };
     }
 
-    if (exchange === "NSE") {
+    if (exchange === "NSE" || exchange === "BSE") {
       const { weekday, minutesOfDay } = getTimezoneParts(now, "Asia/Kolkata");
       const isWeekend = weekday === "Sat" || weekday === "Sun";
       const isOpen = !isWeekend && minutesOfDay >= 9 * 60 + 15 && minutesOfDay <= 15 * 60 + 30;
       return {
         exchange,
         isOpen,
-        label: isOpen ? "NSE Open (9:15 AM – 3:30 PM IST)" : "NSE Closed",
+        label: isOpen ? `${exchange} Open (9:15 AM – 3:30 PM IST)` : `${exchange} Closed`,
         nextSessionNote: isOpen
-          ? "Live simulated market hours."
-          : "Regular NSE trading runs Mon–Fri, 9:15 AM to 3:30 PM IST.",
+          ? "Live simulated Indian market hours."
+          : `Regular ${exchange} trading runs Mon–Fri, 9:15 AM to 3:30 PM IST.`,
       };
     }
 

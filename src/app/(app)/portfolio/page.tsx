@@ -118,7 +118,7 @@ function PortfolioContent() {
   const setTutorContext = useUiStore((s) => s.setTutorContext);
 
   const [selectedPortfolioId, setSelectedPortfolioId] = useState<string>("");
-  const [benchmark, setBenchmark] = useState<"^NSEI" | "^GSPC">("^NSEI");
+  const [benchmark, setBenchmark] = useState<"^NSEI" | "^BSESN">("^NSEI");
   const [createOpen, setCreateOpen] = useState(false);
   const [newName, setNewName] = useState("");
   const [newStyle, setNewStyle] = useState("Long-term");
@@ -513,7 +513,7 @@ function PortfolioContent() {
               {(
                 [
                   { id: "^NSEI", label: "Nifty 50" },
-                  { id: "^GSPC", label: "S&P 500" },
+                  { id: "^BSESN", label: "BSE Sensex" },
                 ] as const
               ).map((b) => (
                 <button

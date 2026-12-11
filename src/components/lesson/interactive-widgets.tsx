@@ -346,10 +346,7 @@ function LoanEmiWidget() {
   const [rate, setRate] = useState(10);
   const [years, setYears] = useState(5);
 
-  const res = useMemo(
-    () => calcLoanEmiBreakdown(principal, rate, years),
-    [principal, rate, years]
-  );
+  const res = useMemo(() => calcLoanEmiBreakdown(principal, rate, years), [principal, rate, years]);
 
   return (
     <div className="rounded-xl border border-border-subtle bg-bg-elevated/60 p-5">
@@ -497,15 +494,19 @@ function BuildABudgetGame() {
       <div className="rounded-lg border border-border-subtle bg-bg-surface px-4 py-3 text-xs">
         {bal.healthStatus === "over" ? (
           <span className="text-loss">
-            Overspent by ₹{Math.abs(bal.remaining).toLocaleString("en-IN")} — trim lifestyle choices slightly so nothing slips onto debt.
+            Overspent by ₹{Math.abs(bal.remaining).toLocaleString("en-IN")} — trim lifestyle choices
+            slightly so nothing slips onto debt.
           </span>
         ) : bal.healthStatus === "low-savings" ? (
           <span className="text-warning">
-            Under 15% savings rate right now (₹{bal.remaining.toLocaleString("en-IN")} unallocated). Push Future You above 15%!
+            Under 15% savings rate right now (₹{bal.remaining.toLocaleString("en-IN")} unallocated).
+            Push Future You above 15%!
           </span>
         ) : (
           <span className="text-gain">
-            Clean balance! Essentials covered, guilt-free lifestyle included, and {bal.savingsPercent}% protecting future you (unallocated: ₹{bal.remaining.toLocaleString("en-IN")}).
+            Clean balance! Essentials covered, guilt-free lifestyle included, and{" "}
+            {bal.savingsPercent}% protecting future you (unallocated: ₹
+            {bal.remaining.toLocaleString("en-IN")}).
           </span>
         )}
       </div>
@@ -521,7 +522,11 @@ function ChartPatternGuesserGame() {
     {
       label: "Pattern 1 of 3 — Zoomed out 1-year slope",
       path: "M 10 85 L 55 78 L 85 82 L 130 62 L 165 66 L 210 40 L 250 45 L 290 22",
-      options: ["Steady climb despite small breathing dips", "Flat sideways chop", "Steep collapse"],
+      options: [
+        "Steady climb despite small breathing dips",
+        "Flat sideways chop",
+        "Steep collapse",
+      ],
       correct: 0,
       note: "Tiny pullbacks happen along healthy multi-month climbs — zooming out filters short noise.",
     },
@@ -535,7 +540,11 @@ function ChartPatternGuesserGame() {
     {
       label: "Pattern 3 of 3 — Sharp drop + calm recovery base",
       path: "M 10 25 L 70 30 L 115 88 L 170 84 L 220 70 L 265 50 L 290 36",
-      options: ["Panic crash followed by gradual recovery", "Completely flat deposit", "Guaranteed daily double"],
+      options: [
+        "Panic crash followed by gradual recovery",
+        "Completely flat deposit",
+        "Guaranteed daily double",
+      ],
       correct: 0,
       note: "Wait for volatility to stabilize instead of selling everything right at point 115!",
     },
@@ -558,8 +567,17 @@ function ChartPatternGuesserGame() {
         </button>
       </div>
       <p className="text-text-muted">{cur.label}</p>
-      <svg viewBox="0 0 300 100" className="h-24 w-full rounded-lg border border-border-subtle bg-bg-surface p-2">
-        <path d={cur.path} fill="none" stroke="var(--accent-primary)" strokeWidth="2.5" strokeLinecap="round" />
+      <svg
+        viewBox="0 0 300 100"
+        className="h-24 w-full rounded-lg border border-border-subtle bg-bg-surface p-2"
+      >
+        <path
+          d={cur.path}
+          fill="none"
+          stroke="var(--accent-primary)"
+          strokeWidth="2.5"
+          strokeLinecap="round"
+        />
       </svg>
       <div className="grid gap-2 sm:grid-cols-3">
         {cur.options.map((opt, idx) => (
@@ -674,7 +692,8 @@ function RiskSpreaderGame() {
       </span>
       <label className="block text-text-secondary">
         Single airline stock share:{" "}
-        <strong className="tabular-nums text-text-primary">{singleStockPct}%</strong> · Diversified basket (index + bonds + gold):{" "}
+        <strong className="tabular-nums text-text-primary">{singleStockPct}%</strong> · Diversified
+        basket (index + bonds + gold):{" "}
         <strong className="tabular-nums text-text-primary">{diversifiedPct}%</strong>
         <input
           type="range"
@@ -687,7 +706,8 @@ function RiskSpreaderGame() {
         />
       </label>
       <div className="rounded-lg border border-border-subtle bg-bg-surface px-4 py-3">
-        If fuel spikes knock that single stock down -40% while diversified holdings dip just -5%, total portfolio impact is{" "}
+        If fuel spikes knock that single stock down -40% while diversified holdings dip just -5%,
+        total portfolio impact is{" "}
         <strong className={`tabular-nums ${netImpact > -12 ? "text-gain" : "text-loss"}`}>
           {netImpact}%
         </strong>

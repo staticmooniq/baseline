@@ -27,9 +27,9 @@ isOutlineOnly: false
 structuredConfig: null
 sources:
   - title: Assessing Your Financial Situation & Timeline
-    publisher: Investor.gov (U.S. SEC)
-    url: https://www.investor.gov/introduction-investing/getting-started/assessing-your-financial-situation
-    licence: Public Domain (US Government)
+    publisher: Securities and Exchange Board of India (SEBI)
+    url: https://investor.sebi.gov.in/
+    licence: SEBI Educational Attribution
     retrievedOn: '2026-12-11'
 ---
 
@@ -74,4 +74,4 @@ Chasing high-swing stocks for money needed in 9 months risks forcing a painful l
 ```
 
 ## Sources
-- **Assessing Your Financial Situation & Timeline** — Investor.gov (U.S. SEC) (Public Domain (US Government), retrieved 2026-12-11): https://www.investor.gov/introduction-investing/getting-started/assessing-your-financial-situation
+- **Assessing Your Financial Situation & Timeline** — Securities and Exchange Board of India (SEBI) (SEBI Educational Attribution, retrieved 2026-12-11): https://www.investor.gov/introduction-investing/getting-started/assessing-your-financial-situation

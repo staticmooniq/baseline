@@ -1,6 +1,6 @@
 # Content Review Checklist & Editorial Standards
 
-All content written for Baseline enters PostgreSQL in `reviewStatus = DRAFT` (or `OUTLINE` for hidden roadmap placeholders) and remains invisible to learners until an editor/admin completes every verification check below and switches the status to `APPROVED`.
+All content written for idkStock enters PostgreSQL in `reviewStatus = DRAFT` (or `OUTLINE` for hidden roadmap placeholders) and remains invisible to learners until an editor/admin completes every verification check below and switches the status to `APPROVED`.
 
 ---
 

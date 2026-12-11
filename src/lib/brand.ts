@@ -1,5 +1,5 @@
 export const BRAND = {
-  name: "Baseline",
+  name: "idkStock",
   tagline: "Learn how markets work, one step at a time.",
   disclaimer: "Educational simulation only. Not investment advice.",
   usdToInrRate: 84,

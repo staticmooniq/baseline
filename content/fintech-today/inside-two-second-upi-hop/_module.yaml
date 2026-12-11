@@ -6,7 +6,7 @@ visibility: hidden
 unlockRule:
   slug: unlock-upi-hop
   title: Inside a 2-Second UPI Payment
-  description: Earn 300 XP across Baseline to inspect real-time UPI settlement hops.
+  description: Earn 300 XP across idkStock to inspect real-time UPI settlement hops.
   hintText: Reach 300 XP to unlock this hidden technical deep dive.
   ruleJson:
     type: MIN_XP

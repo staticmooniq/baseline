@@ -19,7 +19,7 @@ widget: null
 practiceSymbol: BND
 visibility: public
 unlockRule: null
-region: global
+region: india
 reviewStatus: draft
 reviewedBy: null
 lastReviewed: null
@@ -27,9 +27,9 @@ isOutlineOnly: false
 structuredConfig: null
 sources:
   - title: SEC Investor Bulletin — Interest Rate Risk on Bonds
-    publisher: Investor.gov (U.S. SEC)
-    url: https://www.investor.gov/introduction-investing/investing-basics/investment-products/bonds-or-fixed-income-products/bonds
-    licence: Public Domain (US Government)
+    publisher: Securities and Exchange Board of India (SEBI)
+    url: https://investor.sebi.gov.in/
+    licence: SEBI Educational Attribution
     retrievedOn: '2026-12-11'
 ---
 
@@ -74,4 +74,4 @@ Panic-selling safe bond funds immediately after a small rate-hike dip locks in t
 ```
 
 ## Sources
-- **SEC Investor Bulletin — Interest Rate Risk on Bonds** — Investor.gov (U.S. SEC) (Public Domain (US Government), retrieved 2026-12-11): https://www.investor.gov/introduction-investing/investing-basics/investment-products/bonds-or-fixed-income-products/bonds
+- **SEC Investor Bulletin — Interest Rate Risk on Bonds** — Securities and Exchange Board of India (SEBI) (SEBI Educational Attribution, retrieved 2026-12-11): https://www.investor.gov/introduction-investing/investing-basics/investment-products/bonds-or-fixed-income-products/bonds

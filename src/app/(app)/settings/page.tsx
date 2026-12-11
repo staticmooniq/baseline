@@ -195,12 +195,12 @@ export default function SettingsPage() {
       <section className="space-y-3 rounded-2xl border border-border-subtle bg-bg-surface p-6">
         <h2 className="text-sm font-medium text-text-primary">About, sources &amp; transparency</h2>
         <p className="text-xs text-text-secondary">
-          Read the story behind Baseline, open source licences, and the public corrections log.
+          Read the story behind idkStock, open source licences, and the public corrections log.
         </p>
         <div className="flex flex-wrap gap-2">
           <Link href="/about">
             <Button variant="secondary" size="sm">
-              About Baseline
+              About idkStock
             </Button>
           </Link>
           <Link href="/credits">

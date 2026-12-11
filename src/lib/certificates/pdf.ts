@@ -42,7 +42,7 @@ export async function buildCompletionCertificatePdf(input: {
   });
 
   // Top brand header
-  page.drawText("BASELINE  ·  FINTECH LEARNING LAB", {
+  page.drawText("IDKSTOCK  ·  FINTECH LEARNING LAB", {
     x: 72,
     y: height - 96,
     size: 11,
@@ -90,7 +90,7 @@ export async function buildCompletionCertificatePdf(input: {
     color: rgb(0.23, 0.51, 0.96),
   });
 
-  const dateText = input.issuedDate.toLocaleDateString("en-US", {
+  const dateText = input.issuedDate.toLocaleDateString("en-IN", {
     year: "numeric",
     month: "long",
     day: "numeric",

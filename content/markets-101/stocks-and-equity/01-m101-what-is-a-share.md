@@ -20,17 +20,17 @@ widget: null
 practiceSymbol: TCS.NS
 visibility: public
 unlockRule: null
-region: global
+region: india
 reviewStatus: draft
 reviewedBy: null
 lastReviewed: null
 isOutlineOnly: false
 structuredConfig: null
 sources:
-  - title: What Are Stocks? — Investor Basics
-    publisher: Investor.gov (U.S. SEC)
-    url: https://www.investor.gov/introduction-investing/investing-basics/investment-products/stocks
-    licence: Public Domain (US Government)
+  - title: SEBI Investor Awareness — Buying Shares on Indian Exchanges
+    publisher: Securities and Exchange Board of India (SEBI)
+    url: https://investor.sebi.gov.in/
+    licence: SEBI Educational Attribution
     retrievedOn: '2026-12-11'
 ---
 
@@ -46,7 +46,7 @@ Owning even 1 share makes you a tiny part-owner. You can benefit in two ways: if
 Illustrative example: Suppose TeaCo builds 100 cafés and splits ownership into 1,00,000 shares. Owning 100 shares gives you 0.1% ownership of all future café profits after expenses.
 
 ## Try it
-Open TCS.NS or AAPL inside the Paper Trading Simulator to view the business overview behind the ticker.
+Open TCS.NS or RELIANCE.NS inside the Paper Trading Simulator to view the business overview behind the ticker.
 
 ## Common mistake
 Treating stock prices as bouncing scoreboard numbers disconnected from underlying company revenues.
@@ -73,4 +73,4 @@ Treating stock prices as bouncing scoreboard numbers disconnected from underlyin
 ```
 
 ## Sources
-- **What Are Stocks? — Investor Basics** — Investor.gov (U.S. SEC) (Public Domain (US Government), retrieved 2026-12-11): https://www.investor.gov/introduction-investing/investing-basics/investment-products/stocks
+- **SEBI Investor Awareness — Buying Shares on Indian Exchanges** — Securities and Exchange Board of India (SEBI) (SEBI Educational Attribution, retrieved 2026-12-11): https://investor.sebi.gov.in/

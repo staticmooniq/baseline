@@ -3,7 +3,7 @@ id: eco-currencyrate-d1
 track: economy-explained
 module: currency-rates-and-trade
 order: 1
-title: 'Rupee, Dollar & Global Trade Balances: Core Foundation'
+title: 'Indian Rupee & Global Trade Balances: Core Foundation'
 summary: Planned draft lesson covering why imports, software exports & oil bills move exchange rates.
 estimatedMinutes: 4
 difficulty: starter
@@ -17,7 +17,7 @@ widget: null
 practiceSymbol: null
 visibility: public
 unlockRule: null
-region: global
+region: india
 reviewStatus: draft
 reviewedBy: null
 lastReviewed: null
@@ -32,7 +32,7 @@ sources:
 ---
 
 ## Hook
-Coming soon in Rupee, Dollar & Global Trade Balances.
+Coming soon in Indian Rupee & Global Trade Balances.
 
 ## Sources
 - Macroeconomics & Central Banking (CC BY-SA 4.0)

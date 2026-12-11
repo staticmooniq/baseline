@@ -1,4 +1,4 @@
-const CACHE_NAME = "baseline-shell-v1";
+const CACHE_NAME = "idkstock-shell-v1";
 const SHELL_URLS = ["/", "/manifest.webmanifest", "/icons/icon.svg"];
 
 self.addEventListener("install", (event) => {

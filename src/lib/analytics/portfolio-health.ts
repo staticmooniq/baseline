@@ -121,7 +121,7 @@ export function computePortfolioHealth(params: {
     Number((volatilityPercent * 1.15).toFixed(1))
   );
 
-  // Simple Sharpe ratio against a 5% risk-free baseline
+  // Simple Sharpe ratio against a 5% risk-free yardstick
   const excess = totalReturnPercent - 5;
   const sharpeRatio = volatilityPercent > 0.5 ? Number((excess / volatilityPercent).toFixed(2)) : 0;
 
@@ -343,10 +343,10 @@ export function computeGoalPlan(
 
 export function computeBenchmarkComparison(
   totalReturnPercent: number,
-  benchmarkSymbol: "^NSEI" | "^GSPC"
+  benchmarkSymbol: "^NSEI" | "^BSESN"
 ) {
-  const label = benchmarkSymbol === "^NSEI" ? "Nifty 50" : "S&P 500";
-  const benchAnnual = benchmarkSymbol === "^NSEI" ? 11.4 : 10.6;
+  const label = benchmarkSymbol === "^BSESN" ? "BSE Sensex" : "Nifty 50";
+  const benchAnnual = benchmarkSymbol === "^BSESN" ? 11.1 : 11.4;
   const points: Array<{ label: string; portfolio: number; benchmark: number }> = [];
 
   for (let m = 0; m <= 6; m++) {

@@ -38,7 +38,7 @@ export async function GET(_req: NextRequest, context: { params: Promise<{ id: st
       status: 200,
       headers: {
         "Content-Type": "application/pdf",
-        "Content-Disposition": `attachment; filename="baseline-certificate-${parentSlug}.pdf"`,
+        "Content-Disposition": `attachment; filename="idkstock-certificate-${parentSlug}.pdf"`,
       },
     });
   } catch (err) {

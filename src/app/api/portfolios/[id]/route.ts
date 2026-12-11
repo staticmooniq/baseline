@@ -36,7 +36,7 @@ export async function GET(req: NextRequest, context: { params: Promise<{ id: str
 
     const { id } = await context.params;
     const benchmarkParam = req.nextUrl.searchParams.get("benchmark");
-    const benchmarkSymbol = benchmarkParam === "^GSPC" ? "^GSPC" : "^NSEI";
+    const benchmarkSymbol = benchmarkParam === "^BSESN" ? "^BSESN" : "^NSEI";
 
     await evaluateWaitingOrders(id, user.id, {
       forceMarketOpen: Boolean(user.profile?.afterHoursPractice),

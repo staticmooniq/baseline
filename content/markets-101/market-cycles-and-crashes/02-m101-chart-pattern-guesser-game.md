@@ -16,10 +16,10 @@ tags:
 glossaryTerms:
   - volatility
 widget: mini-game-chart
-practiceSymbol: MSFT
+practiceSymbol: TCS.NS
 visibility: public
 unlockRule: null
-region: global
+region: india
 reviewStatus: draft
 reviewedBy: null
 lastReviewed: null

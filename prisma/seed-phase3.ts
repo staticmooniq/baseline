@@ -3,11 +3,20 @@ import bcrypt from "bcryptjs";
 import { BRAND } from "../src/lib/brand";
 
 export async function seedPhase3(prisma: PrismaClient) {
-  // 1. Mark curated tickers for optional real market adapter
+  // 1. Mark curated NSE tickers for optional real market adapter
   await prisma.instrument.updateMany({
     where: {
       symbol: {
-        in: ["RELIANCE.NS", "TCS.NS", "HDFCBANK.NS", "INFY.NS", "AAPL", "MSFT", "NVDA", "SPY"],
+        in: [
+          "RELIANCE.NS",
+          "TCS.NS",
+          "HDFCBANK.NS",
+          "INFY.NS",
+          "ICICIBANK.NS",
+          "ITC.NS",
+          "NIFTYBEES.NS",
+          "GOLDBEES.NS",
+        ],
       },
     },
     data: { isCuratedReal: true },
@@ -52,19 +61,19 @@ export async function seedPhase3(prisma: PrismaClient) {
       previousCloseMinor: BigInt(17900),
     },
     {
-      symbol: "SPY-CALL-SIM",
-      name: "S&P 500 Options-Style Practice Tracker",
+      symbol: "BANKNIFTY-OPT-SIM",
+      name: "Nifty Bank Options-Style Practice Tracker",
       exchange: "SIM" as const,
       assetType: "ETF" as const,
       sector: "Options-Style Practice",
-      currency: "USD" as const,
+      currency: "INR" as const,
       description:
-        "Educational US options-style payoff tracker showing how time and volatility move contract prices.",
+        "Educational Indian banking-index options-style payoff tracker showing how time and volatility move contract prices.",
       plainExplainer:
-        "Unlocked after Analysis: demonstrates leveraged upside and time-decay risk inside a safe simulation.",
+        "Unlocked after Analysis: demonstrates leveraged upside and time-decay risk inside a safe rupee simulation.",
       unlockFeature: "OPTIONS_STYLE" as const,
-      latestPriceMinor: BigInt(1450),
-      previousCloseMinor: BigInt(1410),
+      latestPriceMinor: BigInt(24500),
+      previousCloseMinor: BigInt(23900),
     },
   ];
 
@@ -114,51 +123,227 @@ export async function seedPhase3(prisma: PrismaClient) {
   const scenarios = [
     {
       slug: "2008-financial-crash",
-      title: "2008 Global Crash",
+      title: "2008 Global Market Shock (India Replay)",
       subtitle: "Sept 2008 – May 2009",
       description:
-        "Experience a steep 40% stock downturn across 12 simulated checkpoints and see how cash, steady bonds, and gold cushioned portfolios.",
+        "Experience a steep 40% Indian market downturn in INR across 12 checkpoints and see how cash, gilt bonds, and gold cushioned portfolios.",
       periodLabel: "2008 – 2009",
-      currency: "USD" as const,
-      startingCashMinor: BRAND.defaultStartingCash.USD,
+      currency: "INR" as const,
+      startingCashMinor: BRAND.defaultStartingCash.INR,
       frozenDataJson: {
         steps: [
-          { label: "Sep 2008 W1", prices: { SPY: 125.0, BND: 76.2, GLD: 82.0, AAPL: 21.5 } },
-          { label: "Sep 2008 W3", prices: { SPY: 118.4, BND: 76.8, GLD: 85.4, AAPL: 18.9 } },
-          { label: "Oct 2008 W2", prices: { SPY: 94.6, BND: 74.5, GLD: 81.2, AAPL: 14.2 } },
-          { label: "Nov 2008 W2", prices: { SPY: 86.2, BND: 75.9, GLD: 74.8, AAPL: 13.1 } },
-          { label: "Dec 2008 W3", prices: { SPY: 88.9, BND: 78.4, GLD: 83.6, AAPL: 12.6 } },
-          { label: "Jan 2009 W3", prices: { SPY: 83.1, BND: 77.8, GLD: 88.5, AAPL: 12.9 } },
-          { label: "Feb 2009 W3", prices: { SPY: 75.4, BND: 77.1, GLD: 94.2, AAPL: 13.4 } },
-          { label: "Mar 2009 W1", prices: { SPY: 68.9, BND: 76.5, GLD: 91.0, AAPL: 12.4 } },
-          { label: "Mar 2009 W4", prices: { SPY: 81.5, BND: 77.9, GLD: 91.8, AAPL: 15.2 } },
-          { label: "Apr 2009 W3", prices: { SPY: 86.4, BND: 78.2, GLD: 87.9, AAPL: 17.8 } },
-          { label: "May 2009 W2", prices: { SPY: 90.8, BND: 78.6, GLD: 91.4, AAPL: 19.1 } },
-          { label: "Jun 2009 W1", prices: { SPY: 94.2, BND: 78.1, GLD: 95.3, AAPL: 20.6 } },
+          {
+            label: "Sep 2008 W1",
+            prices: {
+              "NIFTYBEES.NS": 442.0,
+              "GILT5YBEES.NS": 31.2,
+              "GOLDBEES.NS": 13.4,
+              "RELIANCE.NS": 510.0,
+            },
+          },
+          {
+            label: "Sep 2008 W3",
+            prices: {
+              "NIFTYBEES.NS": 408.0,
+              "GILT5YBEES.NS": 31.5,
+              "GOLDBEES.NS": 13.9,
+              "RELIANCE.NS": 465.0,
+            },
+          },
+          {
+            label: "Oct 2008 W2",
+            prices: {
+              "NIFTYBEES.NS": 325.0,
+              "GILT5YBEES.NS": 30.8,
+              "GOLDBEES.NS": 13.2,
+              "RELIANCE.NS": 352.0,
+            },
+          },
+          {
+            label: "Nov 2008 W2",
+            prices: {
+              "NIFTYBEES.NS": 292.0,
+              "GILT5YBEES.NS": 31.4,
+              "GOLDBEES.NS": 12.6,
+              "RELIANCE.NS": 310.0,
+            },
+          },
+          {
+            label: "Dec 2008 W3",
+            prices: {
+              "NIFTYBEES.NS": 304.0,
+              "GILT5YBEES.NS": 32.6,
+              "GOLDBEES.NS": 13.7,
+              "RELIANCE.NS": 328.0,
+            },
+          },
+          {
+            label: "Jan 2009 W3",
+            prices: {
+              "NIFTYBEES.NS": 286.0,
+              "GILT5YBEES.NS": 32.4,
+              "GOLDBEES.NS": 14.3,
+              "RELIANCE.NS": 312.0,
+            },
+          },
+          {
+            label: "Feb 2009 W3",
+            prices: {
+              "NIFTYBEES.NS": 274.0,
+              "GILT5YBEES.NS": 32.1,
+              "GOLDBEES.NS": 15.1,
+              "RELIANCE.NS": 318.0,
+            },
+          },
+          {
+            label: "Mar 2009 W1",
+            prices: {
+              "NIFTYBEES.NS": 258.0,
+              "GILT5YBEES.NS": 31.9,
+              "GOLDBEES.NS": 14.8,
+              "RELIANCE.NS": 296.0,
+            },
+          },
+          {
+            label: "Mar 2009 W4",
+            prices: {
+              "NIFTYBEES.NS": 302.0,
+              "GILT5YBEES.NS": 32.3,
+              "GOLDBEES.NS": 14.9,
+              "RELIANCE.NS": 368.0,
+            },
+          },
+          {
+            label: "Apr 2009 W3",
+            prices: {
+              "NIFTYBEES.NS": 338.0,
+              "GILT5YBEES.NS": 32.5,
+              "GOLDBEES.NS": 14.4,
+              "RELIANCE.NS": 420.0,
+            },
+          },
+          {
+            label: "May 2009 W2",
+            prices: {
+              "NIFTYBEES.NS": 374.0,
+              "GILT5YBEES.NS": 32.8,
+              "GOLDBEES.NS": 14.8,
+              "RELIANCE.NS": 462.0,
+            },
+          },
+          {
+            label: "Jun 2009 W1",
+            prices: {
+              "NIFTYBEES.NS": 425.0,
+              "GILT5YBEES.NS": 32.7,
+              "GOLDBEES.NS": 15.2,
+              "RELIANCE.NS": 505.0,
+            },
+          },
         ],
       },
     },
     {
       slug: "2020-covid-drop-recovery",
-      title: "2020 COVID Drop & Recovery",
+      title: "2020 COVID Drop & Recovery (India Replay)",
       subtitle: "Feb 2020 – Aug 2020",
       description:
-        "Live through the fastest 30% drop in modern history followed by a sharp V-shaped rebound — test staying calm vs panic selling.",
+        "Live through the fastest 35% Nifty crash in modern Indian market history followed by a sharp rebound — test staying calm vs panic selling.",
       periodLabel: "Feb – Aug 2020",
-      currency: "USD" as const,
-      startingCashMinor: BRAND.defaultStartingCash.USD,
+      currency: "INR" as const,
+      startingCashMinor: BRAND.defaultStartingCash.INR,
       frozenDataJson: {
         steps: [
-          { label: "Feb 2020 W2", prices: { SPY: 336.0, BND: 85.4, GLD: 148.0, MSFT: 184.0 } },
-          { label: "Feb 2020 W4", prices: { SPY: 296.0, BND: 86.9, GLD: 149.2, MSFT: 162.0 } },
-          { label: "Mar 2020 W2", prices: { SPY: 269.0, BND: 83.2, GLD: 143.5, MSFT: 151.0 } },
-          { label: "Mar 2020 W4", prices: { SPY: 228.5, BND: 82.8, GLD: 146.1, MSFT: 137.0 } },
-          { label: "Apr 2020 W2", prices: { SPY: 274.2, BND: 86.5, GLD: 161.4, MSFT: 165.0 } },
-          { label: "May 2020 W2", prices: { SPY: 288.6, BND: 87.2, GLD: 163.8, MSFT: 183.0 } },
-          { label: "Jun 2020 W2", prices: { SPY: 304.8, BND: 87.9, GLD: 162.5, MSFT: 194.0 } },
-          { label: "Jul 2020 W2", prices: { SPY: 318.5, BND: 88.6, GLD: 170.2, MSFT: 208.0 } },
-          { label: "Aug 2020 W2", prices: { SPY: 337.2, BND: 88.9, GLD: 182.4, MSFT: 213.0 } },
-          { label: "Aug 2020 W4", prices: { SPY: 348.5, BND: 88.5, GLD: 184.1, MSFT: 226.0 } },
+          {
+            label: "Feb 2020 W2",
+            prices: {
+              "NIFTYBEES.NS": 131.0,
+              "GILT5YBEES.NS": 44.2,
+              "GOLDBEES.NS": 36.1,
+              "TCS.NS": 2180.0,
+            },
+          },
+          {
+            label: "Feb 2020 W4",
+            prices: {
+              "NIFTYBEES.NS": 119.5,
+              "GILT5YBEES.NS": 44.6,
+              "GOLDBEES.NS": 37.0,
+              "TCS.NS": 1995.0,
+            },
+          },
+          {
+            label: "Mar 2020 W2",
+            prices: {
+              "NIFTYBEES.NS": 103.0,
+              "GILT5YBEES.NS": 43.9,
+              "GOLDBEES.NS": 36.2,
+              "TCS.NS": 1820.0,
+            },
+          },
+          {
+            label: "Mar 2020 W4",
+            prices: {
+              "NIFTYBEES.NS": 86.5,
+              "GILT5YBEES.NS": 44.1,
+              "GOLDBEES.NS": 36.8,
+              "TCS.NS": 1650.0,
+            },
+          },
+          {
+            label: "Apr 2020 W2",
+            prices: {
+              "NIFTYBEES.NS": 99.8,
+              "GILT5YBEES.NS": 45.2,
+              "GOLDBEES.NS": 39.4,
+              "TCS.NS": 1840.0,
+            },
+          },
+          {
+            label: "May 2020 W2",
+            prices: {
+              "NIFTYBEES.NS": 102.4,
+              "GILT5YBEES.NS": 45.8,
+              "GOLDBEES.NS": 40.6,
+              "TCS.NS": 1965.0,
+            },
+          },
+          {
+            label: "Jun 2020 W2",
+            prices: {
+              "NIFTYBEES.NS": 110.2,
+              "GILT5YBEES.NS": 46.1,
+              "GOLDBEES.NS": 41.2,
+              "TCS.NS": 2045.0,
+            },
+          },
+          {
+            label: "Jul 2020 W2",
+            prices: {
+              "NIFTYBEES.NS": 116.5,
+              "GILT5YBEES.NS": 46.5,
+              "GOLDBEES.NS": 42.9,
+              "TCS.NS": 2210.0,
+            },
+          },
+          {
+            label: "Aug 2020 W2",
+            prices: {
+              "NIFTYBEES.NS": 122.4,
+              "GILT5YBEES.NS": 46.7,
+              "GOLDBEES.NS": 45.8,
+              "TCS.NS": 2265.0,
+            },
+          },
+          {
+            label: "Aug 2020 W4",
+            prices: {
+              "NIFTYBEES.NS": 126.1,
+              "GILT5YBEES.NS": 46.6,
+              "GOLDBEES.NS": 44.5,
+              "TCS.NS": 2310.0,
+            },
+          },
         ],
       },
     },
@@ -262,7 +447,7 @@ export async function seedPhase3(prisma: PrismaClient) {
   const peerPass = await bcrypt.hash("PeerDemo123!", 11);
   const peers = [
     {
-      email: "ananya.peer@baseline.demo",
+      email: "ananya.peer@idkstock.demo",
       name: "Ananya Verma",
       collegeOrGroup: "Delhi Commerce Lab",
       bio: "Learning broad ETF allocation and calm long-term saving.",
@@ -271,7 +456,7 @@ export async function seedPhase3(prisma: PrismaClient) {
       dd: "3.10",
     },
     {
-      email: "rohan.peer@baseline.demo",
+      email: "rohan.peer@idkstock.demo",
       name: "Rohan Kulkarni",
       collegeOrGroup: "Mumbai Commerce Lab",
       bio: "Testing steady monthly SIP habits and gold buffers.",
@@ -281,7 +466,7 @@ export async function seedPhase3(prisma: PrismaClient) {
     },
   ];
 
-  const learner = await prisma.user.findUnique({ where: { email: "learner@baseline.demo" } });
+  const learner = await prisma.user.findUnique({ where: { email: "learner@idkstock.demo" } });
   if (learner) {
     await prisma.profile.update({
       where: { userId: learner.id },
@@ -380,7 +565,7 @@ export async function seedPhase3(prisma: PrismaClient) {
 
   // Starter discussion thread on Lesson 1
   const firstLesson = await prisma.lesson.findUnique({ where: { slug: "what-money-really-does" } });
-  const peerOne = await prisma.user.findUnique({ where: { email: "ananya.peer@baseline.demo" } });
+  const peerOne = await prisma.user.findUnique({ where: { email: "ananya.peer@idkstock.demo" } });
   if (firstLesson && peerOne) {
     const count = await prisma.thread.count({ where: { lessonId: firstLesson.id } });
     if (count === 0) {

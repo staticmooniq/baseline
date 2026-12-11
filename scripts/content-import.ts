@@ -16,7 +16,7 @@ async function main() {
     process.exit(1);
   }
 
-  console.log("=== Baseline Content Import Summary ===");
+  console.log("=== idkStock Content Import Summary ===");
   console.log(`Tracks upserted      : ${res.summary.tracksUpserted}`);
   console.log(`Modules upserted     : ${res.summary.modulesUpserted}`);
   console.log(`Unlock rules         : ${res.summary.unlockRulesUpserted}`);

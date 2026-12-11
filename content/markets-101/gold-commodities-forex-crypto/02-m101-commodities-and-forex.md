@@ -3,8 +3,8 @@ id: m101-commodities-and-forex
 track: markets-101
 module: gold-commodities-forex-crypto
 order: 2
-title: 'Commodities & Forex basics: oil, wheat, and exchange rates'
-summary: Why raw material prices and rupee-dollar currency rates ripple straight into Indian stocks.
+title: 'Commodities & Exchange Rates: oil, gold, and the Rupee'
+summary: Why global crude oil prices and rupee exchange rates ripple straight into Indian stocks and households.
 estimatedMinutes: 4
 difficulty: core
 lessonType: concept
@@ -12,67 +12,67 @@ prerequisites: []
 tags:
   - commodities
   - forex
-  - economy
+  - india-economy
 glossaryTerms:
   - forex
   - commodity
 widget: null
-practiceSymbol: null
+practiceSymbol: GOLDBEES.NS
 visibility: public
 unlockRule: null
-region: global
+region: india
 reviewStatus: draft
 reviewedBy: null
 lastReviewed: null
 isOutlineOnly: false
 structuredConfig: null
 sources:
-  - title: Foreign Exchange & Currency Risk
-    publisher: Investor.gov (U.S. SEC)
-    url: https://www.investor.gov/introduction-investing/investing-basics/what-risk
-    licence: Public Domain (US Government)
+  - title: RBI Educational Guide — Foreign Exchange & FEMA Basics
+    publisher: Reserve Bank of India (RBI)
+    url: https://rbi.org.in/financialeducation/Home.aspx
+    licence: RBI Educational Attribution
     retrievedOn: '2026-12-11'
 ---
 
 ## Hook
-Why do Indian IT shares often cheer when the US dollar strengthens while airlines worry when crude oil jumps?
+Why do Indian IT exporters cheer a stronger foreign currency while airlines worry when global crude oil jumps?
 
 ## Plain explanation
-**Commodities** are uniform raw inputs like crude oil, copper, wheat, and natural gas. **Forex (foreign exchange)** is trading one country's money against another (`USD/INR`).
+**Commodities** are uniform raw inputs like crude oil, gold, wheat, and natural gas. India imports most of its crude oil, so oil spikes raise fuel and transport bills across companies.
 
-Because global currency moves track giant central banks and trade deficits, beginner investors don't need speculative leveraged forex bets — understanding how currency affects US vs Indian funds is plenty!
+**Forex (foreign exchange)** is swapping Indian Rupees against major trade currencies overseen under RBI FEMA rules. Indian savers do not need risky leveraged currency trading apps to manage real wealth.
 
 ## Real-life example
-Illustrative example: Holding a global US index like SPY inside an INR portfolio slightly adjusts value whenever USD/INR shifts 1%–3% over the year.
+Illustrative example: Indian IT companies such as TCS and Infosys earn export invoices overseas and pay most salaries in INR — so small currency shifts ripple directly into quarterly profit margins.
 
 ## Try it
-Notice the simulated currency note (1 USD = 84 INR) when previewing a US stock trade inside our simulator.
+Notice how sector diversity across IT (`INFY.NS`), Energy (`RELIANCE.NS`), and Gold (`GOLDBEES.NS`) cushions macro cost swings.
 
 ## Common mistake
-Falling for high-leverage 'forex signal' apps promising effortless daily profits on 100x borrowed currency swings.
+Falling for illegal offshore leveraged 'forex signal' apps promising effortless daily profits on 100x borrowed trades.
 
 ## Quick check
 ```yaml
-- prompt: Why should beginners avoid aggressive 50x–100x leveraged forex apps?
+- prompt: Why should Indian beginners avoid aggressive 50x–100x leveraged forex trading apps?
   type: multiple_choice
   options:
-    - Tiny 1% currency shifts wipe out leveraged deposits almost instantly
+    - Tiny 1% currency shifts wipe out leveraged deposits almost instantly, plus SEBI/RBI warn against unauthorized apps
     - Currency exchange rates never move
-    - US dollars aren't accepted globally
+    - Banks guarantee 50x profits
   correctAnswerIndex: 0
-  explanation: Extreme leverage turns normal daily 0.5%–1% currency moves into instant account wipeouts.
+  explanation: Extreme leverage turns tiny normal currency moves into rapid loss — plus unauthorized forex apps carry severe risk.
   conceptTag: forex
 - prompt: >-
-    True or false: Buying US index ETFs indirectly connects your returns partly to how USD/INR changes over
-    years.
+    True or false: High global crude oil prices can squeeze Indian transport, paint, and airline profit
+    margins.
   type: true_false
   options:
     - 'True'
     - 'False'
   correctAnswerIndex: 0
-  explanation: International investments reflect both the underlying asset move and exchange rate conversion.
+  explanation: Crude oil and petrochemicals act as direct raw inputs across Indian manufacturing and transport.
   conceptTag: forex
 ```
 
 ## Sources
-- **Foreign Exchange & Currency Risk** — Investor.gov (U.S. SEC) (Public Domain (US Government), retrieved 2026-12-11): https://www.investor.gov/introduction-investing/investing-basics/what-risk
+- **RBI Educational Guide — Foreign Exchange & FEMA Basics** — Reserve Bank of India (RBI) (RBI Educational Attribution, retrieved 2026-12-11): https://rbi.org.in/financialeducation/Home.aspx

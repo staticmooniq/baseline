@@ -8,7 +8,7 @@ function main() {
   const errors = result.issues.filter((i) => i.severity === "error");
   const warnings = result.issues.filter((i) => i.severity === "warning");
 
-  console.log("=== Baseline Content Validation Report ===");
+  console.log("=== idkStock Content Validation Report ===");
   console.log(`Tracks scanned   : ${result.tracks.length}`);
   console.log(`Modules scanned  : ${result.modules.length}`);
   console.log(`Lessons scanned  : ${result.lessons.length}`);

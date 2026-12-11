@@ -72,7 +72,7 @@ const TOUR_STEPS = [
   },
   {
     title: "2. Practise with virtual money",
-    body: "Open Trade to search Indian (NSE) and US companies or funds, read their simple summary, and place virtual orders with zero real-money risk.",
+    body: "Open Trade to search Indian (NSE) companies, Nifty ETFs, gold, and gilt funds, read their simple summary, and place virtual orders with zero real-money risk.",
   },
   {
     title: "3. Watch your portfolio adapt",
@@ -127,7 +127,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       !data.user.profile.tourCompleted &&
       data.user.profile.onboardingCompleted
     ) {
-      const seenKey = `baseline_tour_prompted_${data.user.id}`;
+      const seenKey = `idkstock_tour_prompted_${data.user.id}`;
       if (!window.sessionStorage.getItem(seenKey)) {
         window.sessionStorage.setItem(seenKey, "1");
         setTourOpen(true);

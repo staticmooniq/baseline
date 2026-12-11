@@ -20,7 +20,10 @@ export async function POST(req: NextRequest, context: { params: Promise<{ slug: 
     }
 
     const { slug } = await context.params;
-    const lesson = await prisma.lesson.findUnique({ where: { slug }, select: { id: true, title: true } });
+    const lesson = await prisma.lesson.findUnique({
+      where: { slug },
+      select: { id: true, title: true },
+    });
     if (!lesson) {
       return jsonError("We couldn't find that lesson.", 404);
     }

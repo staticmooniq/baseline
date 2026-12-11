@@ -84,7 +84,7 @@ export async function GET(req: NextRequest) {
         status: 200,
         headers: {
           "Content-Type": "text/csv; charset=utf-8",
-          "Content-Disposition": 'attachment; filename="baseline-orders.csv"',
+          "Content-Disposition": 'attachment; filename="idkstock-orders.csv"',
         },
       });
     }

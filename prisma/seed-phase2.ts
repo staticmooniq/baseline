@@ -85,7 +85,7 @@ export async function seedPhase2(prisma: PrismaClient) {
       term: "Benchmark",
       plainLabel: "Your measuring stick",
       shortExplanation:
-        "A broad market index like Nifty 50 or S&P 500 used to check if your portfolio is keeping pace with the wider market.",
+        "A broad Indian market index like Nifty 50 or BSE Sensex used to check if your portfolio is keeping pace with the wider market.",
       exampleText:
         "If your stocks gained 6% while Nifty 50 gained 12%, you fell behind the measuring stick despite making money.",
       category: "Portfolios",
@@ -329,7 +329,8 @@ export async function seedPhase2(prisma: PrismaClient) {
   await upsertCourseWithModules({
     slug: "analysis",
     title: "Analysis: Reading company numbers and charts",
-    subtitle: "Make sense of profit reports, P/E ratios, candlesticks, trends, and momentum indicators.",
+    subtitle:
+      "Make sense of profit reports, P/E ratios, candlesticks, trends, and momentum indicators.",
     description:
       "Learn how to check whether a business is healthy on paper and how to read price charts without getting lost in squiggly lines.",
     orderIndex: 3,
@@ -338,12 +339,14 @@ export async function seedPhase2(prisma: PrismaClient) {
     modules: [
       {
         title: "Reading a company's numbers",
-        description: "Sales vs actual profit, cash flow, P/E, EPS, and ROE explained with everyday shops.",
+        description:
+          "Sales vs actual profit, cash flow, P/E, EPS, and ROE explained with everyday shops.",
         lessons: [
           {
             slug: "reading-financial-statements",
             title: "Sales vs real profit: reading a business report card",
-            summary: "Why a busy shop with huge sales can still run out of cash — and the three numbers that matter.",
+            summary:
+              "Why a busy shop with huge sales can still run out of cash — and the three numbers that matter.",
             estimatedMinutes: 7,
             xpReward: 30,
             practiceInstrumentSymbol: "TCS.NS",
@@ -367,11 +370,13 @@ export async function seedPhase2(prisma: PrismaClient) {
           {
             slug: "pe-eps-and-roe-explained",
             title: "Price compared to profit (P/E) and owner return (ROE)",
-            summary: "How to check if a stock price feels expensive compared with the profit it earns.",
+            summary:
+              "How to check if a stock price feels expensive compared with the profit it earns.",
             estimatedMinutes: 7,
             xpReward: 30,
             practiceInstrumentSymbol: "HDFCBANK.NS",
-            practicePrompt: "Compare HDFCBANK.NS's price-to-profit ratio against fast-growing tech stocks like NVDA.",
+            practicePrompt:
+              "Compare HDFCBANK.NS's price-to-profit ratio against IT leaders like TCS.NS and INFY.NS.",
             keyTakeaways: [
               "P/E (Price compared to profit) tells you how many years of today's profit match the current share price.",
               "A low P/E isn't always cheap if the business is shrinking; a higher P/E often reflects rapid expected growth.",
@@ -391,11 +396,12 @@ export async function seedPhase2(prisma: PrismaClient) {
           {
             slug: "comparing-companies-fairly",
             title: "Why you never compare a bank's numbers to a chipmaker",
-            summary: "Context matters: compare businesses inside the same industry before jumping to conclusions.",
+            summary:
+              "Context matters: compare businesses inside the same industry before jumping to conclusions.",
             estimatedMinutes: 6,
             xpReward: 25,
-            practiceInstrumentSymbol: "AAPL",
-            practicePrompt: "Compare AAPL and MSFT side by side on the Trade quote view.",
+            practiceInstrumentSymbol: "TCS.NS",
+            practicePrompt: "Compare TCS.NS and INFY.NS side by side on the Trade quote view.",
             keyTakeaways: [
               "A ₹500 share isn't 'cheaper' than a ₹4,000 share — share count varies wildly between companies.",
               "Always compare valuation ratios against competitors in the same sector.",
@@ -412,16 +418,19 @@ export async function seedPhase2(prisma: PrismaClient) {
       },
       {
         title: "Reading charts and indicators",
-        description: "Candlesticks, support/resistance, SMA, EMA, RSI, MACD, and volume made practical.",
+        description:
+          "Candlesticks, support/resistance, SMA, EMA, RSI, MACD, and volume made practical.",
         lessons: [
           {
             slug: "candlesticks-and-support-resistance",
             title: "Candlesticks, floors, and ceilings on a price chart",
-            summary: "Decode green and red candle bars in 60 seconds and spot where buyers or sellers tend to step in.",
+            summary:
+              "Decode green and red candle bars in 60 seconds and spot where buyers or sellers tend to step in.",
             estimatedMinutes: 7,
             xpReward: 30,
             practiceInstrumentSymbol: "INFY.NS",
-            practicePrompt: "Toggle between Candles and Line on INFY.NS and hover with the crosshair.",
+            practicePrompt:
+              "Toggle between Candles and Line on INFY.NS and hover with the crosshair.",
             keyTakeaways: [
               "Each candlestick summarizes four numbers: open, high, low, and close for that time slice.",
               "A green candle means price finished higher than it opened; red means it finished lower.",
@@ -441,11 +450,13 @@ export async function seedPhase2(prisma: PrismaClient) {
           {
             slug: "trend-lines-sma-ema",
             title: "Trends, smooth averages (SMA), and fast trend lines (EMA)",
-            summary: "How moving averages filter daily noise so you can tell an uptrend from a bumpy sideways drift.",
+            summary:
+              "How moving averages filter daily noise so you can tell an uptrend from a bumpy sideways drift.",
             estimatedMinutes: 7,
             xpReward: 30,
-            practiceInstrumentSymbol: "MSFT",
-            practicePrompt: "Turn on 'Smooth average (SMA)' and 'Fast trend (EMA)' on MSFT's Trade chart.",
+            practiceInstrumentSymbol: "INFY.NS",
+            practicePrompt:
+              "Turn on 'Smooth average (SMA)' and 'Fast trend (EMA)' on INFY.NS's Trade chart.",
             keyTakeaways: [
               "An uptrend makes higher highs and higher lows over weeks; a downtrend slopes the opposite way.",
               "SMA (Simple Moving Average) averages the past N closes equally to show the calm underlying direction.",
@@ -461,11 +472,13 @@ export async function seedPhase2(prisma: PrismaClient) {
           {
             slug: "momentum-rsi-macd-volume",
             title: "Momentum meters (RSI, MACD) and trading activity (Volume)",
-            summary: "Learn what speed and crowd activity tell you — and why no indicator predicts the future.",
+            summary:
+              "Learn what speed and crowd activity tell you — and why no indicator predicts the future.",
             estimatedMinutes: 7,
             xpReward: 30,
-            practiceInstrumentSymbol: "NVDA",
-            practicePrompt: "Toggle RSI, MACD, and Volume on NVDA in Trade and read their quick explainers.",
+            practiceInstrumentSymbol: "TATAMOTORS.NS",
+            practicePrompt:
+              "Toggle RSI, MACD, and Volume on TATAMOTORS.NS in Trade and read their quick explainers.",
             keyTakeaways: [
               "RSI (0–100) measures whether recent moves stretched unusually fast up (>70) or down (<30).",
               "MACD tracks whether a fast average is pulling away from or converging back toward a slower average.",
@@ -483,7 +496,8 @@ export async function seedPhase2(prisma: PrismaClient) {
     ],
     quiz: {
       title: "Analysis Mastery Check",
-      description: "Test your skill reading company profit numbers, candlesticks, smooth averages, and momentum.",
+      description:
+        "Test your skill reading company profit numbers, candlesticks, smooth averages, and momentum.",
       questions: [
         {
           type: "MULTIPLE_CHOICE",
@@ -505,14 +519,17 @@ export async function seedPhase2(prisma: PrismaClient) {
             "Brokerage fees charged",
           ],
           correctAnswerIndex: 1,
-          explanation: "Candle wicks show the highest and lowest price points traded inside that bar.",
+          explanation:
+            "Candle wicks show the highest and lowest price points traded inside that bar.",
         },
         {
           type: "TRUE_FALSE",
-          prompt: "True or False: A ₹200 share is automatically a better bargain than a ₹2,000 share.",
+          prompt:
+            "True or False: A ₹200 share is automatically a better bargain than a ₹2,000 share.",
           options: ["True", "False"],
           correctAnswerIndex: 1,
-          explanation: "False! Share price depends on how many slices the company was divided into — compare P/E and business earnings instead.",
+          explanation:
+            "False! Share price depends on how many slices the company was divided into — compare P/E and business earnings instead.",
         },
         {
           type: "MULTIPLE_CHOICE",
@@ -523,7 +540,8 @@ export async function seedPhase2(prisma: PrismaClient) {
             "To execute orders faster",
           ],
           correctAnswerIndex: 1,
-          explanation: "Moving averages smooth daily zig-zags so the broader price direction stands out.",
+          explanation:
+            "Moving averages smooth daily zig-zags so the broader price direction stands out.",
         },
       ],
     },
@@ -549,11 +567,13 @@ export async function seedPhase2(prisma: PrismaClient) {
           {
             slug: "spreading-your-bets-allocation",
             title: "Spreading your bets: why one basket is never enough",
-            summary: "How mixing stocks, bonds, gold, and cash protects your progress when one area tumbles.",
+            summary:
+              "How mixing stocks, bonds, gold, and cash protects your progress when one area tumbles.",
             estimatedMinutes: 6,
             xpReward: 30,
-            practiceInstrumentSymbol: "BND",
-            practicePrompt: "Look at how BND and GOLDBEES.NS behave gently compared with single stocks.",
+            practiceInstrumentSymbol: "GILT5YBEES.NS",
+            practicePrompt:
+              "Look at how GILT5YBEES.NS and GOLDBEES.NS behave gently compared with single stocks.",
             keyTakeaways: [
               "Diversification means owning pieces that don't all fall for the same reason at the same time.",
               "Asset allocation (your split between stocks, bonds, gold, and cash) drives most of your ride's bumpiness.",
@@ -569,11 +589,13 @@ export async function seedPhase2(prisma: PrismaClient) {
           {
             slug: "how-much-in-one-trade",
             title: "How much to put in one trade (Position sizing)",
-            summary: "A simple math rule showing why risking 50% on one idea is dangerous — and how pros size positions.",
+            summary:
+              "A simple math rule showing why risking 50% on one idea is dangerous — and how pros size positions.",
             estimatedMinutes: 7,
             xpReward: 30,
             practiceInstrumentSymbol: "ITC.NS",
-            practicePrompt: "Try sizing a calm 5–10% simulated position in Trade instead of putting all virtual cash in one ticker.",
+            practicePrompt:
+              "Try sizing a calm 5–10% simulated position in Trade instead of putting all virtual cash in one ticker.",
             keyTakeaways: [
               "A 50% drop needs a 100% gain just to get back to even.",
               "Keeping single stocks around 5–15% each prevents one surprise from hurting your whole plan.",
@@ -589,11 +611,13 @@ export async function seedPhase2(prisma: PrismaClient) {
           {
             slug: "safety-exits-and-take-profit",
             title: "Safety exits (stop-loss) and locking in targets (take profit)",
-            summary: "How automated exit rules protect beginners from freezing during a sudden drop.",
+            summary:
+              "How automated exit rules protect beginners from freezing during a sudden drop.",
             estimatedMinutes: 7,
             xpReward: 35,
             practiceInstrumentSymbol: "RELIANCE.NS",
-            practicePrompt: "Try setting a Safety Exit (stop-loss) order on a holding inside Trade.",
+            practicePrompt:
+              "Try setting a Safety Exit (stop-loss) order on a holding inside Trade.",
             keyTakeaways: [
               "A Safety Exit (stop-loss) automatically triggers a sell if the price drops to a level you chose beforehand.",
               "A Take Profit order sells when your price rises to a target you set.",
@@ -615,11 +639,12 @@ export async function seedPhase2(prisma: PrismaClient) {
           {
             slug: "risk-reward-asymmetry",
             title: "Risk vs reward: picking trades where the upside outweighs the downside",
-            summary: "You don't need to be right every time if your winners are calmly bigger than your capped losers.",
+            summary:
+              "You don't need to be right every time if your winners are calmly bigger than your capped losers.",
             estimatedMinutes: 6,
             xpReward: 30,
-            practiceInstrumentSymbol: "GOOGL",
-            practicePrompt: "Plan both an entry price and a safety exit level on GOOGL.",
+            practiceInstrumentSymbol: "SUNPHARMA.NS",
+            practicePrompt: "Plan both an entry price and a safety exit level on SUNPHARMA.NS.",
             keyTakeaways: [
               "Before buying, compare how much you could lose to your safety exit against your realistic upside.",
               "Aiming for at least 2 units of upside for every 1 unit of planned risk gives breathing room even when wrong half the time.",
@@ -634,11 +659,13 @@ export async function seedPhase2(prisma: PrismaClient) {
           {
             slug: "avoiding-fomo-and-panic",
             title: "FOMO, panic selling, and why the crowd tricks our brains",
-            summary: "Why humans naturally want to buy after huge rallies and sell at the very bottom — and how to pause.",
+            summary:
+              "Why humans naturally want to buy after huge rallies and sell at the very bottom — and how to pause.",
             estimatedMinutes: 7,
             xpReward: 30,
             practiceInstrumentSymbol: "BTC-SIM",
-            practicePrompt: "Observe fast price swings on BTC-SIM and practice writing your reason before clicking.",
+            practicePrompt:
+              "Observe fast price swings on BTC-SIM and practice writing your reason before clicking.",
             keyTakeaways: [
               "Fear of missing out (FOMO) lures people into buying right after a huge surge.",
               "Panic makes people sell at lows just when long-term prices become attractive.",
@@ -654,11 +681,13 @@ export async function seedPhase2(prisma: PrismaClient) {
           {
             slug: "why-journaling-trades-works",
             title: "Keeping a trade journal: turning every trade into free tuition",
-            summary: "Writing why you entered and how confident you felt reveals patterns you'd otherwise forget.",
+            summary:
+              "Writing why you entered and how confident you felt reveals patterns you'd otherwise forget.",
             estimatedMinutes: 6,
             xpReward: 25,
-            practiceInstrumentSymbol: "AAPL",
-            practicePrompt: "Fill in 'Why are you making this trade?' inside Trade, then view it in your Journal.",
+            practiceInstrumentSymbol: "ICICIBANK.NS",
+            practicePrompt:
+              "Fill in 'Why are you making this trade?' inside Trade, then view it in your Journal.",
             keyTakeaways: [
               "Hindsight lies: after a stock drops, we forget why we bought it.",
               "Recording your reason and confidence (1–5) lets you review decisions honestly later.",
@@ -675,11 +704,13 @@ export async function seedPhase2(prisma: PrismaClient) {
     ],
     quiz: {
       title: "Strategy & Risk Check",
-      description: "Verify your grasp of diversification, trade sizing, safety exits, and trading calm.",
+      description:
+        "Verify your grasp of diversification, trade sizing, safety exits, and trading calm.",
       questions: [
         {
           type: "MULTIPLE_CHOICE",
-          prompt: "If a ₹10,000 investment drops by 50% (to ₹5,000), what gain is needed to return to ₹10,000?",
+          prompt:
+            "If a ₹10,000 investment drops by 50% (to ₹5,000), what gain is needed to return to ₹10,000?",
           options: ["50%", "75%", "100%"],
           correctAnswerIndex: 2,
           explanation: "Growing ₹5,000 back to ₹10,000 requires doubling it — a +100% return!",
@@ -697,10 +728,12 @@ export async function seedPhase2(prisma: PrismaClient) {
         },
         {
           type: "TRUE_FALSE",
-          prompt: "True or False: Putting 100% of your money across five different software companies gives you strong diversification.",
+          prompt:
+            "True or False: Putting 100% of your money across five different software companies gives you strong diversification.",
           options: ["True", "False"],
           correctAnswerIndex: 1,
-          explanation: "False! All five sit in one industry and often fall together during tech downturns.",
+          explanation:
+            "False! All five sit in one industry and often fall together during tech downturns.",
         },
         {
           type: "MULTIPLE_CHOICE",
@@ -737,13 +770,15 @@ export async function seedPhase2(prisma: PrismaClient) {
           {
             slug: "benchmarks-and-drawdowns",
             title: "Benchmarks and biggest drops from peak (Max drawdown)",
-            summary: "How to measure whether your hard work actually beat a simple index bundle — and how rough the worst dip felt.",
+            summary:
+              "How to measure whether your hard work actually beat a simple index bundle — and how rough the worst dip felt.",
             estimatedMinutes: 7,
             xpReward: 30,
             practiceInstrumentSymbol: "NIFTYBEES.NS",
-            practicePrompt: "Compare your portfolio chart against Nifty 50 or S&P 500 inside Portfolio.",
+            practicePrompt:
+              "Compare your portfolio chart against Nifty 50 or BSE Sensex inside Portfolio.",
             keyTakeaways: [
-              "A benchmark (like Nifty 50 or S&P 500) acts as your measuring stick.",
+              "A benchmark (like Nifty 50 or BSE Sensex) acts as your measuring stick.",
               "Biggest drop from your peak (max drawdown) tells you the worst valley you had to sit through.",
               "A smooth 10% portfolio can be far easier to stick with than a chaotic portfolio that swings -35% then +45%.",
             ],
@@ -760,7 +795,7 @@ export async function seedPhase2(prisma: PrismaClient) {
             summary: "Rewarding steady, intelligent balance instead of lucky high-wire bets.",
             estimatedMinutes: 6,
             xpReward: 30,
-            practiceInstrumentSymbol: "SPY",
+            practiceInstrumentSymbol: "NIFTYBEES.NS",
             practicePrompt: "Check your Return for Risk score inside Portfolio Health Checks.",
             keyTakeaways: [
               "Return for risk compares extra gain above safe cash against how bumpy the journey was.",
@@ -776,10 +811,11 @@ export async function seedPhase2(prisma: PrismaClient) {
           {
             slug: "spotting-over-concentration",
             title: "Spotting silent over-concentration before it hurts",
-            summary: "Even if you start balanced, one soaring winner can quietly take over 50% of your portfolio.",
+            summary:
+              "Even if you start balanced, one soaring winner can quietly take over 50% of your portfolio.",
             estimatedMinutes: 6,
             xpReward: 25,
-            practiceInstrumentSymbol: "GLD",
+            practiceInstrumentSymbol: "GOLDBEES.NS",
             practicePrompt: "Look at the asset & sector allocation rings in Portfolio.",
             keyTakeaways: [
               "Check both stock concentration (single holdings) and sector concentration (entire industries).",
@@ -801,11 +837,13 @@ export async function seedPhase2(prisma: PrismaClient) {
           {
             slug: "rebalancing-back-to-plan",
             title: "Rebalancing: gently steering back to your target mix",
-            summary: "A calm yearly habit that automatically nudges you to trim highs and add to underweighted areas.",
+            summary:
+              "A calm yearly habit that automatically nudges you to trim highs and add to underweighted areas.",
             estimatedMinutes: 7,
             xpReward: 30,
-            practiceInstrumentSymbol: "SPY",
-            practicePrompt: "Open Portfolio Studio to design a blueprint and apply it inside the Rebalancing Helper.",
+            practiceInstrumentSymbol: "NIFTYBEES.NS",
+            practicePrompt:
+              "Open Portfolio Studio to design a blueprint and apply it inside the Rebalancing Helper.",
             keyTakeaways: [
               "Rebalancing brings your current percentages back in line with your Ideal Portfolio Blueprint.",
               "You can rebalance by directing new monthly cash toward whichever piece fell behind its target.",
@@ -820,11 +858,13 @@ export async function seedPhase2(prisma: PrismaClient) {
           {
             slug: "sips-and-taxes-made-simple",
             title: "Monthly investing (SIPs) and basic tax awareness",
-            summary: "How steady monthly habits beat market timing, plus the simple difference between short and long holding periods.",
+            summary:
+              "How steady monthly habits beat market timing, plus the simple difference between short and long holding periods.",
             estimatedMinutes: 7,
             xpReward: 30,
             practiceInstrumentSymbol: "NIFTYBEES.NS",
-            practicePrompt: "Try the Monthly Investing (SIP) simulator and Goal Planner inside Portfolio.",
+            practicePrompt:
+              "Try the Monthly Investing (SIP) simulator and Goal Planner inside Portfolio.",
             keyTakeaways: [
               "Investing a fixed monthly amount buys more units automatically when prices dip.",
               "In many countries, holding investments for more than a year often faces lower tax rates than rapid short-term flipping.",
@@ -844,7 +884,8 @@ export async function seedPhase2(prisma: PrismaClient) {
             estimatedMinutes: 6,
             xpReward: 30,
             practiceInstrumentSymbol: "GOLDBEES.NS",
-            practicePrompt: "Launch 'My ideal portfolio' in Portfolio Studio to build and compare your personal blueprint.",
+            practicePrompt:
+              "Launch 'My ideal portfolio' in Portfolio Studio to build and compare your personal blueprint.",
             keyTakeaways: [
               "Every investor's ideal mix is personal: a 19-year-old student saving for 10 years differs from someone saving for next year's tuition.",
               "Comparing your written blueprint with your real portfolio keeps every trade purposeful.",
@@ -861,7 +902,8 @@ export async function seedPhase2(prisma: PrismaClient) {
     ],
     quiz: {
       title: "Portfolio Management Check",
-      description: "Test your understanding of benchmarks, rebalancing, SIPs, and risk-adjusted returns.",
+      description:
+        "Test your understanding of benchmarks, rebalancing, SIPs, and risk-adjusted returns.",
       questions: [
         {
           type: "MULTIPLE_CHOICE",
@@ -883,14 +925,15 @@ export async function seedPhase2(prisma: PrismaClient) {
             "It eliminates all market risk completely",
           ],
           correctAnswerIndex: 0,
-          explanation: "Rupee/dollar-cost averaging turns periodic dips into extra units at lower prices.",
+          explanation: "Rupee-cost averaging turns periodic dips into extra units at lower prices.",
         },
         {
           type: "TRUE_FALSE",
-          prompt: "True or False: Comparing your return against a broad index like Nifty 50 or S&P 500 helps you check if extra effort paid off.",
+          prompt:
+            "True or False: Comparing your return against a broad Indian index like Nifty 50 or BSE Sensex helps you check if extra effort paid off.",
           options: ["True", "False"],
           correctAnswerIndex: 0,
-          explanation: "True! Benchmarks provide an honest baseline measuring stick.",
+          explanation: "True! Benchmarks provide an honest market measuring stick.",
         },
       ],
     },
@@ -902,7 +945,8 @@ export async function seedPhase2(prisma: PrismaClient) {
   await upsertCourseWithModules({
     slug: "fintech-today",
     title: "FinTech Today: Modern tools and staying safe",
-    subtitle: "UPI and digital rails, robo-advisors, AI in finance, blockchains, and investor rules.",
+    subtitle:
+      "UPI and digital rails, robo-advisors, AI in finance, blockchains, and investor rules.",
     description:
       "Understand the modern financial apps you use every day — and how regulations and common sense protect you online.",
     orderIndex: 6,
@@ -916,11 +960,13 @@ export async function seedPhase2(prisma: PrismaClient) {
           {
             slug: "upi-and-robo-advisors",
             title: "Instant digital payments (UPI) and automated helpers (robo-advisors)",
-            summary: "Why sending ₹100 takes two seconds on your phone — and how automated portfolio apps stay low-cost.",
+            summary:
+              "Why sending ₹100 takes two seconds on your phone — and how automated portfolio apps stay low-cost.",
             estimatedMinutes: 6,
             xpReward: 25,
             practiceInstrumentSymbol: "NIFTYBEES.NS",
-            practicePrompt: "Explore low-cost broad index ETFs used inside modern automated portfolios.",
+            practicePrompt:
+              "Explore low-cost broad index ETFs used inside modern automated portfolios.",
             keyTakeaways: [
               "Instant payment rails like UPI connect banks directly under central-bank rules so transfers clear in seconds.",
               "Robo-advisors automate index allocation and rebalancing using rules, not magic stock-picking.",
@@ -940,11 +986,13 @@ export async function seedPhase2(prisma: PrismaClient) {
           {
             slug: "blockchain-and-ai-in-finance",
             title: "Blockchains and AI in finance: hype vs reality",
-            summary: "Where technology genuinely helps savers — and where 'AI bot promises' turn into scams.",
+            summary:
+              "Where technology genuinely helps savers — and where 'AI bot promises' turn into scams.",
             estimatedMinutes: 6,
             xpReward: 25,
             practiceInstrumentSymbol: "BTC-SIM",
-            practicePrompt: "Review BTC-SIM and compare its wild swings against traditional regulated stocks.",
+            practicePrompt:
+              "Review BTC-SIM and compare its wild swings against traditional regulated stocks.",
             keyTakeaways: [
               "A blockchain is a shared ledger verified by a network rather than one central bank.",
               "AI tools help summarize filings and spot fraud, yet cannot reliably predict tomorrow's stock price.",
@@ -959,21 +1007,22 @@ export async function seedPhase2(prisma: PrismaClient) {
           },
           {
             slug: "regulation-and-protecting-yourself",
-            title: "Investor rules: why regulators like SEBI and SEC exist",
-            summary: "Who watches over stock exchanges and brokers, and a 3-point checklist to verify any real financial app.",
+            title: "Investor rules: how SEBI and RBI protect Indian savers",
+            summary:
+              "Who watches over Indian stock exchanges, mutual funds, and banks — plus a 3-point checklist to verify any app.",
             estimatedMinutes: 6,
             xpReward: 30,
-            practiceInstrumentSymbol: "SPY",
-            practicePrompt: "Review the educational disclaimer and safety rules across Baseline.",
+            practiceInstrumentSymbol: "NIFTYBEES.NS",
+            practicePrompt: "Review the educational disclaimer and safety rules across idkStock.",
             keyTakeaways: [
-              "Market regulators (such as SEBI in India and SEC/FINRA in the US) enforce honest disclosures and protect client funds.",
-              "Giving tailored real-money investment advice for pay requires formal licensing.",
-              "Never share passwords, OTPs, or recovery phrases with anyone claiming to manage your account.",
+              "Indian regulators (SEBI for stock exchanges and mutual funds; RBI for banks and UPI) enforce honest disclosures and protect client money.",
+              "Giving tailored real-money investment advice in India for pay requires SEBI registration.",
+              "Never share passwords, UPI PINs, OTPs, or demat TPINs with anyone claiming to manage your account.",
             ],
             sections: [
               {
                 heading: "Your 3-step safety checklist before ever using real money",
-                body: "1) Check whether the broker or advisor is officially registered with your country's regulator (SEBI / SEC). 2) Never transfer money to personal bank accounts or social-media influencers promising fixed returns. 3) Keep learning in risk-free simulations first until every order type makes complete sense.",
+                body: "1) Check whether a broker or advisor holds active registration with SEBI (and avoid unregistered social-media 'tip' channels). 2) Never transfer money to personal UPI IDs or bank accounts promising fixed returns. 3) Keep learning in risk-free rupee simulations first until every order type makes complete sense.",
               },
             ],
           },
@@ -982,25 +1031,29 @@ export async function seedPhase2(prisma: PrismaClient) {
     ],
     quiz: {
       title: "FinTech Today Check",
-      description: "Verify your knowledge of instant payment rails, AI claims, blockchains, and investor protection.",
+      description:
+        "Verify your knowledge of instant payment rails, AI claims, blockchains, and investor protection.",
       questions: [
         {
           type: "TRUE_FALSE",
-          prompt: "True or False: Legitimate AI trading tools can guarantee daily profits with zero risk.",
+          prompt:
+            "True or False: Legitimate AI trading tools can guarantee daily profits with zero risk.",
           options: ["True", "False"],
           correctAnswerIndex: 1,
-          explanation: "False! Markets involve uncertainty; guaranteed profit claims are a classic scam warning sign.",
+          explanation:
+            "False! Markets involve uncertainty; guaranteed profit claims are a classic scam warning sign.",
         },
         {
           type: "MULTIPLE_CHOICE",
-          prompt: "What do regulators like SEBI (India) and SEC (US) exist to do?",
+          prompt: "What do Indian regulators like SEBI and RBI exist to do?",
           options: [
             "Set stock prices every morning",
             "Enforce fair market rules, honest company disclosures, and protect everyday investors",
             "Promise every investor makes money",
           ],
           correctAnswerIndex: 1,
-          explanation: "Regulators oversee brokers, exchanges, and advisors to keep markets fair and transparent.",
+          explanation:
+            "Regulators oversee brokers, exchanges, and advisors to keep markets fair and transparent.",
         },
         {
           type: "MULTIPLE_CHOICE",
@@ -1011,7 +1064,8 @@ export async function seedPhase2(prisma: PrismaClient) {
             "By locking your cash for 30 years",
           ],
           correctAnswerIndex: 1,
-          explanation: "Robo-advisors rely on rules-based allocation across diversified index funds.",
+          explanation:
+            "Robo-advisors rely on rules-based allocation across diversified index funds.",
         },
       ],
     },

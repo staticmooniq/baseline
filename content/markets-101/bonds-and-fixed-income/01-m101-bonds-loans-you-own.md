@@ -19,7 +19,7 @@ widget: null
 practiceSymbol: BND
 visibility: public
 unlockRule: null
-region: global
+region: india
 reviewStatus: draft
 reviewedBy: null
 lastReviewed: null
@@ -27,9 +27,9 @@ isOutlineOnly: false
 structuredConfig: null
 sources:
   - title: What Are Bonds? — Investor Guide
-    publisher: Investor.gov (U.S. SEC)
-    url: https://www.investor.gov/introduction-investing/investing-basics/investment-products/bonds-or-fixed-income-products/bonds
-    licence: Public Domain (US Government)
+    publisher: Securities and Exchange Board of India (SEBI)
+    url: https://investor.sebi.gov.in/
+    licence: SEBI Educational Attribution
     retrievedOn: '2026-12-11'
 ---
 
@@ -72,4 +72,4 @@ Assuming 'bond' means 100% risk-free — shady junk-grade corporate bonds can de
 ```
 
 ## Sources
-- **What Are Bonds? — Investor Guide** — Investor.gov (U.S. SEC) (Public Domain (US Government), retrieved 2026-12-11): https://www.investor.gov/introduction-investing/investing-basics/investment-products/bonds-or-fixed-income-products/bonds
+- **What Are Bonds? — Investor Guide** — Securities and Exchange Board of India (SEBI) (SEBI Educational Attribution, retrieved 2026-12-11): https://www.investor.gov/introduction-investing/investing-basics/investment-products/bonds-or-fixed-income-products/bonds

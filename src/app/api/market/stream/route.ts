@@ -8,7 +8,8 @@ export const dynamic = "force-dynamic";
 
 export async function GET(req: NextRequest) {
   const symbolsParam =
-    req.nextUrl.searchParams.get("symbols") ?? "RELIANCE.NS,TCS.NS,NIFTYBEES.NS,AAPL,SPY";
+    req.nextUrl.searchParams.get("symbols") ??
+    "RELIANCE.NS,TCS.NS,HDFCBANK.NS,NIFTYBEES.NS,GOLDBEES.NS";
   const symbols = symbolsParam
     .split(",")
     .map((s) => s.trim().toUpperCase())

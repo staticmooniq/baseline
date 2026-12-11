@@ -1,4 +1,4 @@
-# Design System — Baseline
+# Design System — idkStock
 
 > Single source of truth for design tokens: [`src/styles/tokens.css`](../src/styles/tokens.css)  
 > Minimal, quiet, human-designed: dark-mode default with equal light-mode parity, single Cobalt accent, tabular figures, purposeful blur, and 60fps spring motion.
@@ -76,4 +76,4 @@
 - Scroll-Scrubbed 20-Year Compounding Visual (Dark): `docs/screenshots/phase4-landing-compounding.png`
 - Scroll-Scrubbed 20-Year Compounding Visual (Light): `docs/screenshots/phase4-landing-compounding-light.png`
 - Sticky Lesson Scroll Reading Meter: `docs/screenshots/phase4-lesson-scroll-meter.png`
-- Full E2E Video Walkthrough: `docs/recordings/baseline-walkthrough.webm`
+- Full E2E Video Walkthrough: `docs/recordings/idkstock-walkthrough.webm`

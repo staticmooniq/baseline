@@ -20,7 +20,7 @@ widget: null
 practiceSymbol: GOLDBEES.NS
 visibility: public
 unlockRule: null
-region: global
+region: india
 reviewStatus: draft
 reviewedBy: null
 lastReviewed: null

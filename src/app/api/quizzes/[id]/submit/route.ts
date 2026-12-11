@@ -92,7 +92,7 @@ export async function POST(req: NextRequest, context: { params: Promise<{ id: st
           where: { userId_courseId: { userId: user.id, courseId: quiz.courseId } },
         });
         if (!existingCert) {
-          const code = `BL-${crypto.randomBytes(4).toString("hex").toUpperCase()}`;
+          const code = `IDK-${crypto.randomBytes(4).toString("hex").toUpperCase()}`;
           await tx.certificate.create({
             data: {
               userId: user.id,
@@ -112,20 +112,18 @@ export async function POST(req: NextRequest, context: { params: Promise<{ id: st
       passed,
       passPercentage: quiz.passPercentage,
       feedback,
-      newlyUnlocked: (
-        await (async () => {
-          await recordSpacedReviewAndMisses(
-            user.id,
-            quiz.questions.map((q, idx) => ({
-              questionId: q.id,
-              conceptTag: q.conceptTag,
-              isCorrect: feedback[idx]?.isCorrect ?? false,
-            }))
-          );
-          const { newlyUnlocked } = await syncAndCheckUserUnlocks(user.id);
-          return newlyUnlocked;
-        })()
-      ),
+      newlyUnlocked: await (async () => {
+        await recordSpacedReviewAndMisses(
+          user.id,
+          quiz.questions.map((q, idx) => ({
+            questionId: q.id,
+            conceptTag: q.conceptTag,
+            isCorrect: feedback[idx]?.isCorrect ?? false,
+          }))
+        );
+        const { newlyUnlocked } = await syncAndCheckUserUnlocks(user.id);
+        return newlyUnlocked;
+      })(),
       message: passed
         ? `Great job — you scored ${scorePercent}% and passed!`
         : `You scored ${scorePercent}%. You need ${quiz.passPercentage}% to pass — read the notes below and try again anytime.`,

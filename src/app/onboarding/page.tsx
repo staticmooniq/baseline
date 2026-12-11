@@ -271,13 +271,13 @@ export default function OnboardingPage() {
               {step === 4 ? (
                 <div>
                   <h1 className="text-xl font-semibold text-text-primary">
-                    Choose your practice currency
+                    Confirm your virtual starting cash
                   </h1>
                   <p className="mt-1.5 text-sm text-text-secondary">
-                    You can still explore both Indian (NSE) and US companies — this sets your main
-                    virtual cash balance.
+                    Everything in idkStock is designed for India in Indian Rupees (INR) across NSE
+                    companies, Nifty ETFs, gilt bonds, and gold.
                   </p>
-                  <div className="mt-5 grid gap-3 sm:grid-cols-2">
+                  <div className="mt-5 grid gap-3 sm:grid-cols-1">
                     <button
                       type="button"
                       onClick={() => setPreferredCurrency("INR")}
@@ -293,26 +293,7 @@ export default function OnboardingPage() {
                         ₹10,00,000
                       </p>
                       <span className="mt-1 block text-xs text-text-secondary">
-                        Virtual starting cash
-                      </span>
-                    </button>
-
-                    <button
-                      type="button"
-                      onClick={() => setPreferredCurrency("USD")}
-                      className={cn(
-                        "rounded-xl border p-4 text-left transition-colors",
-                        preferredCurrency === "USD"
-                          ? "border-accent bg-accent-soft"
-                          : "border-border-subtle bg-bg-elevated/50 hover:border-border-strong"
-                      )}
-                    >
-                      <span className="text-xs text-text-muted">US Dollars (USD)</span>
-                      <p className="mt-1 tabular-nums text-lg font-semibold text-text-primary">
-                        $100,000
-                      </p>
-                      <span className="mt-1 block text-xs text-text-secondary">
-                        Virtual starting cash
+                        Starting virtual practice balance for NSE &amp; ETF markets
                       </span>
                     </button>
                   </div>

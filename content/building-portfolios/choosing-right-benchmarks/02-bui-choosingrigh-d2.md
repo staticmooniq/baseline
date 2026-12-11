@@ -3,7 +3,7 @@ id: bui-choosingrigh-d2
 track: building-portfolios
 module: choosing-right-benchmarks
 order: 2
-title: 'Benchmarks: Nifty 50 vs S&P 500: Real-World Walkthrough'
+title: 'Benchmarks: Nifty 50 vs BSE Sensex: Real-World Walkthrough'
 summary: Planned draft lesson covering track real value added honestly.
 estimatedMinutes: 4
 difficulty: starter
@@ -32,7 +32,7 @@ sources:
 ---
 
 ## Hook
-Coming soon in Benchmarks: Nifty 50 vs S&P 500.
+Coming soon in Benchmarks: Nifty 50 vs BSE Sensex.
 
 ## Sources
 - Principles of Finance — Portfolio Construction (CC BY 4.0)

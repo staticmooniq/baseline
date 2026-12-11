@@ -55,7 +55,7 @@ async function seedGlossary() {
       shortExplanation:
         "Money in a savings account is very easy to spend today; a house takes months to sell.",
       exampleText:
-        "Big company shares on NSE or NASDAQ can usually be sold in seconds during market hours.",
+        "Big company shares on NSE or BSE can usually be sold in seconds during market hours.",
       category: "Foundations",
       relatedLessonSlug: "banks-savings-and-safety",
     },
@@ -110,7 +110,7 @@ async function seedGlossary() {
       shortExplanation:
         "One single investment that holds dozens or hundreds of companies or bonds inside it, traded live on an exchange.",
       exampleText:
-        "Buying one unit of NIFTYBEES or SPY spreads your money across 50 or 500 large companies at once.",
+        "Buying one unit of NIFTYBEES.NS spreads your money across India's 50 largest companies at once.",
       category: "Markets",
       relatedLessonSlug: "bonds-etfs-and-mutual-funds",
     },
@@ -381,10 +381,10 @@ async function seedCurriculum() {
         defaultRate: 10,
         defaultYears: 15,
       },
-      practiceInstrumentSymbol: "SPY",
+      practiceInstrumentSymbol: "NIFTYBEES.NS",
       practiceScenarioJson: {
         prompt:
-          "Look at a broad US market fund (SPY) used by long-term learners to study multi-year compounding.",
+          "Look at India's broad market fund (NIFTYBEES.NS) used by long-term learners to study multi-year compounding.",
       },
       keyTakeaways: [
         "Interest is like rent paid for using money — banks pay it on deposits, borrowers pay it on loans.",
@@ -415,10 +415,10 @@ async function seedCurriculum() {
       xpReward: 25,
       interactiveWidgetType: null,
       interactiveWidgetConfig: null,
-      practiceInstrumentSymbol: "BND",
+      practiceInstrumentSymbol: "GILT5YBEES.NS",
       practiceScenarioJson: {
         prompt:
-          "Compare steady bond funds like BND with cash deposits to see how calm income investments behave.",
+          "Compare steady Indian government-bond funds (GILT5YBEES.NS) with cash deposits to see how calm income investments behave.",
       },
       keyTakeaways: [
         "Banks pool deposits from savers and lend them to homeowners and businesses, paying savers a smaller share of that interest.",
@@ -739,7 +739,7 @@ async function seedCurriculum() {
       practiceInstrumentSymbol: "RELIANCE.NS",
       practiceScenarioJson: {
         prompt:
-          "Inspect a real company quote (RELIANCE.NS or AAPL) and practice buying 1 simulated share.",
+          "Inspect an Indian company quote (RELIANCE.NS or TCS.NS) and practice buying 1 simulated share.",
       },
       keyTakeaways: [
         "Buying 1 share makes you a tiny co-owner of that business.",
@@ -770,10 +770,10 @@ async function seedCurriculum() {
       xpReward: 30,
       interactiveWidgetType: null,
       interactiveWidgetConfig: null,
-      practiceInstrumentSymbol: "SPY",
+      practiceInstrumentSymbol: "NIFTYBEES.NS",
       practiceScenarioJson: {
         prompt:
-          "Compare SPY (500 US companies in one bundle) or NIFTYBEES.NS (50 Indian leaders) on the trade screen.",
+          "Compare NIFTYBEES.NS (top 50 Indian companies) or JUNIORBEES.NS (next 50 leaders) on the trade screen.",
       },
       keyTakeaways: [
         "A bond is a loan you give to a government or company in return for predictable interest.",
@@ -788,7 +788,7 @@ async function seedCurriculum() {
           },
           {
             heading: "Buying the whole fruit basket (ETFs & Mutual Funds)",
-            body: "Picking one winning apple out of 500 trees is hard. An ETF (a ready-made bundle traded like a stock) or a mutual fund lets you buy the whole basket in one transaction. For example, NIFTYBEES.NS holds India's top 50 large companies, and SPY holds 500 leading US companies. If one company has a bad year, the other 49 or 499 help cushion you.",
+            body: "Picking one winning tree out of 500 is hard. An ETF (a ready-made bundle traded like a stock) or a mutual fund lets you buy the whole basket in one transaction. For example, NIFTYBEES.NS holds India's top 50 large companies, and JUNIORBEES.NS holds India's next 50 emerging leaders. If one company has a bad year, the other 49 help cushion you.",
           },
         ],
       },
@@ -806,7 +806,7 @@ async function seedCurriculum() {
       interactiveWidgetConfig: null,
       practiceInstrumentSymbol: "GOLDBEES.NS",
       practiceScenarioJson: {
-        prompt: "Check how Gold ETFs (GOLDBEES.NS / GLD) move differently from tech stocks.",
+        prompt: "Check how Gold ETFs (GOLDBEES.NS) move differently from stock index ETFs.",
       },
       keyTakeaways: [
         "Commodities like gold don't generate profits or pay dividends, so their value depends on supply, demand, and fear.",
@@ -821,7 +821,7 @@ async function seedCurriculum() {
           },
           {
             heading: "Currencies and crypto basics",
-            body: "Every time you see USD vs INR, that's foreign exchange (forex). Meanwhile, crypto trackers like Bitcoin operate 24 hours a day with no closing bell and huge daily swings. Treat them as high-volatility learning material, never something to bet your rent money on.",
+            body: "Every time you see Rupee exchange rates move against other global currencies, that reflects foreign exchange (forex), overseen in India under RBI FEMA rules. Meanwhile, crypto trackers like Bitcoin operate 24 hours a day with no closing bell and huge daily swings — regulated in India strictly under VDA tax and anti-fraud rules. Treat them purely as educational volatility examples.",
           },
         ],
       },
@@ -831,27 +831,27 @@ async function seedCurriculum() {
       slug: "how-exchanges-work",
       title: "How exchanges work: a calm, organized marketplace",
       summary:
-        "Discover what NSE, NASDAQ, and NYSE actually do — matching millions of everyday buyers and sellers safely.",
+        "Discover what NSE and BSE actually do in India — matching millions of everyday buyers and sellers safely.",
       orderIndex: 1,
       estimatedMinutes: 6,
       xpReward: 25,
       interactiveWidgetType: null,
       interactiveWidgetConfig: null,
-      practiceInstrumentSymbol: "AAPL",
+      practiceInstrumentSymbol: "TCS.NS",
       practiceScenarioJson: {
         prompt:
-          "Look up AAPL on NASDAQ and check the live exchange status badge on the trading screen.",
+          "Look up TCS.NS on NSE and check the live exchange status badge on the trading screen.",
       },
       keyTakeaways: [
         "An exchange doesn't own the shares — it runs the trusted rules and matching engine between buyers and sellers.",
-        "India's main stock exchange is NSE; major US exchanges include NASDAQ and NYSE.",
+        "India's two primary regulated stock exchanges are NSE (National Stock Exchange) and BSE (Bombay Stock Exchange), overseen by SEBI.",
         "Every trade needs both a willing buyer and a willing seller at the same price.",
       ],
       contentJson: {
         sections: [
           {
             heading: "Like a regulated farmers' market, in milliseconds",
-            body: "Imagine trying to sell your bike by knocking on random doors — exhausting! Instead, you go to an organized marketplace where everyone looking to buy or sell bikes meets under clear rules. NSE (National Stock Exchange in India) and NASDAQ / NYSE (in the US) are giant digital marketplaces for shares and ETFs.",
+            body: "Imagine trying to sell your bike by knocking on random doors — exhausting! Instead, you go to an organized marketplace where everyone looking to buy or sell meets under clear SEBI rules. NSE (National Stock Exchange) and BSE (Bombay Stock Exchange) are India's giant digital marketplaces for shares and ETFs.",
           },
           {
             heading: "Why prices change every second",
@@ -911,7 +911,7 @@ async function seedCurriculum() {
           "Notice the Market Status badge on the Trade screen and check the tiny simulated brokerage fee preview before confirming.",
       },
       keyTakeaways: [
-        "NSE trades Monday–Friday, 9:15 AM to 3:30 PM IST; major US markets trade 9:30 AM to 4:00 PM ET.",
+        "NSE and BSE trade Monday–Friday, 9:15 AM to 3:30 PM IST (Indian Standard Time).",
         "Orders sent when an exchange is closed wait safely in 'Waiting' status until the next market open (unless practicing after-hours).",
         "Every trade carries a small brokerage fee and tiny price shift (slippage), so trading constantly quietly shrinks gains.",
       ],
@@ -976,7 +976,7 @@ async function seedCurriculum() {
     [
       {
         type: "MULTIPLE_CHOICE",
-        prompt: "What does buying one unit of an ETF like NIFTYBEES.NS or SPY give you?",
+        prompt: "What does buying one unit of an ETF like NIFTYBEES.NS give you?",
         options: [
           "A loan certificate from one local bank",
           "A single ready-made bundle spreading your money across many top companies",
@@ -1258,7 +1258,7 @@ async function seedInstruments() {
       peRatio: "28.10",
       news: [
         {
-          headline: "Enterprise automation projects show steady demand across North America",
+          headline: "Enterprise automation projects show steady demand across global clients",
           summary: "Clients focus spending on workflow efficiency and cost savings.",
           sourceName: "Market Digest (Simulated)",
           sentiment: "neutral",
@@ -1335,156 +1335,137 @@ async function seedInstruments() {
       ],
     },
     {
-      symbol: "AAPL",
-      name: "Apple Inc.",
-      exchange: "NASDAQ",
+      symbol: "ICICIBANK.NS",
+      name: "ICICI Bank",
+      exchange: "NSE",
       assetType: "STOCK",
-      sector: "Technology",
-      currency: "USD",
-      description: "Consumer hardware, iPhone, Mac, and digital subscription services leader.",
+      sector: "Banking",
+      currency: "INR",
+      description:
+        "Leading Indian retail and corporate bank with strong digital UPI & lending growth.",
       plainExplainer:
-        "Apple makes iPhones, Macs, and iPads, and earns steady recurring income from App Store and iCloud services.",
-      latestPriceMinor: BigInt(23240),
-      previousCloseMinor: BigInt(23085),
-      peRatio: "34.10",
+        "ICICI Bank takes deposits across India and lends carefully to households and businesses.",
+      latestPriceMinor: BigInt(129540),
+      previousCloseMinor: BigInt(128400),
+      peRatio: "18.80",
       news: [
         {
-          headline: "Services revenue continues climbing on growing active device base",
-          summary:
-            "Subscriptions and ecosystem services contribute an increasing share of total profit.",
-          sourceName: "US Tech Daily (Simulated)",
+          headline: "Retail banking and digital loan originations stay resilient",
+          summary: "Steady asset quality supports healthy net interest income.",
+          sourceName: "Banking Pulse (Simulated)",
           sentiment: "positive",
         },
       ],
     },
     {
-      symbol: "MSFT",
-      name: "Microsoft Corp.",
-      exchange: "NASDAQ",
+      symbol: "TATAMOTORS.NS",
+      name: "Tata Motors",
+      exchange: "NSE",
       assetType: "STOCK",
-      sector: "Technology",
-      currency: "USD",
-      description: "Enterprise cloud computing, Office software, and operating systems leader.",
+      sector: "Automotive & EV",
+      currency: "INR",
+      description: "Major Indian car, commercial truck, and passenger electric-vehicle maker.",
       plainExplainer:
-        "Microsoft powers business cloud servers (Azure), Windows, and Word/Excel tools used around the world.",
-      latestPriceMinor: BigInt(42815),
-      previousCloseMinor: BigInt(42590),
-      peRatio: "35.40",
+        "Tata Motors builds commercial fleets, SUVs, and India's popular Nexon & Tiago EV range.",
+      latestPriceMinor: BigInt(92580),
+      previousCloseMinor: BigInt(93400),
+      peRatio: "11.40",
       news: [
         {
-          headline: "Cloud server adoption stays healthy across mid-size and enterprise teams",
-          summary: "Long-term software subscriptions provide predictable recurring revenue.",
-          sourceName: "US Tech Daily (Simulated)",
-          sentiment: "positive",
-        },
-      ],
-    },
-    {
-      symbol: "NVDA",
-      name: "NVIDIA Corp.",
-      exchange: "NASDAQ",
-      assetType: "STOCK",
-      sector: "Semiconductors",
-      currency: "USD",
-      description: "High-performance graphics and AI data-center chip designer.",
-      plainExplainer:
-        "NVIDIA designs specialized chips powering gaming graphics and data centers — expect sharper price swings here.",
-      latestPriceMinor: BigInt(13890),
-      previousCloseMinor: BigInt(14050),
-      peRatio: "48.20",
-      news: [
-        {
-          headline: "Data center chip demand keeps semiconductor supply chains busy",
-          summary: "High expectations make chipmakers move faster up and down on quarterly news.",
-          sourceName: "Chip Chronicle (Simulated)",
+          headline: "Passenger EV bookings expand across tier-1 and tier-2 Indian cities",
+          summary: "Auto sales move noticeably with monthly showroom demand and commodity costs.",
+          sourceName: "Auto Brief (Simulated)",
           sentiment: "neutral",
         },
       ],
     },
     {
-      symbol: "GOOGL",
-      name: "Alphabet Inc.",
-      exchange: "NASDAQ",
+      symbol: "SUNPHARMA.NS",
+      name: "Sun Pharmaceutical",
+      exchange: "NSE",
       assetType: "STOCK",
-      sector: "Technology",
-      currency: "USD",
-      description: "Parent company of Google Search, YouTube, Android, and Google Cloud.",
+      sector: "Healthcare",
+      currency: "INR",
+      description: "India's largest pharmaceutical company producing specialty medicines.",
       plainExplainer:
-        "Alphabet earns most of its revenue from online ads on Search and YouTube, alongside cloud computing.",
-      latestPriceMinor: BigInt(18450),
-      previousCloseMinor: BigInt(18320),
-      peRatio: "23.60",
+        "People need essential medicines in all seasons, making healthcare businesses steadier during downturns.",
+      latestPriceMinor: BigInt(181050),
+      previousCloseMinor: BigInt(179800),
+      peRatio: "34.20",
       news: [
         {
-          headline: "YouTube and search ad demand steady across consumer categories",
-          summary: "Cloud profitability continues improving alongside core search business.",
-          sourceName: "US Tech Daily (Simulated)",
+          headline: "Specialty medicine sales show steady defensive growth",
+          summary: "Healthcare revenues tend to fluctuate less than cyclical manufacturing.",
+          sourceName: "Pharma Watch (Simulated)",
           sentiment: "positive",
         },
       ],
     },
     {
-      symbol: "SPY",
-      name: "SPDR S&P 500 ETF Trust",
-      exchange: "NYSE",
+      symbol: "JUNIORBEES.NS",
+      name: "Nippon India Nifty Next 50 ETF",
+      exchange: "NSE",
       assetType: "ETF",
       sector: "Broad Market Bundle",
-      currency: "USD",
-      description: "Flagship ETF tracking 500 of the largest US public companies.",
+      currency: "INR",
+      description: "Index ETF tracking India's next 50 largest rising companies ranked 51–100.",
       plainExplainer:
-        "One unit of SPY spreads your money across 500 major US companies — from Apple to banks and healthcare.",
-      latestPriceMinor: BigInt(59620),
-      previousCloseMinor: BigInt(59410),
+        "JUNIORBEES owns the 50 rising Indian firms just below Nifty 50 — often higher growth and wider swings.",
+      latestPriceMinor: BigInt(74850),
+      previousCloseMinor: BigInt(74320),
       peRatio: null,
       news: [
         {
-          headline: "Broad US equity bundle logs calm weekly trading range",
-          summary: "Balanced exposure across 11 industries smooths individual company shocks.",
+          headline: "Next-50 basket broadens exposure beyond banking-heavy blue chips",
+          summary: "Spreads investment across emerging industrial, consumer, and fintech leaders.",
           sourceName: "Index Watch (Simulated)",
-          sentiment: "neutral",
+          sentiment: "positive",
         },
       ],
     },
     {
-      symbol: "BND",
-      name: "Vanguard Total Bond Market ETF",
-      exchange: "NASDAQ",
+      symbol: "GILT5YBEES.NS",
+      name: "Nippon India 5-Year Gilt ETF",
+      exchange: "NSE",
       assetType: "BOND",
-      sector: "Bonds & Fixed Income",
-      currency: "USD",
-      description: "Broad US investment-grade bond bundle paying steady monthly income.",
+      sector: "Government Bonds",
+      currency: "INR",
+      description:
+        "Indian central government 5-year bond ETF designed for steady income stability.",
       plainExplainer:
-        "BND holds thousands of government and high-grade corporate loans, helping keep a portfolio calmer when stocks bounce.",
-      latestPriceMinor: BigInt(7340),
-      previousCloseMinor: BigInt(7332),
+        "GILT5YBEES lends money to the Government of India over 5-year bonds — keeping a calmer anchor in your portfolio.",
+      latestPriceMinor: BigInt(5840),
+      previousCloseMinor: BigInt(5835),
       peRatio: null,
       news: [
         {
-          headline: "Bond bundle ticks gently as interest rate expectations stabilize",
-          summary: "Steady interest payouts remain the main source of return for bond holders.",
+          headline: "Government bond yields stay anchored ahead of RBI policy review",
+          summary:
+            "Sovereign gilt instruments prioritize predictable interest and principal safety.",
           sourceName: "Fixed Income Brief (Simulated)",
           sentiment: "neutral",
         },
       ],
     },
     {
-      symbol: "GLD",
-      name: "SPDR Gold Shares",
-      exchange: "NYSE",
-      assetType: "COMMODITY",
-      sector: "Precious Metals",
-      currency: "USD",
-      description: "Physical-backed ETF tracking the global price of gold.",
+      symbol: "LIQUIDBEES.NS",
+      name: "Nippon India Liquid ETF",
+      exchange: "NSE",
+      assetType: "BOND",
+      sector: "Liquid Debt",
+      currency: "INR",
+      description: "Overnight Indian treasury & money-market ETF behaving like calm parking cash.",
       plainExplainer:
-        "GLD tracks global gold prices without needing to buy or store physical coins.",
-      latestPriceMinor: BigInt(24480),
-      previousCloseMinor: BigInt(24390),
+        "LIQUIDBEES invests in ultra-short overnight government bills — used to park cash temporarily while planning entries.",
+      latestPriceMinor: BigInt(100005),
+      previousCloseMinor: BigInt(100000),
       peRatio: null,
       news: [
         {
-          headline: "Global gold prices maintain steady ground",
-          summary: "Investors use small gold allocations as a diversifier alongside stocks.",
-          sourceName: "Metals Brief (Simulated)",
+          headline: "Overnight call money rates keep liquid ETFs near flat daily movement",
+          summary:
+            "Minimal price volatility demonstrates how short-maturity cash substitutes work.",
+          sourceName: "Fixed Income Brief (Simulated)",
           sentiment: "neutral",
         },
       ],
@@ -1495,19 +1476,19 @@ async function seedInstruments() {
       exchange: "SIM",
       assetType: "CRYPTO_BASICS",
       sector: "Digital Assets",
-      currency: "USD",
+      currency: "INR",
       description:
-        "Simulated 24/7 educational tracker demonstrating high-volatility digital asset behavior.",
+        "Simulated 24/7 educational tracker demonstrating high-volatility digital asset swings in rupees.",
       plainExplainer:
-        "A 24/7 educational simulation of Bitcoin so you can watch how digital assets swing much faster than stocks.",
-      latestPriceMinor: BigInt(9420000),
-      previousCloseMinor: BigInt(9280000),
+        "A 24/7 educational simulation in INR so you can observe how digital assets swing far wider than NSE blue chips.",
+      latestPriceMinor: BigInt(791280000),
+      previousCloseMinor: BigInt(779520000),
       peRatio: null,
       news: [
         {
           headline: "24/7 simulated digital asset tracker highlights wide intraday swings",
           summary:
-            "Unlike weekday stock exchanges, digital assets trade continuously around the clock.",
+            "Unlike NSE hours, digital assets trade round the clock without circuit breakers.",
           sourceName: "Crypto Basics Lab (Simulated)",
           sentiment: "neutral",
         },
@@ -1520,8 +1501,8 @@ async function seedInstruments() {
       assetType: "INDEX",
       sector: "Benchmark",
       currency: "INR",
-      description: "India's flagship 50-company market benchmark index.",
-      plainExplainer: "Scoreboard tracking India's 50 largest listed companies.",
+      description: "India's flagship 50-company NSE benchmark index.",
+      plainExplainer: "Scoreboard tracking India's 50 largest listed NSE companies.",
       isBenchmark: true,
       latestPriceMinor: BigInt(2461000),
       previousCloseMinor: BigInt(2452000),
@@ -1529,21 +1510,33 @@ async function seedInstruments() {
       news: [],
     },
     {
-      symbol: "^GSPC",
-      name: "S&P 500 Index",
+      symbol: "^BSESN",
+      name: "BSE Sensex Index",
       exchange: "INDEX",
       assetType: "INDEX",
       sector: "Benchmark",
-      currency: "USD",
-      description: "Flagship 500-company US stock market benchmark index.",
-      plainExplainer: "Scoreboard tracking 500 leading US companies.",
+      currency: "INR",
+      description: "India's classic 30-company BSE market benchmark index.",
+      plainExplainer: "Scoreboard tracking 30 well-established Indian companies on BSE.",
       isBenchmark: true,
-      latestPriceMinor: BigInt(604500),
-      previousCloseMinor: BigInt(602800),
-      peRatio: "25.10",
+      latestPriceMinor: BigInt(8142000),
+      previousCloseMinor: BigInt(8115000),
+      peRatio: "23.10",
       news: [],
     },
   ];
+
+  // Clean up unheld non-Indian legacy symbols if upgrading an older database
+  await prisma.instrument.deleteMany({
+    where: {
+      symbol: {
+        in: ["AAPL", "MSFT", "NVDA", "GOOGL", "SPY", "BND", "GLD", "^GSPC", "SPY-CALL-SIM"],
+      },
+      holdings: { none: {} },
+      orders: { none: {} },
+      trades: { none: {} },
+    },
+  });
 
   for (const item of items) {
     const inst = await prisma.instrument.upsert({
@@ -1639,13 +1632,13 @@ async function seedBadgesAndUsers() {
 
   // Seed documented demo learner + demo admin
   const learnerHash = await bcrypt.hash("LearnSafe123!", 11);
-  const adminHash = await bcrypt.hash("AdminBaseline123!", 11);
+  const adminHash = await bcrypt.hash("AdminIdkStock123!", 11);
 
   const learner = await prisma.user.upsert({
-    where: { email: "learner@baseline.demo" },
+    where: { email: "learner@idkstock.demo" },
     update: {},
     create: {
-      email: "learner@baseline.demo",
+      email: "learner@idkstock.demo",
       name: "Aarav Mehta",
       passwordHash: learnerHash,
       role: "LEARNER",
@@ -1691,7 +1684,11 @@ async function seedBadgesAndUsers() {
     const count = await prisma.watchlistItem.count({ where: { watchlistId: wl.id } });
     if (count === 0) {
       const starters = await prisma.instrument.findMany({
-        where: { symbol: { in: ["RELIANCE.NS", "TCS.NS", "NIFTYBEES.NS", "AAPL", "SPY"] } },
+        where: {
+          symbol: {
+            in: ["RELIANCE.NS", "TCS.NS", "HDFCBANK.NS", "NIFTYBEES.NS", "GOLDBEES.NS"],
+          },
+        },
       });
       for (const inst of starters) {
         await prisma.watchlistItem.create({
@@ -1702,11 +1699,11 @@ async function seedBadgesAndUsers() {
   }
 
   await prisma.user.upsert({
-    where: { email: "admin@baseline.demo" },
-    update: {},
+    where: { email: "admin@idkstock.demo" },
+    update: { passwordHash: adminHash, name: "idkStock Admin" },
     create: {
-      email: "admin@baseline.demo",
-      name: "Baseline Admin",
+      email: "admin@idkstock.demo",
+      name: "idkStock Admin",
       passwordHash: adminHash,
       role: "ADMIN",
       profile: {

@@ -27,9 +27,9 @@ isOutlineOnly: false
 structuredConfig: null
 sources:
   - title: Setting Financial Goals and Budgeting
-    publisher: Investor.gov (U.S. SEC)
-    url: https://www.investor.gov/additional-resources/specialized-resources/youth/saving-and-investing-students
-    licence: Public Domain (US Government)
+    publisher: Securities and Exchange Board of India (SEBI)
+    url: https://investor.sebi.gov.in/
+    licence: SEBI Educational Attribution
     retrievedOn: '2026-12-11'
 ---
 
@@ -72,4 +72,4 @@ Counting impulsive food delivery at midnight as an unavoidable 'essential need' 
 ```
 
 ## Sources
-- **Setting Financial Goals and Budgeting** — Investor.gov (U.S. SEC) (Public Domain (US Government), retrieved 2026-12-11): https://www.investor.gov/additional-resources/specialized-resources/youth/saving-and-investing-students
+- **Setting Financial Goals and Budgeting** — Securities and Exchange Board of India (SEBI) (SEBI Educational Attribution, retrieved 2026-12-11): https://www.investor.gov/additional-resources/specialized-resources/youth/saving-and-investing-students

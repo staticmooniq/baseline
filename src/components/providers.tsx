@@ -25,11 +25,11 @@ export function Providers({ children }: { children: React.ReactNode }) {
 
   // Sync theme & accent attributes on <html> and restore saved preferences
   useEffect(() => {
-    const saved = window.localStorage.getItem("baseline_theme");
+    const saved = window.localStorage.getItem("idkstock_theme");
     if (saved === "light" || saved === "dark") {
       setTheme(saved);
     }
-    const savedAccent = window.localStorage.getItem("baseline_accent");
+    const savedAccent = window.localStorage.getItem("idkstock_accent");
     if (
       savedAccent === "cobalt" ||
       savedAccent === "emerald" ||
@@ -43,12 +43,12 @@ export function Providers({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     document.documentElement.setAttribute("data-theme", theme);
-    window.localStorage.setItem("baseline_theme", theme);
+    window.localStorage.setItem("idkstock_theme", theme);
   }, [theme]);
 
   useEffect(() => {
     document.documentElement.setAttribute("data-accent", accent);
-    window.localStorage.setItem("baseline_accent", accent);
+    window.localStorage.setItem("idkstock_accent", accent);
   }, [accent]);
 
   // Low-end device blur graceful fallback + lightweight PWA offline shell

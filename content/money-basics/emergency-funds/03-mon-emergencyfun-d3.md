@@ -25,9 +25,9 @@ isOutlineOnly: true
 structuredConfig: null
 sources:
   - title: Financial Literacy Fundamentals
-    publisher: Investor.gov (U.S. SEC)
-    url: https://www.investor.gov/introduction-investing/getting-started
-    licence: Public Domain (US Government)
+    publisher: Securities and Exchange Board of India (SEBI)
+    url: https://investor.sebi.gov.in/
+    licence: SEBI Educational Attribution
     retrievedOn: '2026-12-11'
 ---
 

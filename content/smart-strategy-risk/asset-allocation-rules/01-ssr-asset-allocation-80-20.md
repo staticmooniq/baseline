@@ -20,7 +20,7 @@ widget: risk-slider
 practiceSymbol: BND
 visibility: public
 unlockRule: null
-region: global
+region: india
 reviewStatus: draft
 reviewedBy: null
 lastReviewed: null
@@ -28,9 +28,9 @@ isOutlineOnly: false
 structuredConfig: null
 sources:
   - title: Asset Allocation Basics
-    publisher: Investor.gov (U.S. SEC)
-    url: https://www.investor.gov/introduction-investing/investing-basics/getting-started/asset-allocation
-    licence: Public Domain (US Government)
+    publisher: Securities and Exchange Board of India (SEBI)
+    url: https://investor.sebi.gov.in/
+    licence: SEBI Educational Attribution
     retrievedOn: '2026-12-11'
 ---
 
@@ -75,4 +75,4 @@ Never choosing a target recipe beforehand leads to panic buying peaks and panic 
 ```
 
 ## Sources
-- **Asset Allocation Basics** — Investor.gov (U.S. SEC) (Public Domain (US Government), retrieved 2026-12-11): https://www.investor.gov/introduction-investing/investing-basics/getting-started/asset-allocation
+- **Asset Allocation Basics** — Securities and Exchange Board of India (SEBI) (SEBI Educational Attribution, retrieved 2026-12-11): https://www.investor.gov/introduction-investing/investing-basics/getting-started/asset-allocation

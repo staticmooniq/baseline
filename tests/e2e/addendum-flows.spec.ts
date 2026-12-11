@@ -7,7 +7,7 @@ test("Addendum end-to-end: About/Credits/Corrections, Draft visibility gate, Adm
   page.on("pageerror", (err) => pageErrors.push(err.message));
 
   const stamp = Date.now();
-  const learnerEmail = `e2e.addendum.${stamp}@baseline.demo`;
+  const learnerEmail = `e2e.addendum.${stamp}@idkstock.demo`;
   const customSlug = `e2e-db-lesson-${stamp}`;
   const customTitle = `Live Database Check ${stamp}`;
 
@@ -35,8 +35,8 @@ test("Addendum end-to-end: About/Credits/Corrections, Draft visibility gate, Adm
 
   // 2. Admin creates an unapproved DRAFT lesson via CMS + verifies Admin About editor & feedback inbox
   await page.goto("/auth/login");
-  await page.getByLabel("Email address").fill("admin@baseline.demo");
-  await page.getByLabel("Password").fill("AdminBaseline123!");
+  await page.getByLabel("Email address").fill("admin@idkstock.demo");
+  await page.getByLabel("Password").fill("AdminIdkStock123!");
   await page.getByRole("button", { name: "Sign in" }).click();
   await page.waitForURL("**/dashboard");
   await page.goto("/admin");
@@ -118,8 +118,8 @@ test("Addendum end-to-end: About/Credits/Corrections, Draft visibility gate, Adm
   // Sign back in as Admin, edit & approve the custom lesson cleanly
   await page.getByRole("button", { name: "Sign out" }).click();
   await page.goto("/auth/login");
-  await page.getByLabel("Email address").fill("admin@baseline.demo");
-  await page.getByLabel("Password").fill("AdminBaseline123!");
+  await page.getByLabel("Email address").fill("admin@idkstock.demo");
+  await page.getByLabel("Password").fill("AdminIdkStock123!");
   await page.getByRole("button", { name: "Sign in" }).click();
   await page.waitForURL("**/dashboard");
   await page.goto("/admin");
@@ -171,8 +171,8 @@ test("Addendum end-to-end: About/Credits/Corrections, Draft visibility gate, Adm
   // Admin resolves the mistake report and verifies it publishes on /corrections
   await page.getByRole("button", { name: "Sign out" }).click();
   await page.goto("/auth/login");
-  await page.getByLabel("Email address").fill("admin@baseline.demo");
-  await page.getByLabel("Password").fill("AdminBaseline123!");
+  await page.getByLabel("Email address").fill("admin@idkstock.demo");
+  await page.getByLabel("Password").fill("AdminIdkStock123!");
   await page.getByRole("button", { name: "Sign in" }).click();
   await page.waitForURL("**/dashboard");
   await page.goto("/admin");

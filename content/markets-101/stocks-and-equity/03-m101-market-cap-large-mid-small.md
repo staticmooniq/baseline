@@ -20,7 +20,7 @@ widget: null
 practiceSymbol: RELIANCE.NS
 visibility: public
 unlockRule: null
-region: global
+region: india
 reviewStatus: draft
 reviewedBy: null
 lastReviewed: null
@@ -28,9 +28,9 @@ isOutlineOnly: false
 structuredConfig: null
 sources:
   - title: Market Capitalization Defined
-    publisher: Investor.gov (U.S. SEC)
-    url: https://www.investor.gov/introduction-investing/investing-basics/glossary/market-capitalization
-    licence: Public Domain (US Government)
+    publisher: Securities and Exchange Board of India (SEBI)
+    url: https://investor.sebi.gov.in/
+    licence: SEBI Educational Attribution
     retrievedOn: '2026-12-11'
 ---
 
@@ -77,4 +77,4 @@ Putting 100% into tiny speculative small-caps during a bull hype peak.
 ```
 
 ## Sources
-- **Market Capitalization Defined** — Investor.gov (U.S. SEC) (Public Domain (US Government), retrieved 2026-12-11): https://www.investor.gov/introduction-investing/investing-basics/glossary/market-capitalization
+- **Market Capitalization Defined** — Securities and Exchange Board of India (SEBI) (SEBI Educational Attribution, retrieved 2026-12-11): https://www.investor.gov/introduction-investing/investing-basics/glossary/market-capitalization

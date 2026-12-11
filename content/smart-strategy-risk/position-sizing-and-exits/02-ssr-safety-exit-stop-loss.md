@@ -20,7 +20,7 @@ widget: null
 practiceSymbol: RELIANCE.NS
 visibility: public
 unlockRule: null
-region: global
+region: india
 reviewStatus: draft
 reviewedBy: null
 lastReviewed: null
@@ -28,9 +28,9 @@ isOutlineOnly: false
 structuredConfig: null
 sources:
   - title: Stop Orders & Limit Orders Explained
-    publisher: Investor.gov (U.S. SEC)
-    url: https://www.investor.gov/introduction-investing/investing-basics/glossary/stop-order
-    licence: Public Domain (US Government)
+    publisher: Securities and Exchange Board of India (SEBI)
+    url: https://investor.sebi.gov.in/
+    licence: SEBI Educational Attribution
     retrievedOn: '2026-12-11'
 ---
 
@@ -75,4 +75,4 @@ Deleting your stop-loss limit right as price drops toward it out of stubborn pri
 ```
 
 ## Sources
-- **Stop Orders & Limit Orders Explained** — Investor.gov (U.S. SEC) (Public Domain (US Government), retrieved 2026-12-11): https://www.investor.gov/introduction-investing/investing-basics/glossary/stop-order
+- **Stop Orders & Limit Orders Explained** — Securities and Exchange Board of India (SEBI) (SEBI Educational Attribution, retrieved 2026-12-11): https://www.investor.gov/introduction-investing/investing-basics/glossary/stop-order

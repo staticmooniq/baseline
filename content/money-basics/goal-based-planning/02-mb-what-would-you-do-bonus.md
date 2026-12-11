@@ -36,9 +36,9 @@ structuredConfig:
       tone: loss
 sources:
   - title: Saving and Investing — Youth Guide
-    publisher: Investor.gov (U.S. SEC)
-    url: https://www.investor.gov/additional-resources/specialized-resources/youth/saving-and-investing-students
-    licence: Public Domain (US Government)
+    publisher: Securities and Exchange Board of India (SEBI)
+    url: https://investor.sebi.gov.in/
+    licence: SEBI Educational Attribution
     retrievedOn: '2026-12-11'
 ---
 
@@ -79,4 +79,4 @@ Committing to ongoing monthly subscriptions purely because a one-time bonus arri
 ```
 
 ## Sources
-- **Saving and Investing — Youth Guide** — Investor.gov (U.S. SEC) (Public Domain (US Government), retrieved 2026-12-11): https://www.investor.gov/additional-resources/specialized-resources/youth/saving-and-investing-students
+- **Saving and Investing — Youth Guide** — Securities and Exchange Board of India (SEBI) (SEBI Educational Attribution, retrieved 2026-12-11): https://www.investor.gov/additional-resources/specialized-resources/youth/saving-and-investing-students

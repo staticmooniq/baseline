@@ -53,7 +53,7 @@ Never display these words in user-facing UI, errors, tooltips, or emails/notific
 | **Hot or cold meter** | RSI | Scores recent price surges vs drops from 0 to 100. |
 | **Gently resetting your mix** | Rebalancing | Adjusting holdings back toward your planned target percentages. |
 | **Steady monthly investing** | SIP | Putting a fixed amount in every month regardless of short-term dips or highs. |
-| **Your measuring stick** | Benchmark | A broad market index like Nifty 50 or S&P 500 to check progress against. |
+| **Your measuring stick** | Benchmark | A broad Indian market index like Nifty 50 or BSE Sensex to check progress against. |
 | **Bundle of investments** | ETF / Mutual fund | One item you can buy that quietly spreads your money across dozens or hundreds of companies. |
 | **Loan to a company or government** | Bond | You lend money for a set time and receive steady interest payments back. |
 | **Growing on top of growth** | Compounding | When your past gains also start earning their own gains over time. |

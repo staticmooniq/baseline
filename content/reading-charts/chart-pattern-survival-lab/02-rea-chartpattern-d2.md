@@ -17,7 +17,7 @@ widget: null
 practiceSymbol: null
 visibility: hidden
 unlockRule: unlock-chart-survival
-region: global
+region: india
 reviewStatus: draft
 reviewedBy: null
 lastReviewed: null

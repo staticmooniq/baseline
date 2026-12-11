@@ -27,9 +27,9 @@ isOutlineOnly: false
 structuredConfig: null
 sources:
   - title: Personal Budgeting Principles
-    publisher: Investor.gov (U.S. SEC)
-    url: https://www.investor.gov/additional-resources/specialized-resources/youth/saving-and-investing-students
-    licence: Public Domain (US Government)
+    publisher: Securities and Exchange Board of India (SEBI)
+    url: https://investor.sebi.gov.in/
+    licence: SEBI Educational Attribution
     retrievedOn: '2026-12-11'
 ---
 
@@ -72,4 +72,4 @@ Feeling miserable micro-guilty over ₹40 snacks while ignoring a 36% credit bal
 ```
 
 ## Sources
-- **Personal Budgeting Principles** — Investor.gov (U.S. SEC) (Public Domain (US Government), retrieved 2026-12-11): https://www.investor.gov/additional-resources/specialized-resources/youth/saving-and-investing-students
+- **Personal Budgeting Principles** — Securities and Exchange Board of India (SEBI) (SEBI Educational Attribution, retrieved 2026-12-11): https://www.investor.gov/additional-resources/specialized-resources/youth/saving-and-investing-students

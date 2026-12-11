@@ -4,7 +4,7 @@ import { cookies, headers } from "next/headers";
 import { NextRequest } from "next/server";
 import { prisma } from "@/lib/db";
 
-export const SESSION_COOKIE_NAME = "baseline_session";
+export const SESSION_COOKIE_NAME = "idkstock_session";
 const SESSION_TTL_DAYS = 14;
 
 export async function hashPassword(password: string): Promise<string> {
@@ -16,12 +16,12 @@ export async function verifyPassword(password: string, hash: string): Promise<bo
 }
 
 export function hashToken(rawToken: string): string {
-  const secret = process.env.SESSION_SECRET ?? "baseline-local-fallback-secret";
+  const secret = process.env.SESSION_SECRET ?? "idkstock-local-fallback-secret";
   return crypto.createHmac("sha256", secret).update(rawToken).digest("hex");
 }
 
 export function hashIp(ip: string): string {
-  const secret = process.env.SESSION_SECRET ?? "baseline-local-fallback-secret";
+  const secret = process.env.SESSION_SECRET ?? "idkstock-local-fallback-secret";
   return crypto.createHmac("sha256", secret).update(ip).digest("hex").slice(0, 24);
 }
 

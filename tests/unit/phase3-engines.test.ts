@@ -29,7 +29,7 @@ describe("Phase 3 zero-cost engines & unlock gates", () => {
     expect(getTutorProvider()).toBeInstanceOf(RuleBasedTutorProvider);
 
     const guarded = new GuardedLlmTutorProvider();
-    const res = await guarded.reply("user-test", "Should I buy AAPL today?");
+    const res = await guarded.reply("user-test", "Should I buy RELIANCE.NS today?");
     expect(res.engineUsed).toBe("RULE_BASED");
     expect(res.disclaimer).toBe(BRAND.disclaimer);
     expect(res.answer.toLowerCase()).toContain("can't tell you what to buy or sell");
@@ -41,13 +41,13 @@ describe("Phase 3 zero-cost engines & unlock gates", () => {
 
     const provider = new CachedRealMarketDataProvider("twelvedata");
     const fixed = new Date("2026-06-15T10:30:00.000Z");
-    const quote = await provider.getQuote("AAPL", BigInt(19500), BigInt(19300), fixed);
+    const quote = await provider.getQuote("TCS.NS", BigInt(412500), BigInt(410000), fixed);
 
-    expect(quote.symbol).toBe("AAPL");
+    expect(quote.symbol).toBe("TCS.NS");
     expect(quote.isDelayed).toBe(true);
     expect(quote.priceMinor).toBeGreaterThan(BigInt(0));
 
-    const candles = await provider.getCandles("AAPL", BigInt(19500), "M1", "USD", fixed);
+    const candles = await provider.getCandles("TCS.NS", BigInt(412500), "M1", "INR", fixed);
     expect(candles.candles.length).toBe(60);
     expect(candles.isDelayed).toBe(true);
   });

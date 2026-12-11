@@ -41,7 +41,7 @@ export async function GET() {
       status: 200,
       headers: {
         "Content-Type": "application/json",
-        "Content-Disposition": `attachment; filename="baseline-my-data.json"`,
+        "Content-Disposition": `attachment; filename="idkstock-my-data.json"`,
       },
     });
   } catch (err) {

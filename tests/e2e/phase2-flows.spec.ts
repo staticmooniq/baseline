@@ -5,7 +5,7 @@ test("Phase 2 flow: blueprint creation, gap comparison, Build-it-for-me payment 
 }) => {
   // 1. Sign in as seeded learner
   await page.goto("/auth/login");
-  await page.getByLabel("Email address").fill("learner@baseline.demo");
+  await page.getByLabel("Email address").fill("learner@idkstock.demo");
   await page.getByLabel("Password").fill("LearnSafe123!");
   await page.getByRole("button", { name: "Sign in" }).click();
   await page.waitForURL("**/dashboard");

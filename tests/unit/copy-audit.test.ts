@@ -72,4 +72,50 @@ describe("Plain-language, disclaimer, and anti-slop UI audit", () => {
       expect(content).toMatch(/Disclaimer|disclaimer|Educational simulation only/);
     }
   });
+
+  it("removes all old brand occurrences and US-law curriculum teaching across source and content", () => {
+    const checkDirs = ["src", "prisma", "public", "scripts"];
+    const brandLeaks: string[] = [];
+
+    const oldBrandRe = new RegExp(`base${"line"}`, "i");
+    const oldBrandWordRe = new RegExp(
+      `\\b(401\\(?k\\)?|Roth IRA|FDIC|FINRA|U\\.S\\. SEC|Federal Reserve|S&P 500|NYSE|NASDAQ|base${"line"})\\b`,
+      "i"
+    );
+
+    for (const d of checkDirs) {
+      for (const file of collectSourceFiles(path.resolve(process.cwd(), d))) {
+        const lines = fs.readFileSync(file, "utf8").split(/\r?\n/);
+        lines.forEach((line, idx) => {
+          const clean = line.replace(
+            new RegExp(`\\b(items|self|content|justify|align)-base${"line"}\\b`, "g"),
+            ""
+          );
+          if (oldBrandRe.test(clean)) {
+            brandLeaks.push(`${path.relative(process.cwd(), file)}:${idx + 1}: ${line.trim()}`);
+          }
+        });
+      }
+    }
+    expect(brandLeaks).toEqual([]);
+
+    const contentDir = path.resolve(process.cwd(), "content");
+    const usCurriculumLeaks: string[] = [];
+    const stack = [contentDir];
+    while (stack.length > 0) {
+      const cur = stack.pop()!;
+      for (const entry of fs.readdirSync(cur, { withFileTypes: true })) {
+        const full = path.join(cur, entry.name);
+        if (entry.isDirectory()) {
+          stack.push(full);
+        } else if (entry.name.endsWith(".md") || entry.name.endsWith(".yaml")) {
+          const raw = fs.readFileSync(full, "utf8");
+          if (oldBrandWordRe.test(raw)) {
+            usCurriculumLeaks.push(path.relative(process.cwd(), full));
+          }
+        }
+      }
+    }
+    expect(usCurriculumLeaks).toEqual([]);
+  });
 });

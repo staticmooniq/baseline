@@ -1,9 +1,9 @@
-# Baseline — Beginner FinTech Learning & Paper-Trading Platform
+# idkStock — India-First FinTech Learning & Paper-Trading Platform
 
 > **Educational simulation only. Not investment advice.**
 > Runs completely at **\$0/month** with **zero required third-party API keys**.
 
-Baseline helps complete beginners learn money, markets, and portfolio thinking in plain English, practise placing simulated orders across Indian (NSE) and US instruments with virtual cash, and review how their portfolio behaves—all inside one calm workspace.
+idkStock helps complete beginners in India learn money, NSE/BSE markets, and portfolio thinking in plain English, practise placing simulated rupee orders with virtual cash, and review how their portfolio behaves—all inside one calm workspace.
 
 ---
 
@@ -23,7 +23,7 @@ Prerequisites: **Node.js 20+ LTS**, **Docker** (or native **PostgreSQL 16**).
    ```bash
    npm run db:up
    ```
-   *(If hardware virtualization / Docker is unavailable on your machine, point `DATABASE_URL` and `DIRECT_URL` in `.env` at any local PostgreSQL 16 database named `baseline`.)*
+   *(If hardware virtualization / Docker is unavailable on your machine, point `DATABASE_URL` and `DIRECT_URL` in `.env` at any local PostgreSQL 16 database named `idkstock`.)*
 4. **Push schema & seed beginner curriculum, tickers, glossary, content library, and demo users**
    ```bash
    npx prisma db push && npm run db:seed && npm run content:import
@@ -35,8 +35,8 @@ Prerequisites: **Node.js 20+ LTS**, **Docker** (or native **PostgreSQL 16**).
    Open [http://localhost:3000](http://localhost:3000).
 
 ### Local Demo Accounts (Seeded)
-- **Learner**: `learner@baseline.demo` / `LearnSafe123!`
-- **Admin**: `admin@baseline.demo` / `AdminBaseline123!`
+- **Learner**: `learner@idkstock.demo` / `LearnSafe123!`
+- **Admin**: `admin@idkstock.demo` / `AdminIdkStock123!`
 *(Rotate or remove seeded credentials before deploying publicly.)*
 
 ---
@@ -46,7 +46,7 @@ Prerequisites: **Node.js 20+ LTS**, **Docker** (or native **PostgreSQL 16**).
 - **Frontend & PWA**: Next.js (App Router), TypeScript, Tailwind CSS with single-file design tokens (`src/styles/tokens.css`), restyled Radix primitives, Framer Motion, TradingView Lightweight Charts (candlestick/line), Recharts (allocation rings), TanStack Query, Zustand, and a lightweight PWA shell (`public/manifest.webmanifest`, `public/sw.js`).
 - **Backend & Database**: Next.js route handlers, Zod validation, `bcryptjs` password hashing, HTTP-only DB-backed sessions, and PostgreSQL via Prisma. Monetary amounts are stored strictly as integer minor units (`BigInt`, paise/cents) and quantities as fixed `Decimal(18, 6)`.
 - **Zero-Cost Default Adapters**:
-  - `MockMarketDataProvider`: Deterministic seeded OHLC + live tick simulator covering NSE (`.NS`) and US tickers, with exchange market-hours checks, simulated `0.05%` brokerage fees (min ₹1 / \$1), and `0.05%` slippage.
+  - `MockMarketDataProvider`: Deterministic seeded OHLC + live tick simulator covering Indian NSE (`RELIANCE.NS`, `TCS.NS`, `NIFTYBEES.NS`, `GILT5YBEES.NS`, `GOLDBEES.NS`, etc.), with IST market-hours checks, simulated `0.05%` brokerage fees (min ₹1), and `0.05%` slippage.
   - `RuleBasedTutorProvider`: Context-aware plain-language Study Guide using glossary/lesson matching, question-bank quizzing, and strict non-advice guardrails.
   - `StubPaymentProvider`: Ready interface for Phase 2 Studio payment stub.
 

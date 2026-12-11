@@ -4,7 +4,7 @@ track: markets-101
 module: exchanges-and-mechanics
 order: 1
 title: 'Inside a stock exchange: buyers meet sellers cleanly'
-summary: See how NSE, BSE, NASDAQ, and NYSE match prices neutrally instead of setting prices themselves.
+summary: See how NSE and BSE match buyer and seller prices neutrally under SEBI rules.
 estimatedMinutes: 4
 difficulty: starter
 lessonType: concept
@@ -12,7 +12,7 @@ prerequisites: []
 tags:
   - exchange
   - nse
-  - nasdaq
+  - bse
 glossaryTerms:
   - stock-exchange
   - bid-ask
@@ -20,7 +20,7 @@ widget: null
 practiceSymbol: RELIANCE.NS
 visibility: public
 unlockRule: null
-region: global
+region: india
 reviewStatus: draft
 reviewedBy: null
 lastReviewed: null
@@ -38,7 +38,7 @@ sources:
 The exchange never decides 'TCS is worth ₹4,100 today' — millions of everyday buyers and sellers negotiate it.
 
 ## Plain explanation
-A **stock exchange** (like India's NSE/BSE or America's NASDAQ/NYSE) works like an organized digital farmers' market under strict regulatory rules.
+A **stock exchange** (like India's NSE and BSE) works like an organized digital farmers' market under SEBI supervision.
 
 Buyers state the top price they will pay (**bid**); sellers state the lowest price they will accept (**ask**). Whenever a buyer matches a seller's price, the exchange executes the swap safely and announces that price as the latest market quote.
 

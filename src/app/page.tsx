@@ -143,8 +143,8 @@ export default function LandingPage() {
               before you risk a single rupee.
             </h1>
             <p className="mt-6 max-w-xl text-base leading-relaxed text-text-secondary sm:text-lg">
-              Short lessons with real-life examples, a realistic virtual trading simulator for
-              Indian and US markets, and clear feedback built for complete beginners.
+              Short lessons with real-life Indian examples, a realistic virtual trading simulator
+              for NSE stocks and ETFs, and clear feedback built for beginners in India.
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-4">
               <Link href="/auth/signup">

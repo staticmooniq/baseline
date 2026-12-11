@@ -17,10 +17,10 @@ glossaryTerms:
   - max-drawdown
   - volatility
 widget: null
-practiceSymbol: SPY
+practiceSymbol: NIFTYBEES.NS
 visibility: public
 unlockRule: null
-region: global
+region: india
 reviewStatus: draft
 reviewedBy: null
 lastReviewed: null
@@ -38,15 +38,15 @@ sources:
 In February–March 2020, global equity indices plunged roughly 30%–35% in five dizzying weeks — then recovered within months.
 
 ## Plain explanation
-During early COVID-19 lockdowns in March 2020, major indices like India's Nifty 50 and the US S&P 500 suffered their fastest modern steep decline (~30%–38% peak-to-trough).
+During early COVID-19 lockdowns in March 2020, India's Nifty 50 and BSE Sensex suffered one of their fastest steep declines (~35% peak-to-trough).
 
-Investors who panicked and converted everything to cash in late March missed the fast rebound across summer 2020 when central banks added liquidity and businesses adapted digitally.
+Investors who panicked and converted everything to cash in late March missed the fast rebound across summer 2020 when RBI added liquidity and Indian IT and healthcare adapted rapidly.
 
 ## Real-life example
-Factual pattern: You can replay this exact March–August 2020 timeline inside our Challenges → '2020 COVID Drop & Recovery' frozen sandbox with $100,000 virtual cash!
+Factual pattern: You can replay this exact March–August 2020 Indian market timeline inside Challenges → '2020 COVID Drop & Recovery (India Replay)' with ₹10,00,000 virtual INR!
 
 ## Try it
-Launch '2020 COVID Drop & Recovery' in Challenges right after finishing this lesson.
+Launch '2020 COVID Drop & Recovery (India Replay)' in Challenges right after finishing this lesson.
 
 ## Common mistake
 Waiting until headlines sound 100% cheerful to invest misses huge recovery stages.

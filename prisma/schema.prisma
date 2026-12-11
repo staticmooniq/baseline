@@ -39,6 +39,7 @@ enum QuestionType {
 
 enum Exchange {
   NSE
+  BSE
   NASDAQ
   NYSE
   INDEX

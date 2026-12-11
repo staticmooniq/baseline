@@ -14,7 +14,7 @@ import { evaluateRuleCondition, type LearnerActivitySnapshot } from "@/lib/learn
 const tempDirs: string[] = [];
 
 function makeTempContentFixture(files: Record<string, string>) {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "baseline-content-test-"));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "idkstock-content-test-"));
   tempDirs.push(dir);
   for (const [rel, content] of Object.entries(files)) {
     const full = path.join(dir, rel);

@@ -19,7 +19,7 @@ widget: null
 practiceSymbol: null
 visibility: hidden
 unlockRule: unlock-traders-mind
-region: global
+region: india
 reviewStatus: draft
 reviewedBy: null
 lastReviewed: null

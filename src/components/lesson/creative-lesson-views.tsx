@@ -24,7 +24,10 @@ export function CreativeLessonPanel({
 }) {
   if (!lessonType || !structuredJson) return null;
 
-  if ((lessonType === "STORY" || lessonType === "SCENARIO") && Array.isArray(structuredJson.choices)) {
+  if (
+    (lessonType === "STORY" || lessonType === "SCENARIO") &&
+    Array.isArray(structuredJson.choices)
+  ) {
     return (
       <StoryScenarioWidget
         character={structuredJson.character ? String(structuredJson.character) : undefined}
@@ -35,7 +38,11 @@ export function CreativeLessonPanel({
               ? String(structuredJson.setup)
               : "Choose what happens next"
         }
-        setup={structuredJson.character && structuredJson.setup ? String(structuredJson.setup) : undefined}
+        setup={
+          structuredJson.character && structuredJson.setup
+            ? String(structuredJson.setup)
+            : undefined
+        }
         choices={structuredJson.choices as ChoiceOption[]}
       />
     );
@@ -147,7 +154,10 @@ function SpotTheScamWidget({
         <ul className="space-y-2 border-t border-border-subtle pt-3">
           {redFlags.map((flag) => (
             <li key={flag} className="flex items-start gap-2 text-xs text-text-secondary">
-              <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-warning" strokeWidth={1.5} />
+              <AlertTriangle
+                className="mt-0.5 h-3.5 w-3.5 shrink-0 text-warning"
+                strokeWidth={1.5}
+              />
               <span>{flag}</span>
             </li>
           ))}

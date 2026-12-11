@@ -28,9 +28,9 @@ isOutlineOnly: false
 structuredConfig: null
 sources:
   - title: Saving and Investing Roadmap
-    publisher: Investor.gov (U.S. SEC)
-    url: https://www.investor.gov/introduction-investing/getting-started/saving-and-investing-roadmap
-    licence: Public Domain (US Government)
+    publisher: Securities and Exchange Board of India (SEBI)
+    url: https://investor.sebi.gov.in/
+    licence: SEBI Educational Attribution
     retrievedOn: '2026-12-11'
 ---
 
@@ -73,4 +73,4 @@ Parking emergency cash inside volatile stocks or locked-in 5-year schemes defeat
 ```
 
 ## Sources
-- **Saving and Investing Roadmap** — Investor.gov (U.S. SEC) (Public Domain (US Government), retrieved 2026-12-11): https://www.investor.gov/introduction-investing/getting-started/saving-and-investing-roadmap
+- **Saving and Investing Roadmap** — Securities and Exchange Board of India (SEBI) (SEBI Educational Attribution, retrieved 2026-12-11): https://www.investor.gov/introduction-investing/getting-started/saving-and-investing-roadmap

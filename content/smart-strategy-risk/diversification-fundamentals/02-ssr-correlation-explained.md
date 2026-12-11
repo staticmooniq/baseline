@@ -20,7 +20,7 @@ widget: null
 practiceSymbol: NIFTYBEES.NS
 visibility: public
 unlockRule: null
-region: global
+region: india
 reviewStatus: draft
 reviewedBy: null
 lastReviewed: null
@@ -43,7 +43,7 @@ Correlation scores between -1 and +1 measure whether two assets bounce in lockst
 Mixing equities (+1 with each other) with low-correlation bonds and gold lowers total portfolio bumps without sacrificing all growth.
 
 ## Real-life example
-Example: If IT shares and US tech ETFs drop together during tech selloffs, adding steady bonds softens total movement.
+Example: If two IT firms (`TCS.NS` and `INFY.NS`) drop together during software slowdowns, adding Indian government bonds (`GILT5YBEES.NS`) softens total movement.
 
 ## Try it
 Apply this principle right inside Portfolio Analytics or Portfolio Studio comparisons.
