@@ -261,18 +261,32 @@ export function HeroCandlesBackground() {
         ctx.fillStyle = `rgba(${colorRgb}, ${alpha * 0.34})`;
         ctx.fillRect(cx - bodyW * 0.5, h - volH, bodyW, volH);
 
-        // Crisp wick
+        // Crisp wick (only above & below the body so it never cuts through the candle)
+        const top = Math.min(yOpen, yClose);
+        const bh = Math.max(2.5 * dpr, Math.abs(yClose - yOpen));
+        const bottom = top + bh;
+
         ctx.strokeStyle = `rgba(${colorRgb}, ${Math.min(0.85, alpha + 0.14)})`;
         ctx.lineWidth = Math.max(1, 1.35 * dpr);
         ctx.beginPath();
-        ctx.moveTo(cx, yHigh);
-        ctx.lineTo(cx, yLow);
+        if (yHigh < top) {
+          ctx.moveTo(cx, yHigh);
+          ctx.lineTo(cx, top);
+        }
+        if (yLow > bottom) {
+          ctx.moveTo(cx, bottom);
+          ctx.lineTo(cx, yLow);
+        }
         ctx.stroke();
 
-        // Sub-pixel smooth candle body
-        const top = Math.min(yOpen, yClose);
-        const bh = Math.max(2.5 * dpr, Math.abs(yClose - yOpen));
-        ctx.fillStyle = `rgba(${colorRgb}, ${alpha})`;
+        // Solid opaque candle body (blended onto dark canvas base so grid/lines don't bleed through)
+        const bodyAlpha = Math.min(0.82, Math.max(0.32, alpha + 0.12));
+        ctx.fillStyle = "#0c0e11";
+        ctx.beginPath();
+        ctx.roundRect(cx - bodyW * 0.5, top, bodyW, bh, 1.5 * dpr);
+        ctx.fill();
+
+        ctx.fillStyle = `rgba(${colorRgb}, ${bodyAlpha})`;
         ctx.beginPath();
         ctx.roundRect(cx - bodyW * 0.5, top, bodyW, bh, 1.5 * dpr);
         ctx.fill();
