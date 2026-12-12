@@ -52,7 +52,7 @@ export default function RootLayout({
     <html
       lang="en"
       data-theme="dark"
-      data-accent="cobalt"
+      data-accent="emerald"
       className={`${interTight.variable} ${instrumentSerif.variable} ${jetbrainsMono.variable}`}
       suppressHydrationWarning
     >

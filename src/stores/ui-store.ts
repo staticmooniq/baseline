@@ -26,7 +26,7 @@ interface UiState {
 export const useUiStore = create<UiState>((set) => ({
   theme: "dark",
   setTheme: (theme) => set({ theme }),
-  accent: "cobalt",
+  accent: "emerald",
   setAccent: (accent) => set({ accent }),
   tutorOpen: false,
   setTutorOpen: (tutorOpen) => set({ tutorOpen }),
