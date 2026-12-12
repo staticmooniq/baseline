@@ -1,41 +1,52 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import Link from "next/link";
-import { ArrowRight, Check, Moon, Sun } from "lucide-react";
+import {
+  ArrowRight,
+  Check,
+  Menu,
+  Moon,
+  Sun,
+  X,
+} from "lucide-react";
 import { BRAND } from "@/lib/brand";
 import { useUiStore } from "@/stores/ui-store";
-import { Button } from "@/components/ui/button";
+import { Button, RollLabel } from "@/components/ui/button";
 import { AccentSwitcher } from "@/components/ui/accent-switcher";
 import { Disclaimer } from "@/components/disclaimer";
 import {
   FadeSlide,
-  ScrollParallaxLayer,
+  ManifestoScrollReveal,
   ScrollProgressBar,
-  SignatureHeroChart,
 } from "@/components/motion/primitives";
 import { ScrollCompoundingSection, ScrollLoopTimeline } from "@/components/motion/scroll-visuals";
+import { HeroCandlesBackground } from "@/components/motion/hero-backgrounds";
 
 const PLAIN_TRANSLATIONS = [
   {
+    code: "01",
     plain: "Buy/sell at my price",
     technical: "Limit order",
-    note: "Wait for the exact price you choose.",
+    note: "Wait for the exact price you choose before filling.",
   },
   {
+    code: "02",
     plain: "Safety exit",
     technical: "Stop-loss",
-    note: "Cap a loss automatically if price drops.",
+    note: "Cap a downside automatically if price drops below your comfort floor.",
   },
   {
+    code: "03",
     plain: "Biggest drop from your peak",
     technical: "Max drawdown",
-    note: "How bumpy the worst dip was.",
+    note: "How deep the worst dip was before the portfolio recovered.",
   },
   {
+    code: "04",
     plain: "Spread across different things",
     technical: "Diversification",
-    note: "Avoid putting every rupee in one place.",
+    note: "Avoid putting every rupee in a single company or sector.",
   },
 ];
 
@@ -43,180 +54,363 @@ const CURRICULUM_PREVIEW = [
   {
     num: "01",
     title: "Foundations",
-    detail: "Inflation, compounding, banks, and risk vs return",
-    live: true,
+    detail: "Inflation, compounding, savings, and everyday risk vs return",
+    meta: "Beginner · INR examples",
   },
   {
     num: "02",
     title: "Markets 101",
-    detail: "Stocks, bonds, ETFs, order books, and market hours",
-    live: true,
+    detail: "Stocks, bonds, Nifty ETFs, order books, and IST market hours",
+    meta: "NSE & BSE mechanics",
   },
   {
     num: "03",
     title: "Analysis",
-    detail: "Reading company numbers and chart indicators",
-    live: true,
+    detail: "Reading company numbers and chart indicators in plain English",
+    meta: "Fundamentals + charts",
   },
   {
     num: "04",
     title: "Strategy & Risk",
-    detail: "Trade sizing, safety exits, and staying calm",
-    live: true,
+    detail: "Trade sizing, safety exits, and keeping a calm head in dips",
+    meta: "Downside habits",
   },
   {
     num: "05",
     title: "Portfolio Management",
-    detail: "Rebalancing, benchmarks, and steady monthly plans",
-    live: true,
+    detail: "Rebalancing, Nifty 50 benchmarks, and steady monthly SIP plans",
+    meta: "Long-term balance",
   },
   {
     num: "06",
     title: "FinTech Today",
-    detail: "UPI, digital rails, AI tools, and market rules",
-    live: true,
+    detail: "UPI infrastructure, digital rails, AI tools, and Indian market rules",
+    meta: "Modern India rails",
   },
+];
+
+const MANIFESTO_TOKENS = [
+  { text: "Finance" },
+  { text: "shouldn't" },
+  { text: "sound" },
+  { text: "like" },
+  { text: "a" },
+  { text: "closed" },
+  { text: "club.", serif: true },
+  { text: "Every" },
+  { text: "idea" },
+  { text: "begins" },
+  { text: "with" },
+  { text: "an" },
+  { text: "everyday" },
+  { text: "story" },
+  { text: "—" },
+  { text: "then" },
+  { text: "you" },
+  { text: "test" },
+  { text: "it" },
+  { text: "safely" },
+  { text: "with" },
+  { text: "zero real rupees", serif: true },
+  { text: "at" },
+  { text: "risk." },
 ];
 
 export default function LandingPage() {
   const theme = useUiStore((s) => s.theme);
   const setTheme = useUiStore((s) => s.setTheme);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   return (
     <div className="min-h-screen bg-bg-canvas text-text-primary">
       <ScrollProgressBar ariaLabel="Landing page scroll progress" />
-      {/* Frosted navigation */}
-      <header className="glass-surface sticky top-0 z-30 border-b border-border-subtle">
-        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
-          <Link href="/" className="flex items-center gap-2 text-base font-semibold tracking-tight">
-            <span className="h-2.5 w-2.5 rounded-full bg-accent" />
+
+      {/* Floating 3-Column Pill Navigation Header */}
+      <header className="sticky top-0 z-40 px-4 pt-4 sm:px-6">
+        <div className="mx-auto grid max-w-6xl grid-cols-[auto_1fr_auto] items-center gap-3">
+          {/* Left: Geometric mark + idkStock brand */}
+          <Link
+            href="/"
+            className="liquid-glass inline-flex h-11 items-center gap-2.5 rounded-full px-4 text-sm font-semibold tracking-tight text-text-primary shadow-surface transition-transform duration-fast hover:scale-[1.02]"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="8" cy="15" r="2.2" fill="var(--accent-primary)" />
+              <path
+                d="M4 17L9.5 11.5L13.5 15.5L20 7"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
             <span>{BRAND.name}</span>
           </Link>
 
-          <div className="flex items-center gap-2 sm:gap-3">
-            <AccentSwitcher className="hidden sm:inline-flex" />
+          {/* Center: Floating glass pill nav (desktop) */}
+          <nav
+            aria-label="Primary sections"
+            className="liquid-glass hidden h-11 items-center gap-1 justify-self-center rounded-full px-2 text-xs font-medium text-text-secondary shadow-surface md:inline-flex"
+          >
+            <a
+              href="#loop"
+              className="rounded-full px-3.5 py-1.5 transition-colors hover:bg-bg-subtle/70 hover:text-text-primary"
+            >
+              How it works
+            </a>
+            <a
+              href="#curve"
+              className="rounded-full px-3.5 py-1.5 transition-colors hover:bg-bg-subtle/70 hover:text-text-primary"
+            >
+              Compounding
+            </a>
+            <a
+              href="#curriculum"
+              className="rounded-full px-3.5 py-1.5 transition-colors hover:bg-bg-subtle/70 hover:text-text-primary"
+            >
+              Curriculum
+            </a>
+            <Link
+              href="/about"
+              className="rounded-full px-3.5 py-1.5 transition-colors hover:bg-bg-subtle/70 hover:text-text-primary"
+            >
+              About
+            </Link>
+          </nav>
+
+          {/* Right spacer + utility controls */}
+          <div className="flex items-center justify-end gap-2">
+            <AccentSwitcher className="hidden rounded-full lg:inline-flex" />
             <button
               type="button"
               onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
               aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
-              className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-border-subtle bg-bg-surface text-text-secondary transition-colors hover:text-text-primary"
+              className="liquid-glass inline-flex h-10 w-10 items-center justify-center rounded-full text-text-secondary transition-colors hover:text-text-primary"
             >
               {theme === "dark" ? (
-                <Sun className="h-4 w-4" strokeWidth={1.5} />
+                <Sun className="h-4 w-4" strokeWidth={1.6} />
               ) : (
-                <Moon className="h-4 w-4" strokeWidth={1.5} />
+                <Moon className="h-4 w-4" strokeWidth={1.6} />
               )}
             </button>
             <Link
               href="/auth/login"
-              className="rounded-md px-3 py-2 text-sm text-text-secondary transition-colors hover:text-text-primary"
+              className="hidden rounded-full px-3.5 py-2 text-xs font-medium text-text-secondary transition-colors hover:text-text-primary sm:inline-flex"
             >
               Sign in
             </Link>
-            <Link href="/auth/signup">
-              <Button size="sm">Get started</Button>
+            <Link href="/auth/signup" className="hidden sm:inline-flex">
+              <Button size="sm" variant="chrome">
+                Get started
+              </Button>
             </Link>
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen((v) => !v)}
+              aria-expanded={mobileMenuOpen}
+              aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
+              className="liquid-glass inline-flex h-10 w-10 items-center justify-center rounded-full text-text-primary md:hidden"
+            >
+              {mobileMenuOpen ? (
+                <X className="h-4 w-4" strokeWidth={1.6} />
+              ) : (
+                <Menu className="h-4 w-4" strokeWidth={1.6} />
+              )}
+            </button>
           </div>
         </div>
+
+        {/* Responsive Mobile Drawer Sheet */}
+        {mobileMenuOpen ? (
+          <div className="liquid-glass mx-auto mt-3 max-w-6xl rounded-2xl p-4 shadow-floating md:hidden">
+            <nav className="flex flex-col gap-1 text-sm">
+              <a
+                href="#loop"
+                onClick={() => setMobileMenuOpen(false)}
+                className="rounded-lg px-3 py-2.5 text-text-secondary hover:bg-bg-subtle hover:text-text-primary"
+              >
+                How it works
+              </a>
+              <a
+                href="#curve"
+                onClick={() => setMobileMenuOpen(false)}
+                className="rounded-lg px-3 py-2.5 text-text-secondary hover:bg-bg-subtle hover:text-text-primary"
+              >
+                Compounding
+              </a>
+              <a
+                href="#curriculum"
+                onClick={() => setMobileMenuOpen(false)}
+                className="rounded-lg px-3 py-2.5 text-text-secondary hover:bg-bg-subtle hover:text-text-primary"
+              >
+                Curriculum
+              </a>
+              <Link
+                href="/about"
+                onClick={() => setMobileMenuOpen(false)}
+                className="rounded-lg px-3 py-2.5 text-text-secondary hover:bg-bg-subtle hover:text-text-primary"
+              >
+                About
+              </Link>
+              <div className="mt-2 flex items-center justify-between gap-2 border-t border-border-subtle pt-3">
+                <Link
+                  href="/auth/login"
+                  className="rounded-full border border-border-strong px-4 py-2 text-xs font-medium text-text-primary"
+                >
+                  Sign in
+                </Link>
+                <Link href="/auth/signup" className="flex-1">
+                  <Button size="sm" variant="chrome" className="w-full">
+                    Get started
+                  </Button>
+                </Link>
+              </div>
+            </nav>
+          </div>
+        ) : null}
       </header>
 
-      {/* Signature Hero */}
-      <section className="relative overflow-hidden border-b border-border-subtle">
-        <ScrollParallaxLayer offset={46} className="pointer-events-none absolute inset-0">
+      {/* Signature First-Screen Hero — Live Sub-Pixel Smooth Candles v2 */}
+      <section className="relative -mt-[60px] flex min-h-[100dvh] flex-col justify-between overflow-hidden border-b border-border-subtle pt-24">
+        <div className="pointer-events-none absolute inset-0">
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute left-1/2 top-0 h-72 w-[42rem] -translate-x-1/2 rounded-full bg-accent/10 blur-3xl"
+            className="pointer-events-none absolute left-1/2 top-0 h-[28rem] w-[54rem] -translate-x-1/2 rounded-full bg-accent/10 blur-3xl"
           />
-          <SignatureHeroChart />
-        </ScrollParallaxLayer>
+          <HeroCandlesBackground />
+          {/* Soft center radial clearance so candles frame the hero without touching text legibility */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_62%_56%_at_50%_46%,var(--bg-canvas)_0%,transparent_100%)] opacity-80"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-bg-canvas via-bg-canvas/70 to-transparent"
+          />
+        </div>
 
-        <div className="relative mx-auto max-w-6xl px-4 pb-24 pt-20 sm:px-6 sm:pb-32 sm:pt-28">
-          <FadeSlide>
-            <p className="text-xs font-medium uppercase tracking-widest text-accent">
-              100% Virtual Practice · Plain English
-            </p>
-            <h1 className="mt-4 max-w-3xl text-4xl font-semibold tracking-tight text-text-primary sm:text-6xl sm:leading-[1.08]">
-              Master{" "}
-              <span className="bg-gradient-to-r from-[var(--accent-primary)] to-[var(--accent-hover)] bg-clip-text text-transparent">
-                investing
-              </span>{" "}
-              before you risk a single rupee.
-            </h1>
-            <p className="mt-6 max-w-xl text-base leading-relaxed text-text-secondary sm:text-lg">
-              Short lessons with real-life Indian examples, a realistic virtual trading simulator
-              for NSE stocks and ETFs, and clear feedback built for beginners in India.
-            </p>
-            <div className="mt-8 flex flex-wrap items-center gap-4">
-              <Link href="/auth/signup">
-                <Button size="lg">
-                  Start learning free
-                  <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
-                </Button>
-              </Link>
-              <Link
-                href="/auth/login"
-                className="text-sm text-text-secondary transition-colors hover:text-text-primary"
+        {/* Top breathing negative space */}
+        <div className="h-8 sm:h-16" aria-hidden="true" />
+
+        {/* Lower-centered editorial stack */}
+        <div className="relative z-10 mx-auto flex w-full max-w-4xl flex-col items-center px-4 pb-16 text-center sm:px-6 sm:pb-24">
+
+          <h1 className="text-[2.6rem] font-medium leading-[1.02] tracking-[-0.045em] text-text-primary sm:text-6xl lg:text-[4.65rem]">
+            <span className="hero-mask-line">
+              <span
+                className="hero-mask-inner"
+                style={{ "--d": "0.24s" } as React.CSSProperties}
               >
-                I already have an account
-              </Link>
-            </div>
-            <div className="mt-6">
-              <Disclaimer />
-            </div>
-          </FadeSlide>
+                Master{" "}
+                <span className="bg-gradient-to-r from-[var(--accent-primary)] to-[var(--accent-hover)] bg-clip-text text-transparent">
+                  investing
+                </span>{" "}
+                in <em className="editorial-serif em-sharpen text-text-secondary">plain words</em>
+              </span>
+            </span>
+            <span className="hero-mask-line">
+              <span
+                className="hero-mask-inner"
+                style={{ "--d": "0.38s" } as React.CSSProperties}
+              >
+                before risking a rupee.
+              </span>
+            </span>
+          </h1>
+
+          <p
+            className="hero-appear mt-6 max-w-xl text-base leading-relaxed text-text-secondary sm:text-lg"
+            style={{ "--d": "0.52s" } as React.CSSProperties}
+          >
+            Structured lessons written for complete beginners in India, paired with a ₹10,00,000
+            NSE &amp; ETF paper simulator and an ideal portfolio studio.
+          </p>
+
+          <div
+            className="hero-appear mt-8 flex w-full flex-col items-center justify-center gap-3 sm:w-auto sm:flex-row sm:gap-4"
+            style={{ "--d": "0.66s" } as React.CSSProperties}
+          >
+            <Link href="/auth/signup" className="w-full sm:w-auto">
+              <RollLabel hoverText="W Choice" className="w-full justify-between sm:w-auto">
+                Start learning free
+              </RollLabel>
+            </Link>
+            <Link
+              href="/auth/login"
+              className="liquid-glass inline-flex h-11 w-full items-center justify-center rounded-full px-6 text-sm font-medium text-text-primary transition-colors hover:bg-bg-elevated/80 sm:w-auto"
+            >
+              I already have an account
+            </Link>
+          </div>
+
+          <div className="hero-appear mt-7" style={{ "--d": "0.78s" } as React.CSSProperties}>
+            <Disclaimer />
+          </div>
         </div>
       </section>
 
-      {/* Core Loop — Editorial Split Layout (not a generic card grid) */}
-      <section className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
-        <div className="grid gap-12 lg:grid-cols-[1fr_1.15fr] lg:items-start">
-          <FadeSlide>
-            <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">
-              From zero clue to{" "}
-              <span className="bg-gradient-to-r from-[var(--accent-primary)] to-[var(--accent-hover)] bg-clip-text text-transparent">
-                real confidence
-              </span>{" "}
-              in three calm steps.
-            </h2>
-            <p className="mt-4 text-sm leading-relaxed text-text-secondary sm:text-base">
-              Most finance apps throw tickers and acronyms at you on day one. Here, every idea is
-              explained with everyday stories first — then you try it directly inside the simulator.
-            </p>
-          </FadeSlide>
+      {/* Editorial Manifesto — Scroll-linked word fill (Orvante rhythm) */}
+      <section className="mx-auto max-w-5xl px-4 py-24 sm:px-6 sm:py-32">
+        <ManifestoScrollReveal
+          tokens={MANIFESTO_TOKENS}
+          className="text-3xl font-medium leading-[1.22] tracking-[-0.03em] sm:text-5xl sm:leading-[1.16]"
+        />
+      </section>
 
-          <ScrollLoopTimeline />
+      {/* Core Loop — Architectural Split Layout */}
+      <section id="loop" className="border-t border-border-subtle">
+        <div className="mx-auto max-w-6xl px-4 py-24 sm:px-6">
+          <div className="grid gap-12 lg:grid-cols-[0.95fr_1.15fr] lg:items-start">
+            <FadeSlide className="lg:sticky lg:top-24">
+              <h2 className="text-3xl font-medium tracking-[-0.04em] sm:text-4xl sm:leading-[1.08]">
+                From zero clue to{" "}
+                <span className="bg-gradient-to-r from-[var(--accent-primary)] to-[var(--accent-hover)] bg-clip-text text-transparent">
+                  real confidence
+                </span>{" "}
+                in three calm steps.
+              </h2>
+              <p className="mt-4 max-w-md text-sm leading-relaxed text-text-secondary sm:text-base">
+                Most finance apps throw tickers and acronyms at you on day one. Here, every idea
+                begins in plain speech — then you practise it with zero real-money stakes.
+              </p>
+            </FadeSlide>
+
+            <ScrollLoopTimeline />
+          </div>
         </div>
       </section>
 
       {/* Scroll-driven educational curve: compounding vs idle cash */}
-      <ScrollCompoundingSection />
+      <div id="curve">
+        <ScrollCompoundingSection />
+      </div>
 
-      {/* Plain Language Translation Table */}
-      <section className="border-y border-border-subtle bg-bg-surface/50">
-        <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
+      {/* Plain Language Studio Ledger */}
+      <section className="border-y border-border-subtle bg-bg-surface/40">
+        <div className="mx-auto max-w-6xl px-4 py-24 sm:px-6">
           <FadeSlide>
-            <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">
+            <h2 className="text-3xl font-medium tracking-[-0.04em] sm:text-4xl">
               Human words first.{" "}
-              <span className="bg-gradient-to-r from-[var(--accent-primary)] to-[var(--accent-hover)] bg-clip-text text-transparent">
-                Jargon
-              </span>{" "}
-              only when you ask.
+              <em className="editorial-serif text-text-secondary">Formal terms</em> only when you
+              ask.
             </h2>
-            <p className="mt-2 max-w-xl text-sm text-text-secondary">
+            <p className="mt-3 max-w-xl text-sm leading-relaxed text-text-secondary sm:text-base">
               Every screen puts plain English upfront and tucks the formal term into a quick
               &ldquo;What does this mean?&rdquo; explainer.
             </p>
           </FadeSlide>
 
-          <div className="mt-10 divide-y divide-border-subtle rounded-xl border border-border-subtle bg-bg-surface">
+          <div className="liquid-glass mt-10 divide-y divide-border-subtle rounded-2xl shadow-surface">
             {PLAIN_TRANSLATIONS.map((row, idx) => (
               <FadeSlide
                 key={row.technical}
                 delay={idx * 0.04}
-                className="grid gap-2 px-5 py-4 sm:grid-cols-[1.2fr_0.9fr_1.5fr] sm:items-center sm:gap-4"
+                className="grid gap-2 px-5 py-5 transition-colors hover:bg-bg-elevated/45 sm:grid-cols-[56px_1.15fr_0.85fr_1.5fr] sm:items-center sm:gap-4 sm:px-6"
               >
-                <span className="text-sm font-medium text-text-primary">{row.plain}</span>
-                <span className="text-xs font-mono text-text-muted">({row.technical})</span>
+                <span className="font-mono text-xs text-text-muted">{row.code}</span>
+                <span className="text-sm font-medium text-text-primary sm:text-base">
+                  {row.plain}
+                </span>
+                <span className="font-mono text-xs text-accent">({row.technical})</span>
                 <span className="text-sm text-text-secondary">{row.note}</span>
               </FadeSlide>
             ))}
@@ -224,26 +418,25 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* Curriculum Roadmap */}
-      <section className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
+      {/* Curriculum Index */}
+      <section id="curriculum" className="mx-auto max-w-6xl px-4 py-24 sm:px-6">
         <FadeSlide>
-          <div className="flex flex-wrap items-end justify-between gap-4">
+          <div className="flex flex-wrap items-end justify-between gap-6">
             <div>
-              <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">
+              <h2 className="text-3xl font-medium tracking-[-0.04em] sm:text-4xl">
                 Six tracks from{" "}
-                <span className="bg-gradient-to-r from-[var(--accent-primary)] to-[var(--accent-hover)] bg-clip-text text-transparent">
-                  day one
-                </span>{" "}
-                to portfolio fluency.
+                <em className="editorial-serif text-text-secondary">day one</em> to portfolio
+                fluency.
               </h2>
-              <p className="mt-2 text-sm text-text-secondary">
-                All six structured courses — from money basics to digital finance — are ready
-                whenever you are.
+              <p className="mt-2 max-w-xl text-sm text-text-secondary sm:text-base">
+                Plus a growing 12-track library of 3–5 minute India-first lessons ready inside the
+                learning hall.
               </p>
             </div>
             <Link href="/auth/signup">
               <Button variant="secondary" size="sm">
                 Pick your starting path
+                <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.6} />
               </Button>
             </Link>
           </div>
@@ -254,36 +447,43 @@ export default function LandingPage() {
             <FadeSlide
               key={c.num}
               delay={idx * 0.03}
-              className="flex flex-wrap items-center justify-between gap-4 py-4"
+              className="flex flex-wrap items-center justify-between gap-4 py-5 transition-colors hover:bg-bg-surface/40 sm:px-3"
             >
-              <div className="flex items-baseline gap-4">
+              <div className="flex items-baseline gap-5">
                 <span className="tabular-nums font-mono text-xs text-text-muted">{c.num}</span>
                 <div>
-                  <h3 className="text-sm font-medium text-text-primary">{c.title}</h3>
-                  <p className="text-xs text-text-secondary">{c.detail}</p>
+                  <h3 className="text-base font-medium tracking-tight text-text-primary">
+                    {c.title}
+                  </h3>
+                  <p className="mt-0.5 text-xs text-text-secondary sm:text-sm">{c.detail}</p>
                 </div>
               </div>
-              <span className="inline-flex items-center gap-1 rounded-full bg-accent-soft px-2.5 py-0.5 text-xs font-medium text-accent">
-                <Check className="h-3 w-3" strokeWidth={1.75} />
-                Available now
-              </span>
+              <div className="flex items-center gap-3">
+                <span className="hidden font-mono text-[11px] text-text-muted sm:inline">
+                  {c.meta}
+                </span>
+                <span className="inline-flex items-center gap-1 rounded-full bg-accent-soft px-3 py-1 font-mono text-[11px] font-medium text-accent">
+                  <Check className="h-3 w-3" strokeWidth={1.8} />
+                  Available now
+                </span>
+              </div>
             </FadeSlide>
           ))}
         </div>
       </section>
 
-      {/* Footer */}
-      <footer className="border-t border-border-subtle py-10">
+      {/* Architectural Footer */}
+      <footer className="border-t border-border-subtle py-12">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 text-xs text-text-muted sm:px-6">
-          <div className="flex flex-wrap items-center gap-4">
-            <span>{BRAND.name} · Made by Vismay</span>
-            <Link href="/about" className="hover:text-text-primary">
+          <div className="flex flex-wrap items-center gap-5">
+            <span className="font-medium text-text-secondary">{BRAND.name}</span>
+            <Link href="/about" className="transition-colors hover:text-text-primary">
               About
             </Link>
-            <Link href="/credits" className="hover:text-text-primary">
+            <Link href="/credits" className="transition-colors hover:text-text-primary">
               Credits
             </Link>
-            <Link href="/corrections" className="hover:text-text-primary">
+            <Link href="/corrections" className="transition-colors hover:text-text-primary">
               Corrections
             </Link>
           </div>

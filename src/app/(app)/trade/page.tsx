@@ -847,22 +847,27 @@ function TradeContent() {
 
   return (
     <div className="min-w-0 space-y-8">
-      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-border-subtle pb-5">
+      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-border-subtle pb-6">
         <div>
-          <h1 className="text-2xl font-semibold tracking-tight text-text-primary">
+          <h1 className="mt-2 text-3xl font-medium tracking-[-0.04em] text-text-primary sm:text-4xl">
             Paper Trading Simulator
           </h1>
-          <p className="mt-1 text-sm text-text-secondary">
+          <p className="mt-1.5 text-sm text-text-secondary">
             Search Indian (NSE) companies, Nifty ETFs, gold, and gilt funds with virtual rupees.
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2.5">
           <Button variant="secondary" size="sm" onClick={simulateMarketOpen}>
             Check waiting orders
           </Button>
-          <Button size="sm" className="lg:hidden" onClick={() => setMobileTicketOpen(true)}>
-            <SlidersHorizontal className="h-4 w-4" strokeWidth={1.5} />
+          <Button
+            size="sm"
+            variant="chrome"
+            className="lg:hidden"
+            onClick={() => setMobileTicketOpen(true)}
+          >
+            <SlidersHorizontal className="h-4 w-4" strokeWidth={1.6} />
             Trade {selectedSymbol}
           </Button>
         </div>
@@ -871,13 +876,13 @@ function TradeContent() {
       {/* Main 3-Column Trading Workspace */}
       <div className="grid gap-6 lg:grid-cols-[260px_1fr_320px] lg:items-start">
         {/* Left: Markets & Editable Watchlists */}
-        <aside className="min-w-0 rounded-xl border border-border-subtle bg-bg-surface p-3 shadow-surface">
-          <div className="mb-2.5 grid grid-cols-2 rounded-lg bg-bg-elevated p-0.5 text-xs">
+        <aside className="liquid-glass min-w-0 rounded-2xl p-3.5 shadow-surface">
+          <div className="mb-3 grid grid-cols-2 rounded-full bg-bg-elevated/80 p-1 text-xs">
             <button
               type="button"
               onClick={() => setPanelTab("all")}
               className={cn(
-                "rounded-md py-1.5 font-medium transition-colors",
+                "rounded-full py-1.5 font-medium transition-colors",
                 panelTab === "all"
                   ? "bg-bg-surface text-text-primary shadow-surface"
                   : "text-text-secondary"
@@ -889,7 +894,7 @@ function TradeContent() {
               type="button"
               onClick={() => setPanelTab("watchlists")}
               className={cn(
-                "rounded-md py-1.5 font-medium transition-colors",
+                "rounded-full py-1.5 font-medium transition-colors",
                 panelTab === "watchlists"
                   ? "bg-bg-surface text-text-primary shadow-surface"
                   : "text-text-secondary"
@@ -1131,8 +1136,8 @@ function TradeContent() {
 
           {inst ? (
             <div className="grid gap-6 md:grid-cols-2">
-              <div className="rounded-xl border border-border-subtle bg-bg-surface p-5">
-                <h3 className="text-sm font-semibold text-text-primary">What am I looking at?</h3>
+              <div className="liquid-glass rounded-2xl p-6 shadow-surface">
+                <h3 className="text-sm font-medium text-text-primary">What am I looking at?</h3>
                 <p className="mt-2 text-sm leading-relaxed text-text-secondary">
                   {inst.plainExplainer}
                 </p>
@@ -1140,13 +1145,13 @@ function TradeContent() {
                 <dl className="mt-4 grid grid-cols-2 gap-3 border-t border-border-subtle pt-4 text-xs">
                   <div>
                     <dt className="text-text-muted">Previous close</dt>
-                    <dd className="mt-0.5 tabular-nums font-medium text-text-primary">
+                    <dd className="mt-0.5 font-mono font-medium tabular-nums text-text-primary">
                       {inst.previousCloseDisplay}
                     </dd>
                   </div>
                   <div>
                     <dt className="text-text-muted">Today&apos;s range</dt>
-                    <dd className="mt-0.5 tabular-nums font-medium text-text-primary">
+                    <dd className="mt-0.5 font-mono font-medium tabular-nums text-text-primary">
                       {inst.dayLowDisplay} – {inst.dayHighDisplay}
                     </dd>
                   </div>
@@ -1159,7 +1164,7 @@ function TradeContent() {
                           explanation="Shows how many years of current yearly profit match today's share price."
                         />
                       </dt>
-                      <dd className="mt-0.5 tabular-nums font-medium text-text-primary">
+                      <dd className="mt-0.5 font-mono font-medium tabular-nums text-text-primary">
                         {inst.peRatio}x
                       </dd>
                     </div>
@@ -1167,9 +1172,9 @@ function TradeContent() {
                 </dl>
               </div>
 
-              <div className="rounded-xl border border-border-subtle bg-bg-surface p-5">
-                <div className="flex items-center gap-2 text-sm font-semibold text-text-primary">
-                  <Newspaper className="h-4 w-4 text-accent" strokeWidth={1.5} />
+              <div className="liquid-glass rounded-2xl p-6 shadow-surface">
+                <div className="flex items-center gap-2 text-sm font-medium text-text-primary">
+                  <Newspaper className="h-4 w-4 text-accent" strokeWidth={1.6} />
                   <span>Related headlines (simulated)</span>
                 </div>
                 {inst.news.length === 0 ? (
@@ -1195,23 +1200,23 @@ function TradeContent() {
         </div>
 
         {/* Right: Desktop Frosted Order Panel */}
-        <aside className="glass-surface sticky top-20 hidden rounded-2xl border border-border-strong p-5 shadow-floating lg:block">
+        <aside className="liquid-glass glass-modal sticky top-20 hidden rounded-2xl p-5 shadow-floating lg:block">
           {orderTicketBody}
         </aside>
       </div>
 
       {/* Mobile Sliding Order Drawer */}
       {mobileTicketOpen ? (
-        <div className="fixed inset-0 z-50 flex items-end bg-black/60 backdrop-blur-xs lg:hidden">
-          <div className="glass-modal max-h-[88vh] w-full overflow-y-auto rounded-t-2xl border-t border-border-strong p-5">
+        <div className="fixed inset-0 z-50 flex items-end bg-black/70 backdrop-blur-sm lg:hidden">
+          <div className="glass-modal liquid-glass max-h-[88vh] w-full overflow-y-auto rounded-t-2xl p-5">
             <div className="mb-3 flex justify-end">
               <button
                 type="button"
                 aria-label="Close order ticket"
                 onClick={() => setMobileTicketOpen(false)}
-                className="rounded-md p-1 text-text-muted hover:text-text-primary"
+                className="rounded-full p-1 text-text-muted hover:text-text-primary"
               >
-                <X className="h-5 w-5" strokeWidth={1.5} />
+                <X className="h-5 w-5" strokeWidth={1.6} />
               </button>
             </div>
             {orderTicketBody}
@@ -1220,7 +1225,7 @@ function TradeContent() {
       ) : null}
 
       {/* Order History + CSV Export */}
-      <section className="min-w-0 rounded-2xl border border-border-subtle bg-bg-surface p-5 shadow-surface">
+      <section className="liquid-glass min-w-0 rounded-2xl p-6 shadow-surface">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h2 className="text-base font-semibold text-text-primary">Order history</h2>

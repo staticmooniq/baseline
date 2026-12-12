@@ -1,4 +1,4 @@
-const CACHE_NAME = "idkstock-shell-v1";
+const CACHE_NAME = "idkstock-shell-v2";
 const SHELL_URLS = ["/", "/manifest.webmanifest", "/icons/icon.svg"];
 
 self.addEventListener("install", (event) => {
@@ -29,8 +29,10 @@ self.addEventListener("fetch", (event) => {
   if (request.method !== "GET") return;
 
   const url = new URL(request.url);
-  // Never cache authenticated API calls or live market streams
-  if (url.pathname.startsWith("/api/")) return;
+  const isLocalhost =
+    url.hostname === "localhost" || url.hostname === "127.0.0.1";
+  // Never cache authenticated API calls, live market streams, or dev bundles
+  if (isLocalhost || url.pathname.startsWith("/api/")) return;
 
   if (request.mode === "navigate") {
     event.respondWith(

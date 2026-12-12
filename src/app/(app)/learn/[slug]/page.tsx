@@ -67,7 +67,7 @@ export default function CourseDetailPage() {
 
   if (isError || !data) {
     return (
-      <div className="rounded-xl border border-border-subtle bg-bg-surface p-8 text-center">
+      <div className="liquid-glass rounded-2xl p-8 text-center">
         <p className="text-sm text-text-secondary">We couldn&apos;t load this course right now.</p>
         <Button size="sm" className="mt-4" onClick={() => refetch()}>
           Try again
@@ -82,44 +82,49 @@ export default function CourseDetailPage() {
     <div className="mx-auto max-w-4xl space-y-8">
       <Link
         href="/learn"
-        className="inline-flex items-center gap-1.5 text-xs text-text-secondary hover:text-text-primary"
+        className="liquid-glass inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 font-mono text-[11px] text-text-secondary transition-colors hover:text-text-primary"
       >
-        <ArrowLeft className="h-3.5 w-3.5" strokeWidth={1.5} />
+        <ArrowLeft className="h-3.5 w-3.5" strokeWidth={1.6} />
         Back to all courses
       </Link>
 
-      <div className="border-b border-border-subtle pb-6">
+      <div className="border-b border-border-subtle pb-7">
         <div className="flex flex-wrap items-center gap-2">
+          <span className="mono-eyebrow text-accent">[ COURSE SYLLABUS ]</span>
           {course.isOutlineOnly ? <Badge>Curriculum preview — Coming soon</Badge> : null}
         </div>
-        <h1 className="mt-2 text-2xl font-semibold tracking-tight text-text-primary sm:text-3xl">
+        <h1 className="mt-2.5 text-3xl font-medium tracking-[-0.04em] text-text-primary sm:text-4xl">
           {course.title}
         </h1>
-        <p className="mt-2 text-sm leading-relaxed text-text-secondary">{course.description}</p>
+        <p className="mt-2 text-sm leading-relaxed text-text-secondary sm:text-base">
+          {course.description}
+        </p>
       </div>
 
       <div className="space-y-8">
         {course.modules.map((mod, mIdx) => (
           <section key={mod.id} className="space-y-3">
             <div>
-              <span className="font-mono text-xs text-text-muted">Module {mIdx + 1}</span>
-              <h2 className="text-lg font-medium text-text-primary">{mod.title}</h2>
+              <span className="font-mono text-[11px] uppercase tracking-wider text-text-muted">
+                Module {mIdx + 1}
+              </span>
+              <h2 className="mt-1 text-lg font-medium text-text-primary">{mod.title}</h2>
               <p className="text-xs text-text-secondary">{mod.description}</p>
             </div>
 
             {mod.lessons.length === 0 ? (
-              <div className="rounded-xl border border-border-subtle bg-bg-surface p-4 text-xs text-text-muted">
+              <div className="liquid-glass rounded-xl p-4 text-xs text-text-muted">
                 Full interactive lessons for this module are coming soon.
               </div>
             ) : (
-              <div className="divide-y divide-border-subtle rounded-2xl border border-border-subtle bg-bg-surface">
+              <div className="liquid-glass divide-y divide-border-subtle rounded-2xl">
                 {mod.lessons.map((lesson) => (
                   <Link
                     key={lesson.id}
                     href={`/learn/lessons/${lesson.slug}`}
-                    className="flex items-center justify-between gap-4 p-4 transition-colors hover:bg-bg-elevated/60"
+                    className="flex items-center justify-between gap-4 p-5 transition-colors hover:bg-bg-elevated/45"
                   >
-                    <div className="flex items-start gap-3">
+                    <div className="flex items-start gap-3.5">
                       {lesson.completed ? (
                         <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-gain-soft text-gain">
                           <Check className="h-3.5 w-3.5" strokeWidth={2} />
@@ -136,9 +141,9 @@ export default function CourseDetailPage() {
                       </div>
                     </div>
 
-                    <div className="flex shrink-0 items-center gap-3 text-xs text-text-muted tabular-nums">
+                    <div className="flex shrink-0 items-center gap-3 font-mono text-xs tabular-nums text-text-muted">
                       <span className="hidden sm:inline">{lesson.estimatedMinutes} min</span>
-                      <ArrowRight className="h-4 w-4 text-text-secondary" strokeWidth={1.5} />
+                      <ArrowRight className="h-4 w-4 text-text-secondary" strokeWidth={1.6} />
                     </div>
                   </Link>
                 ))}
@@ -150,15 +155,17 @@ export default function CourseDetailPage() {
 
       {course.quizzes.length > 0 ? (
         <section className="space-y-3 pt-2">
-          <h2 className="text-lg font-medium text-text-primary">Check what you learned</h2>
+          <h2 className="text-lg font-medium tracking-tight text-text-primary">
+            Check what you learned
+          </h2>
           {course.quizzes.map((quiz) => (
             <div
               key={quiz.id}
-              className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-border-subtle bg-bg-surface p-5"
+              className="liquid-glass flex flex-wrap items-center justify-between gap-4 rounded-2xl p-6"
             >
               <div>
                 <div className="flex items-center gap-2">
-                  <HelpCircle className="h-4 w-4 text-accent" strokeWidth={1.5} />
+                  <HelpCircle className="h-4 w-4 text-accent" strokeWidth={1.6} />
                   <h3 className="text-sm font-semibold text-text-primary">{quiz.title}</h3>
                   {quiz.passed ? <Badge tone="gain">Passed</Badge> : null}
                 </div>
@@ -169,7 +176,9 @@ export default function CourseDetailPage() {
                 </p>
               </div>
               <Link href={`/learn/quiz/${quiz.id}`}>
-                <Button size="sm">{quiz.bestScore !== null ? "Retake quiz" : "Take quiz"}</Button>
+                <Button size="sm" variant="chrome">
+                  {quiz.bestScore !== null ? "Retake quiz" : "Take quiz"}
+                </Button>
               </Link>
             </div>
           ))}

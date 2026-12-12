@@ -107,24 +107,24 @@ export default function ChallengesPage() {
 
   return (
     <div className="space-y-8">
-      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-border-subtle pb-6">
+      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-border-subtle pb-7">
         <div>
-          <h1 className="text-2xl font-semibold tracking-tight text-text-primary sm:text-3xl">
+          <h1 className="mt-2 text-3xl font-medium tracking-[-0.04em] text-text-primary sm:text-4xl">
             Challenges &amp; Historical Scenarios
           </h1>
-          <p className="mt-1 text-sm text-text-secondary">
+          <p className="mt-1.5 text-sm text-text-secondary">
             Practise through famous past market crashes and booms, or join weekly risk-adjusted
             challenges.
           </p>
         </div>
 
-        <div className="flex flex-col items-start gap-2 sm:items-end">
-          <div className="flex rounded-lg border border-border-subtle bg-bg-surface p-1 text-xs">
+        <div className="flex flex-col items-start gap-2.5 sm:items-end">
+          <div className="liquid-glass flex rounded-full p-1 text-xs">
             <button
               type="button"
               onClick={() => setTab("scenarios")}
               className={cn(
-                "rounded-md px-3 py-1.5 font-medium transition-colors",
+                "rounded-full px-3.5 py-1.5 font-medium transition-colors",
                 tab === "scenarios"
                   ? "bg-bg-elevated text-text-primary shadow-surface"
                   : "text-text-secondary"
@@ -136,7 +136,7 @@ export default function ChallengesPage() {
               type="button"
               onClick={() => setTab("weekly")}
               className={cn(
-                "rounded-md px-3 py-1.5 font-medium transition-colors",
+                "rounded-full px-3.5 py-1.5 font-medium transition-colors",
                 tab === "weekly"
                   ? "bg-bg-elevated text-text-primary shadow-surface"
                   : "text-text-secondary"
@@ -184,7 +184,7 @@ export default function ChallengesPage() {
               return (
                 <div
                   key={sc.id}
-                  className="rounded-2xl border border-border-subtle bg-bg-surface p-6 shadow-surface"
+                  className="liquid-glass rounded-2xl p-6 shadow-surface sm:p-7"
                 >
                   <div className="flex flex-wrap items-start justify-between gap-4">
                     <div className="max-w-2xl">

@@ -75,22 +75,22 @@ export default function CommunityPage() {
 
   return (
     <div className="space-y-8">
-      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-border-subtle pb-6">
+      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-border-subtle pb-7">
         <div>
-          <h1 className="text-2xl font-semibold tracking-tight text-text-primary sm:text-3xl">
+          <h1 className="mt-2 text-3xl font-medium tracking-[-0.04em] text-text-primary sm:text-4xl">
             Community &amp; Leaderboards
           </h1>
-          <p className="mt-1 text-sm text-text-secondary">
+          <p className="mt-1.5 text-sm text-text-secondary">
             Learn alongside classmates and friends — ranked by smart balance, never reckless bets.
           </p>
         </div>
 
-        <div className="flex rounded-lg border border-border-subtle bg-bg-surface p-1 text-xs">
+        <div className="liquid-glass flex rounded-full p-1 text-xs">
           <button
             type="button"
             onClick={() => setTab("boards")}
             className={cn(
-              "rounded-md px-3 py-1.5 font-medium transition-colors",
+              "rounded-full px-3.5 py-1.5 font-medium transition-colors",
               tab === "boards"
                 ? "bg-bg-elevated text-text-primary shadow-surface"
                 : "text-text-secondary"
@@ -102,7 +102,7 @@ export default function CommunityPage() {
             type="button"
             onClick={() => setTab("learners")}
             className={cn(
-              "rounded-md px-3 py-1.5 font-medium transition-colors",
+              "rounded-full px-3.5 py-1.5 font-medium transition-colors",
               tab === "learners"
                 ? "bg-bg-elevated text-text-primary shadow-surface"
                 : "text-text-secondary"
@@ -142,7 +142,7 @@ export default function CommunityPage() {
             ) : null}
           </div>
 
-          <div className="rounded-2xl border border-border-subtle bg-bg-surface p-5 shadow-surface">
+          <div className="liquid-glass rounded-2xl p-6 shadow-surface">
             <div className="mb-4 flex items-center justify-between">
               <div className="flex items-center gap-2 text-sm font-semibold text-text-primary">
                 <Trophy className="h-4 w-4 text-accent" strokeWidth={1.5} />
@@ -227,7 +227,7 @@ export default function CommunityPage() {
           {(profilesQuery.data?.profiles ?? []).map((p) => (
             <div
               key={p.id}
-              className="rounded-2xl border border-border-subtle bg-bg-surface p-5 shadow-surface"
+              className="liquid-glass rounded-2xl p-6 shadow-surface"
             >
               <div className="flex items-start justify-between gap-3">
                 <div>

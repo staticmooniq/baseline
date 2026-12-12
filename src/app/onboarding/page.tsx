@@ -7,6 +7,7 @@ import { ArrowLeft, ArrowRight, Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Disclaimer } from "@/components/disclaimer";
 import { cn } from "@/lib/utils";
+import { HeroMarketWave } from "@/components/motion/primitives";
 
 type Experience = "never_invested" | "read_a_little" | "tried_demo" | "some_experience";
 type RiskComfort = "calm_steady" | "balanced" | "growth_focused";
@@ -63,25 +64,30 @@ export default function OnboardingPage() {
   }
 
   return (
-    <div className="flex min-h-screen flex-col justify-between bg-bg-canvas px-4 py-10 sm:px-6">
-      <div className="mx-auto w-full max-w-xl">
-        <div className="flex items-center justify-between text-xs text-text-muted">
-          <span>Quick setup</span>
+    <div className="relative flex min-h-screen flex-col justify-between overflow-hidden bg-bg-canvas px-4 py-10 sm:px-6">
+      <div className="pointer-events-none fixed inset-0 opacity-25" aria-hidden="true">
+        <HeroMarketWave />
+        <div className="absolute inset-0 bg-gradient-to-b from-bg-canvas via-bg-canvas/75 to-bg-canvas" />
+      </div>
+
+      <div className="relative z-10 mx-auto w-full max-w-xl pt-4">
+        <div className="flex items-center justify-between font-mono text-[11px] uppercase tracking-wider text-text-muted">
+          <span>[ QUICK SETUP ]</span>
           <span className="tabular-nums">
             Question {step + 1} of {totalSteps}
           </span>
         </div>
-        <div className="mt-2 h-1 w-full overflow-hidden rounded-full bg-bg-subtle">
+        <div className="mt-3 h-1 w-full overflow-hidden rounded-full bg-bg-subtle">
           <motion.div
-            className="h-full bg-accent"
+            className="h-full bg-accent shadow-[0_0_12px_var(--accent-primary)]"
             animate={{ width: `${((step + 1) / totalSteps) * 100}%` }}
-            transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
           />
         </div>
 
-        <div className="mt-8 rounded-2xl border border-border-subtle bg-bg-surface p-6 shadow-surface sm:p-8">
+        <div className="liquid-glass glass-modal mt-8 rounded-2xl p-6 shadow-floating sm:p-9">
           {error ? (
-            <div className="mb-4 rounded-lg border border-loss/30 bg-loss-soft px-3.5 py-2.5 text-xs text-loss">
+            <div className="mb-4 rounded-xl border border-loss/30 bg-loss-soft px-3.5 py-2.5 text-xs text-loss">
               {error}
             </div>
           ) : null}
@@ -89,14 +95,14 @@ export default function OnboardingPage() {
           <AnimatePresence mode="wait">
             <motion.div
               key={step}
-              initial={{ opacity: 0, x: 10 }}
+              initial={{ opacity: 0, x: 12 }}
               animate={{ opacity: 1, x: 0 }}
-              exit={{ opacity: 0, x: -10 }}
-              transition={{ duration: 0.22 }}
+              exit={{ opacity: 0, x: -12 }}
+              transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
             >
               {step === 0 ? (
                 <div>
-                  <h1 className="text-xl font-semibold text-text-primary">
+                  <h1 className="text-xl font-medium tracking-tight text-text-primary sm:text-2xl">
                     How much have you learned about investing so far?
                   </h1>
                   <p className="mt-1.5 text-sm text-text-secondary">
@@ -121,15 +127,15 @@ export default function OnboardingPage() {
                         type="button"
                         onClick={() => setExperienceLevel(opt.id as Experience)}
                         className={cn(
-                          "flex w-full items-center justify-between rounded-xl border px-4 py-3.5 text-left text-sm transition-colors",
+                          "flex w-full items-center justify-between rounded-xl border px-4 py-3.5 text-left text-sm transition-all",
                           experienceLevel === opt.id
-                            ? "border-accent bg-accent-soft text-text-primary font-medium"
-                            : "border-border-subtle bg-bg-elevated/50 text-text-secondary hover:border-border-strong"
+                            ? "border-accent bg-accent-soft font-medium text-text-primary"
+                            : "border-border-subtle bg-bg-surface/65 text-text-secondary hover:border-border-strong"
                         )}
                       >
                         <span>{opt.label}</span>
                         {experienceLevel === opt.id ? (
-                          <Check className="h-4 w-4 text-accent" strokeWidth={1.75} />
+                          <Check className="h-4 w-4 text-accent" strokeWidth={1.8} />
                         ) : null}
                       </button>
                     ))}
@@ -139,7 +145,7 @@ export default function OnboardingPage() {
 
               {step === 1 ? (
                 <div>
-                  <h1 className="text-xl font-semibold text-text-primary">
+                  <h1 className="text-xl font-medium tracking-tight text-text-primary sm:text-2xl">
                     What do you want out of this?
                   </h1>
                   <p className="mt-1.5 text-sm text-text-secondary">
@@ -171,15 +177,15 @@ export default function OnboardingPage() {
                           type="button"
                           onClick={() => toggleGoal(opt.id)}
                           className={cn(
-                            "flex w-full items-center justify-between rounded-xl border px-4 py-3.5 text-left text-sm transition-colors",
+                            "flex w-full items-center justify-between rounded-xl border px-4 py-3.5 text-left text-sm transition-all",
                             active
-                              ? "border-accent bg-accent-soft text-text-primary font-medium"
-                              : "border-border-subtle bg-bg-elevated/50 text-text-secondary hover:border-border-strong"
+                              ? "border-accent bg-accent-soft font-medium text-text-primary"
+                              : "border-border-subtle bg-bg-surface/65 text-text-secondary hover:border-border-strong"
                           )}
                         >
                           <span>{opt.label}</span>
                           {active ? (
-                            <Check className="h-4 w-4 text-accent" strokeWidth={1.75} />
+                            <Check className="h-4 w-4 text-accent" strokeWidth={1.8} />
                           ) : null}
                         </button>
                       );
@@ -190,7 +196,7 @@ export default function OnboardingPage() {
 
               {step === 2 ? (
                 <div>
-                  <h1 className="text-xl font-semibold text-text-primary">
+                  <h1 className="text-xl font-medium tracking-tight text-text-primary sm:text-2xl">
                     How do you feel about ups and downs?
                   </h1>
                   <p className="mt-1.5 text-sm text-text-secondary">
@@ -217,15 +223,15 @@ export default function OnboardingPage() {
                         type="button"
                         onClick={() => setRiskComfort(opt.id as RiskComfort)}
                         className={cn(
-                          "flex w-full items-center justify-between rounded-xl border px-4 py-3.5 text-left text-sm transition-colors",
+                          "flex w-full items-center justify-between rounded-xl border px-4 py-3.5 text-left text-sm transition-all",
                           riskComfort === opt.id
-                            ? "border-accent bg-accent-soft text-text-primary font-medium"
-                            : "border-border-subtle bg-bg-elevated/50 text-text-secondary hover:border-border-strong"
+                            ? "border-accent bg-accent-soft font-medium text-text-primary"
+                            : "border-border-subtle bg-bg-surface/65 text-text-secondary hover:border-border-strong"
                         )}
                       >
                         <span>{opt.label}</span>
                         {riskComfort === opt.id ? (
-                          <Check className="h-4 w-4 text-accent" strokeWidth={1.75} />
+                          <Check className="h-4 w-4 text-accent" strokeWidth={1.8} />
                         ) : null}
                       </button>
                     ))}
@@ -235,7 +241,7 @@ export default function OnboardingPage() {
 
               {step === 3 ? (
                 <div>
-                  <h1 className="text-xl font-semibold text-text-primary">
+                  <h1 className="text-xl font-medium tracking-tight text-text-primary sm:text-2xl">
                     How much time do you want to spend each week?
                   </h1>
                   <p className="mt-1.5 text-sm text-text-secondary">
@@ -252,15 +258,15 @@ export default function OnboardingPage() {
                         type="button"
                         onClick={() => setWeeklyTimeMinutes(opt.mins)}
                         className={cn(
-                          "flex w-full items-center justify-between rounded-xl border px-4 py-3.5 text-left text-sm transition-colors",
+                          "flex w-full items-center justify-between rounded-xl border px-4 py-3.5 text-left text-sm transition-all",
                           weeklyTimeMinutes === opt.mins
-                            ? "border-accent bg-accent-soft text-text-primary font-medium"
-                            : "border-border-subtle bg-bg-elevated/50 text-text-secondary hover:border-border-strong"
+                            ? "border-accent bg-accent-soft font-medium text-text-primary"
+                            : "border-border-subtle bg-bg-surface/65 text-text-secondary hover:border-border-strong"
                         )}
                       >
                         <span>{opt.label}</span>
                         {weeklyTimeMinutes === opt.mins ? (
-                          <Check className="h-4 w-4 text-accent" strokeWidth={1.75} />
+                          <Check className="h-4 w-4 text-accent" strokeWidth={1.8} />
                         ) : null}
                       </button>
                     ))}
@@ -270,26 +276,28 @@ export default function OnboardingPage() {
 
               {step === 4 ? (
                 <div>
-                  <h1 className="text-xl font-semibold text-text-primary">
+                  <h1 className="text-xl font-medium tracking-tight text-text-primary sm:text-2xl">
                     Confirm your virtual starting cash
                   </h1>
                   <p className="mt-1.5 text-sm text-text-secondary">
                     Everything in idkStock is designed for India in Indian Rupees (INR) across NSE
                     companies, Nifty ETFs, gilt bonds, and gold.
                   </p>
-                  <div className="mt-5 grid gap-3 sm:grid-cols-1">
+                  <div className="mt-5 grid gap-3">
                     <button
                       type="button"
                       onClick={() => setPreferredCurrency("INR")}
                       className={cn(
-                        "rounded-xl border p-4 text-left transition-colors",
+                        "rounded-xl border p-5 text-left transition-all",
                         preferredCurrency === "INR"
                           ? "border-accent bg-accent-soft"
-                          : "border-border-subtle bg-bg-elevated/50 hover:border-border-strong"
+                          : "border-border-subtle bg-bg-surface/65 hover:border-border-strong"
                       )}
                     >
-                      <span className="text-xs text-text-muted">Indian Rupees (INR)</span>
-                      <p className="mt-1 tabular-nums text-lg font-semibold text-text-primary">
+                      <span className="font-mono text-[11px] uppercase tracking-wider text-text-muted">
+                        Indian Rupees (INR)
+                      </span>
+                      <p className="mt-1.5 tabular-nums text-2xl font-medium text-text-primary">
                         ₹10,00,000
                       </p>
                       <span className="mt-1 block text-xs text-text-secondary">
@@ -310,24 +318,35 @@ export default function OnboardingPage() {
               disabled={step === 0 || submitting}
               onClick={() => setStep((s) => Math.max(0, s - 1))}
             >
-              <ArrowLeft className="h-4 w-4" strokeWidth={1.5} />
+              <ArrowLeft className="h-4 w-4" strokeWidth={1.6} />
               Back
             </Button>
 
             {step < totalSteps - 1 ? (
-              <Button type="button" onClick={() => setStep((s) => s + 1)}>
+              <Button
+                type="button"
+                variant="chrome"
+                size="lg"
+                onClick={() => setStep((s) => s + 1)}
+              >
                 Continue
-                <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
+                <ArrowRight className="h-4 w-4" strokeWidth={1.6} />
               </Button>
             ) : (
-              <Button type="button" onClick={submitOnboarding} disabled={submitting}>
+              <Button
+                type="button"
+                variant="chrome"
+                size="lg"
+                onClick={submitOnboarding}
+                disabled={submitting}
+              >
                 {submitting ? "Creating your space..." : "Finish setup"}
               </Button>
             )}
           </div>
         </div>
 
-        <div className="mt-5 flex justify-center">
+        <div className="mt-6 flex justify-center">
           <Disclaimer />
         </div>
       </div>

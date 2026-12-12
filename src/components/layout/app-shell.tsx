@@ -22,7 +22,6 @@ import {
   Trophy,
   Users,
 } from "lucide-react";
-import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { BRAND } from "@/lib/brand";
 import { cn } from "@/lib/utils";
 import { useUiStore } from "@/stores/ui-store";
@@ -31,6 +30,7 @@ import { AccentSwitcher } from "@/components/ui/accent-switcher";
 import { Modal } from "@/components/ui/modal";
 import { ScrollProgressBar } from "@/components/motion/primitives";
 import { TutorDrawer } from "@/components/tutor/tutor-drawer";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 
 interface MeResponse {
   user: {
@@ -68,7 +68,7 @@ const EXTRA_NAV = [
 const TOUR_STEPS = [
   {
     title: "1. Learn without intimidation",
-    body: "Start in Learn with plain-English lessons and real-life examples. Hover or tap 'What does this mean?' whenever you spot a new finance word.",
+    body: "Start in Learn with plain-English lessons and real-life Indian examples. Hover or tap 'What does this mean?' whenever you spot a new finance word.",
   },
   {
     title: "2. Practise with virtual money",
@@ -157,18 +157,32 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   return (
     <div className="min-h-screen bg-bg-canvas text-text-primary">
       <ScrollProgressBar ariaLabel="Page scroll progress" />
+
+      {/* Architectural Sticky Header */}
       <header className="glass-surface sticky top-0 z-30 border-b border-border-subtle">
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-2 px-4 sm:px-6">
           <div className="flex items-center gap-3">
             <Link
               href="/dashboard"
-              className="flex shrink-0 items-center gap-2 text-base font-semibold tracking-tight text-text-primary"
+              className="inline-flex shrink-0 items-center gap-2 text-sm font-semibold tracking-tight text-text-primary"
             >
-              <span className="inline-block h-2.5 w-2.5 rounded-full bg-accent" />
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <circle cx="8" cy="15" r="2.2" fill="var(--accent-primary)" />
+                <path
+                  d="M4 17L9.5 11.5L13.5 15.5L20 7"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
               <span>{BRAND.name}</span>
             </Link>
 
-            <nav aria-label="Main navigation" className="hidden items-center gap-0.5 lg:flex">
+            <nav
+              aria-label="Main navigation"
+              className="liquid-glass hidden items-center gap-0.5 rounded-full p-1 lg:flex"
+            >
               {[...NAV_ITEMS, ...EXTRA_NAV].map((item) => {
                 const active = pathname === item.href || pathname.startsWith(`${item.href}/`);
                 const Icon = item.icon;
@@ -177,13 +191,13 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                     key={item.href}
                     href={item.href}
                     className={cn(
-                      "inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-lg px-2 py-1.5 text-xs font-medium transition-colors xl:text-[13px]",
+                      "inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-1.5 text-xs font-medium transition-all",
                       active
-                        ? "bg-bg-elevated text-text-primary"
-                        : "text-text-secondary hover:bg-bg-subtle hover:text-text-primary"
+                        ? "bg-bg-elevated text-text-primary shadow-surface"
+                        : "text-text-secondary hover:text-text-primary"
                     )}
                   >
-                    <Icon className="hidden h-3.5 w-3.5 xl:block" strokeWidth={1.5} />
+                    <Icon className="hidden h-3.5 w-3.5 xl:block" strokeWidth={1.6} />
                     <span>{item.label}</span>
                   </Link>
                 );
@@ -195,14 +209,16 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             {profile ? (
               <Link
                 href="/profile"
-                className="hidden shrink-0 items-center gap-2.5 whitespace-nowrap rounded-full border border-border-subtle bg-bg-surface px-2.5 py-1 text-xs transition-colors hover:border-border-strong 2xl:flex"
+                className="liquid-glass hidden shrink-0 items-center gap-2.5 whitespace-nowrap rounded-full px-3 py-1 text-xs transition-colors hover:bg-bg-elevated 2xl:flex"
               >
-                <span className="inline-flex items-center gap-1 tabular-nums text-text-secondary">
-                  <Flame className="h-3.5 w-3.5 text-accent" strokeWidth={1.5} />
+                <span className="inline-flex items-center gap-1 font-mono tabular-nums text-text-secondary">
+                  <Flame className="h-3.5 w-3.5 text-accent" strokeWidth={1.6} />
                   {profile.currentStreak}d
                 </span>
                 <span className="h-3 w-px bg-border-subtle" />
-                <span className="tabular-nums font-medium text-text-primary">{profile.xp} XP</span>
+                <span className="font-mono font-medium tabular-nums text-text-primary">
+                  {profile.xp} XP
+                </span>
               </Link>
             ) : null}
 
@@ -211,11 +227,11 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 href="/admin"
                 aria-label="Admin panel"
                 className={cn(
-                  "inline-flex h-8 w-8 shrink-0 items-center justify-center gap-1.5 rounded-md border border-border-subtle bg-bg-surface text-xs font-medium text-text-secondary transition-colors hover:border-border-strong hover:text-text-primary sm:h-9 sm:w-auto sm:px-2.5",
-                  pathname.startsWith("/admin") && "border-accent text-accent"
+                  "liquid-glass inline-flex h-8 w-8 shrink-0 items-center justify-center gap-1.5 rounded-full text-xs font-medium text-text-secondary transition-colors hover:text-text-primary sm:h-9 sm:w-auto sm:px-3",
+                  pathname.startsWith("/admin") && "text-accent"
                 )}
               >
-                <ShieldCheck className="h-4 w-4" strokeWidth={1.5} />
+                <ShieldCheck className="h-4 w-4" strokeWidth={1.6} />
                 <span className="hidden xl:inline">Admin</span>
               </Link>
             ) : null}
@@ -225,11 +241,11 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               onClick={() => setNotifOpen(true)}
               aria-label="Notifications"
               title="Notifications"
-              className="relative inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-border-subtle bg-bg-surface text-text-secondary transition-colors hover:bg-bg-subtle hover:text-text-primary sm:h-9 sm:w-9"
+              className="liquid-glass relative inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-text-secondary transition-colors hover:text-text-primary sm:h-9 sm:w-9"
             >
-              <Bell className="h-4 w-4" strokeWidth={1.5} />
+              <Bell className="h-4 w-4" strokeWidth={1.6} />
               {(data?.user.unreadNotificationsCount ?? 0) > 0 ? (
-                <span className="absolute right-1.5 top-1.5 h-2 w-2 rounded-full bg-accent" />
+                <span className="absolute right-2 top-2 h-1.5 w-1.5 rounded-full bg-accent" />
               ) : null}
             </button>
 
@@ -238,9 +254,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               size="sm"
               onClick={() => setTutorOpen(true)}
               aria-label="Open study guide"
-              className="h-8 px-2 sm:h-9 sm:px-3"
+              className="h-8 px-2.5 sm:h-9 sm:px-3.5"
             >
-              <MessageCircleQuestion className="h-4 w-4 text-accent" strokeWidth={1.5} />
+              <MessageCircleQuestion className="h-4 w-4 text-accent" strokeWidth={1.6} />
               <span className="hidden whitespace-nowrap sm:inline">Study Guide</span>
             </Button>
 
@@ -252,23 +268,23 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               }}
               aria-label="Replay guided tour"
               title="Guided tour"
-              className="hidden h-9 w-9 shrink-0 items-center justify-center rounded-md border border-border-subtle bg-bg-surface text-text-secondary transition-colors hover:bg-bg-subtle hover:text-text-primary sm:inline-flex"
+              className="liquid-glass hidden h-9 w-9 shrink-0 items-center justify-center rounded-full text-text-secondary transition-colors hover:text-text-primary sm:inline-flex"
             >
-              <Compass className="h-4 w-4" strokeWidth={1.5} />
+              <Compass className="h-4 w-4" strokeWidth={1.6} />
             </button>
 
-            <AccentSwitcher className="hidden 2xl:inline-flex" />
+            <AccentSwitcher className="hidden rounded-full 2xl:inline-flex" />
 
             <button
               type="button"
               onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
               aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
-              className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-border-subtle bg-bg-surface text-text-secondary transition-colors hover:bg-bg-subtle hover:text-text-primary sm:h-9 sm:w-9"
+              className="liquid-glass inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-text-secondary transition-colors hover:text-text-primary sm:h-9 sm:w-9"
             >
               {theme === "dark" ? (
-                <Sun className="h-4 w-4" strokeWidth={1.5} />
+                <Sun className="h-4 w-4" strokeWidth={1.6} />
               ) : (
-                <Moon className="h-4 w-4" strokeWidth={1.5} />
+                <Moon className="h-4 w-4" strokeWidth={1.6} />
               )}
             </button>
 
@@ -277,11 +293,11 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               aria-label="Settings"
               title="Settings"
               className={cn(
-                "inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-border-subtle bg-bg-surface text-text-secondary transition-colors hover:bg-bg-subtle hover:text-text-primary sm:h-9 sm:w-9",
-                pathname === "/settings" && "border-border-strong text-text-primary"
+                "liquid-glass inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-text-secondary transition-colors hover:text-text-primary sm:h-9 sm:w-9",
+                pathname === "/settings" && "text-text-primary"
               )}
             >
-              <Settings className="h-4 w-4" strokeWidth={1.5} />
+              <Settings className="h-4 w-4" strokeWidth={1.6} />
             </Link>
 
             <button
@@ -289,9 +305,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               onClick={handleLogout}
               aria-label="Sign out"
               title="Sign out"
-              className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-border-subtle bg-bg-surface text-text-secondary transition-colors hover:bg-bg-subtle hover:text-text-primary sm:h-9 sm:w-9"
+              className="liquid-glass inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-text-secondary transition-colors hover:text-text-primary sm:h-9 sm:w-9"
             >
-              <LogOut className="h-4 w-4" strokeWidth={1.5} />
+              <LogOut className="h-4 w-4" strokeWidth={1.6} />
             </button>
           </div>
         </div>
@@ -306,13 +322,13 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 key={item.href}
                 href={item.href}
                 className={cn(
-                  "inline-flex shrink-0 items-center gap-1.5 rounded-md px-2.5 py-1 transition-colors",
+                  "inline-flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1 transition-colors",
                   active
                     ? "bg-accent-soft font-medium text-accent"
                     : "text-text-secondary hover:bg-bg-subtle"
                 )}
               >
-                <Icon className="h-3.5 w-3.5" strokeWidth={1.5} />
+                <Icon className="h-3.5 w-3.5" strokeWidth={1.6} />
                 <span>{item.label}</span>
               </Link>
             );
@@ -321,40 +337,42 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             <Link
               href="/profile"
               className={cn(
-                "ml-auto inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-full border border-border-subtle bg-bg-surface px-2.5 py-0.5 text-[11px]",
-                pathname === "/profile" && "border-accent text-accent"
+                "liquid-glass ml-auto inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-full px-2.5 py-0.5 text-[11px]",
+                pathname === "/profile" && "text-accent"
               )}
             >
               <span>{profile.currentStreak}d</span>
-              <span className="font-medium text-text-primary tabular-nums">{profile.xp} XP</span>
+              <span className="font-mono font-medium tabular-nums text-text-primary">
+                {profile.xp} XP
+              </span>
             </Link>
           ) : null}
         </div>
       </header>
 
-      <main className="mx-auto max-w-7xl px-4 pb-8 pt-6 sm:px-6">{children}</main>
+      <main className="mx-auto max-w-7xl px-4 pb-10 pt-8 sm:px-6">{children}</main>
 
-      <footer className="mx-auto max-w-7xl border-t border-border-subtle/70 px-4 pb-24 pt-5 text-xs text-text-muted sm:px-6 lg:pb-8">
+      <footer className="mx-auto max-w-7xl border-t border-border-subtle/70 px-4 pb-28 pt-6 text-xs text-text-muted sm:px-6 lg:pb-10">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <span>{BRAND.name} · Made by Vismay</span>
-          <div className="flex flex-wrap items-center gap-4">
-            <Link href="/about" className="hover:text-text-primary">
+          <span>{BRAND.name}</span>
+          <div className="flex flex-wrap items-center gap-5">
+            <Link href="/about" className="transition-colors hover:text-text-primary">
               About
             </Link>
-            <Link href="/credits" className="hover:text-text-primary">
+            <Link href="/credits" className="transition-colors hover:text-text-primary">
               Credits
             </Link>
-            <Link href="/corrections" className="hover:text-text-primary">
+            <Link href="/corrections" className="transition-colors hover:text-text-primary">
               Corrections
             </Link>
           </div>
         </div>
       </footer>
 
-      {/* Mobile & tablet bottom navigation bar (< 1024px) */}
+      {/* Floating Frosted Mobile Dock (< 1024px) */}
       <nav
         aria-label="Mobile navigation"
-        className="glass-surface fixed inset-x-0 bottom-0 z-30 flex items-center justify-around border-t border-border-subtle py-2 lg:hidden"
+        className="liquid-glass fixed inset-x-3 bottom-3 z-30 flex items-center justify-around rounded-2xl py-2 shadow-floating lg:hidden"
       >
         {NAV_ITEMS.map((item) => {
           const active = pathname === item.href || pathname.startsWith(`${item.href}/`);
@@ -364,11 +382,11 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               key={item.href}
               href={item.href}
               className={cn(
-                "flex flex-col items-center gap-0.5 px-2 py-1 text-[11px]",
-                active ? "text-accent font-medium" : "text-text-secondary"
+                "flex min-h-[44px] flex-col items-center justify-center gap-0.5 px-2.5 py-1 text-[11px] transition-colors",
+                active ? "font-medium text-accent" : "text-text-secondary"
               )}
             >
-              <Icon className="h-4 w-4" strokeWidth={1.5} />
+              <Icon className="h-4 w-4" strokeWidth={1.6} />
               <span>{item.label}</span>
             </Link>
           );

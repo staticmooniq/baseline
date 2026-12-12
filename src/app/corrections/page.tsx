@@ -7,6 +7,7 @@ import { ArrowLeft, CheckCircle2 } from "lucide-react";
 import { BRAND } from "@/lib/brand";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
+import { ScrollProgressBar } from "@/components/motion/primitives";
 
 interface CorrectionsResponse {
   corrections: Array<{
@@ -31,12 +32,13 @@ export default function CorrectionsPage() {
 
   return (
     <div className="min-h-screen bg-bg-canvas text-text-primary">
+      <ScrollProgressBar ariaLabel="Corrections page scroll progress" />
       <header className="glass-surface sticky top-0 z-30 border-b border-border-subtle">
         <div className="mx-auto flex h-16 max-w-4xl items-center justify-between px-4 sm:px-6">
           <Link href="/" className="text-sm font-semibold tracking-tight text-text-primary">
             {BRAND.name}
           </Link>
-          <div className="flex items-center gap-3 text-xs">
+          <div className="flex items-center gap-4 text-xs">
             <Link href="/about" className="text-text-secondary hover:text-text-primary">
               About
             </Link>
@@ -47,20 +49,20 @@ export default function CorrectionsPage() {
         </div>
       </header>
 
-      <main className="mx-auto max-w-4xl space-y-8 px-4 py-12 sm:px-6">
+      <main className="mx-auto max-w-4xl space-y-8 px-4 py-14 sm:px-6">
         <Link
           href="/about"
-          className="inline-flex items-center gap-1.5 text-xs text-text-secondary hover:text-text-primary"
+          className="liquid-glass inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 font-mono text-[11px] text-text-secondary transition-colors hover:text-text-primary"
         >
-          <ArrowLeft className="h-3.5 w-3.5" strokeWidth={1.5} />
+          <ArrowLeft className="h-3.5 w-3.5" strokeWidth={1.6} />
           Back to About
         </Link>
 
-        <section className="space-y-2 border-b border-border-subtle pb-6">
-          <h1 className="text-2xl font-semibold tracking-tight text-text-primary sm:text-3xl">
+        <section className="space-y-3 border-b border-border-subtle pb-8">
+          <h1 className="text-3xl font-medium tracking-[-0.04em] text-text-primary sm:text-4xl">
             Public corrections log
           </h1>
-          <p className="text-sm text-text-secondary">
+          <p className="text-sm text-text-secondary sm:text-base">
             When a learner spots a typo, unclear explanation, or outdated number in any lesson, we
             review it and log the fix openly here.
           </p>
@@ -72,7 +74,7 @@ export default function CorrectionsPage() {
             <Skeleton className="h-24 w-full" />
           </div>
         ) : isError || !data ? (
-          <div className="rounded-xl border border-border-subtle bg-bg-surface p-8 text-center">
+          <div className="liquid-glass rounded-2xl p-8 text-center">
             <p className="text-sm text-text-secondary">
               We couldn&apos;t load the corrections log right now.
             </p>
@@ -81,8 +83,8 @@ export default function CorrectionsPage() {
             </Button>
           </div>
         ) : data.corrections.length === 0 ? (
-          <div className="rounded-2xl border border-border-subtle bg-bg-surface p-8 text-center">
-            <CheckCircle2 className="mx-auto h-6 w-6 text-gain" strokeWidth={1.5} />
+          <div className="liquid-glass rounded-2xl p-10 text-center">
+            <CheckCircle2 className="mx-auto h-6 w-6 text-gain" strokeWidth={1.6} />
             <p className="mt-3 text-sm font-medium text-text-primary">No corrections logged yet</p>
             <p className="mt-1 text-xs text-text-secondary">
               Use &ldquo;Report a mistake&rdquo; inside any lesson if you spot something we should
@@ -90,17 +92,17 @@ export default function CorrectionsPage() {
             </p>
           </div>
         ) : (
-          <div className="divide-y divide-border-subtle rounded-2xl border border-border-subtle bg-bg-surface">
+          <div className="liquid-glass divide-y divide-border-subtle rounded-2xl">
             {data.corrections.map((c) => (
-              <div key={c.id} className="space-y-2 p-5">
+              <div key={c.id} className="space-y-2 p-6">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <Link
                     href={`/learn/lessons/${c.lessonSlug}`}
-                    className="text-sm font-semibold text-accent hover:underline"
+                    className="text-sm font-medium text-accent hover:underline"
                   >
                     {c.lessonTitle}
                   </Link>
-                  <span className="text-xs text-text-muted tabular-nums">
+                  <span className="font-mono text-xs tabular-nums text-text-muted">
                     Updated{" "}
                     {new Date(c.resolvedAt).toLocaleDateString("en-IN", {
                       year: "numeric",

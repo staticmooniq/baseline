@@ -283,18 +283,18 @@ export default function AdminPage() {
 
   return (
     <div className="min-w-0 space-y-8">
-      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-border-subtle pb-5">
+      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-border-subtle pb-6">
         <div className="min-w-0">
-          <div className="inline-flex items-center gap-1.5 text-xs font-medium text-accent">
-            <ShieldCheck className="h-4 w-4" strokeWidth={1.5} />
+          <div className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-accent">
+            <ShieldCheck className="h-4 w-4" strokeWidth={1.6} />
             Admin Panel
           </div>
-          <h1 className="mt-1 text-2xl font-semibold tracking-tight text-text-primary">
+          <h1 className="mt-2 text-3xl font-medium tracking-[-0.04em] text-text-primary">
             Operations &amp; Curriculum
           </h1>
         </div>
 
-        <div className="flex max-w-full flex-wrap gap-1 rounded-lg border border-border-subtle bg-bg-surface p-1 text-xs">
+        <div className="liquid-glass flex max-w-full flex-wrap gap-1 rounded-full p-1 text-xs">
           {[
             { id: "inbox", label: "Request inbox" },
             { id: "curriculum", label: "Courses & lessons" },
@@ -309,7 +309,7 @@ export default function AdminPage() {
               type="button"
               onClick={() => setTab(t.id as typeof tab)}
               className={cn(
-                "rounded-md px-3 py-1.5 font-medium transition-colors",
+                "rounded-full px-3.5 py-1.5 font-medium transition-colors",
                 tab === t.id
                   ? "bg-bg-elevated text-text-primary shadow-surface"
                   : "text-text-secondary hover:text-text-primary"
@@ -348,10 +348,10 @@ export default function AdminPage() {
           ].map((m) => (
             <div
               key={m.label}
-              className="rounded-xl border border-border-subtle bg-bg-surface p-3.5"
+              className="liquid-glass rounded-2xl p-4"
             >
-              <span className="text-text-muted">{m.label}</span>
-              <p className="mt-1 tabular-nums text-xl font-semibold text-text-primary">{m.val}</p>
+              <span className="font-mono text-[11px] text-text-muted">{m.label}</span>
+              <p className="mt-1 tabular-nums text-2xl font-medium text-text-primary">{m.val}</p>
             </div>
           ))}
         </div>

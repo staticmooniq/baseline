@@ -101,61 +101,68 @@ export function TutorDrawer() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
+            transition={{ duration: 0.25 }}
             onClick={() => setOpen(false)}
-            className="fixed inset-0 z-40 bg-black/45 backdrop-blur-xs"
+            className="fixed inset-0 z-40 bg-black/60 backdrop-blur-sm"
+            aria-hidden="true"
           />
           <motion.aside
-            role="dialog"
-            aria-label="Study Guide"
             initial={{ x: "100%" }}
             animate={{ x: 0 }}
             exit={{ x: "100%" }}
-            transition={{ type: "spring", stiffness: 340, damping: 32 }}
-            className="glass-modal fixed inset-y-0 right-0 z-50 flex w-full max-w-md flex-col border-l border-border-strong shadow-floating"
+            transition={{ duration: 0.42, ease: [0.32, 0.72, 0, 1] }}
+            aria-label="Plain-language Study Guide"
+            className="glass-modal liquid-glass fixed inset-y-0 right-0 z-50 flex w-full max-w-md flex-col shadow-floating"
           >
             <div className="flex items-center justify-between border-b border-border-subtle px-5 py-4">
-              <div className="flex items-center gap-2.5">
-                <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-accent-soft text-accent">
-                  <BookOpen className="h-4 w-4" strokeWidth={1.5} />
+              <div className="flex items-center gap-3">
+                <div className="flex h-9 w-9 items-center justify-center rounded-full bg-accent-soft text-accent">
+                  <BookOpen className="h-4 w-4" strokeWidth={1.6} />
                 </div>
                 <div>
                   <h2 className="text-sm font-semibold text-text-primary">Study Guide</h2>
-                  <p className="text-xs text-text-muted">Plain-language explanations</p>
+                  <p className="font-mono text-[10px] uppercase tracking-wider text-text-muted">
+                    Explains terms · Never tells you to buy or sell
+                  </p>
                 </div>
               </div>
               <button
                 type="button"
-                aria-label="Close study guide"
                 onClick={() => setOpen(false)}
-                className="rounded-md p-1.5 text-text-muted transition-colors hover:bg-bg-subtle hover:text-text-primary"
+                aria-label="Close study guide"
+                className="rounded-full p-1.5 text-text-muted transition-colors hover:bg-bg-subtle hover:text-text-primary"
               >
-                <X className="h-4 w-4" strokeWidth={1.5} />
+                <X className="h-4 w-4" strokeWidth={1.6} />
               </button>
             </div>
 
-            <div className="flex-1 space-y-4 overflow-y-auto px-5 py-4">
-              {messages.map((m) => (
+            <div className="flex-1 space-y-4 overflow-y-auto px-5 py-5">
+              {messages.map((msg) => (
                 <div
-                  key={m.id}
-                  className={
-                    m.role === "user"
-                      ? "ml-8 rounded-xl bg-accent px-4 py-2.5 text-sm text-accent-contrast"
-                      : "mr-4 rounded-xl border border-border-subtle bg-bg-surface/90 px-4 py-3 text-sm text-text-primary"
-                  }
+                  key={msg.id}
+                  className={msg.role === "user" ? "flex justify-end" : "space-y-2.5"}
                 >
-                  <p className="whitespace-pre-line leading-relaxed">{m.text}</p>
-                  {m.role === "guide" && m.suggestions && m.suggestions.length > 0 ? (
-                    <div className="mt-3 flex flex-wrap gap-1.5">
-                      {m.suggestions.map((sug) => (
+                  <div
+                    className={
+                      msg.role === "user"
+                        ? "max-w-[82%] rounded-2xl bg-accent px-4 py-2.5 text-sm text-accent-contrast"
+                        : "max-w-[92%] rounded-2xl border border-border-subtle bg-bg-surface/90 px-4 py-3 text-sm leading-relaxed text-text-primary"
+                    }
+                  >
+                    <p className="whitespace-pre-line">{msg.text}</p>
+                  </div>
+                  {msg.role === "guide" && msg.suggestions && msg.suggestions.length > 0 ? (
+                    <div className="flex flex-wrap gap-1.5">
+                      {msg.suggestions.map((s) => (
                         <button
-                          key={sug}
+                          key={s}
                           type="button"
                           onClick={() =>
-                            sendQuestion(sug, sug.toLowerCase().includes("quiz") ? "quiz" : "qna")
+                            sendQuestion(s, s.toLowerCase().includes("quiz") ? "quiz" : "qna")
                           }
-                          className="rounded-full border border-border-subtle bg-bg-elevated px-2.5 py-1 text-xs text-text-secondary transition-colors hover:border-border-strong hover:text-text-primary"
+                          className="rounded-full border border-border-subtle bg-bg-elevated/80 px-3 py-1 text-xs text-text-secondary transition-colors hover:border-border-strong hover:text-text-primary"
                         >
-                          {sug}
+                          {s}
                         </button>
                       ))}
                     </div>
@@ -163,46 +170,32 @@ export function TutorDrawer() {
                 </div>
               ))}
               {loading ? (
-                <div className="mr-8 rounded-xl border border-border-subtle bg-bg-surface px-4 py-3 text-xs text-text-muted">
-                  Looking that up for you...
+                <div className="flex items-center gap-2 text-xs text-text-muted">
+                  <MessageSquare className="h-3.5 w-3.5 animate-pulse" />
+                  <span>Thinking in plain English...</span>
                 </div>
               ) : null}
             </div>
 
-            <div className="border-t border-border-subtle px-5 py-3">
+            <div className="border-t border-border-subtle px-5 py-4">
               <form
                 onSubmit={(e) => {
                   e.preventDefault();
                   sendQuestion(input);
                 }}
-                className="flex items-center gap-2"
+                className="flex gap-2"
               >
                 <Input
                   value={input}
                   onChange={(e) => setInput(e.target.value)}
-                  placeholder="Ask about a word, lesson, or order..."
-                  aria-label="Ask the study guide"
+                  placeholder="Ask e.g. 'What is a market order?'"
+                  aria-label="Ask the study guide a question"
                 />
-                <Button
-                  type="submit"
-                  size="icon"
-                  disabled={loading || !input.trim()}
-                  aria-label="Send question"
-                >
-                  <Send className="h-4 w-4" strokeWidth={1.5} />
+                <Button type="submit" size="md" disabled={loading || !input.trim()}>
+                  <Send className="h-4 w-4" strokeWidth={1.6} />
                 </Button>
               </form>
-              <div className="mt-2.5 flex items-center justify-between gap-2">
-                <Disclaimer />
-                <button
-                  type="button"
-                  onClick={() => sendQuestion("Quiz me", "quiz")}
-                  className="inline-flex items-center gap-1 text-xs text-accent hover:underline"
-                >
-                  <MessageSquare className="h-3 w-3" strokeWidth={1.5} />
-                  Quick quiz
-                </button>
-              </div>
+              <Disclaimer className="mt-3" />
             </div>
           </motion.aside>
         </>

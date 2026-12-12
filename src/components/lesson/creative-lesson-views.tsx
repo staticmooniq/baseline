@@ -79,7 +79,7 @@ function StoryScenarioWidget({
   const [selected, setSelected] = useState<number | null>(null);
 
   return (
-    <div className="space-y-4 rounded-xl border border-accent/25 bg-bg-surface p-5 shadow-surface">
+    <div className="liquid-glass space-y-4 rounded-2xl p-6 shadow-surface">
       <div className="flex items-center gap-2 text-xs font-medium text-accent">
         <UserCheck className="h-4 w-4" strokeWidth={1.5} />
         <span>{character ? `Interactive story · ${character}` : "What would you do?"}</span>
@@ -130,7 +130,7 @@ function SpotTheScamWidget({
   const [revealed, setRevealed] = useState<boolean>(false);
 
   return (
-    <div className="space-y-4 rounded-xl border border-warning/35 bg-bg-surface p-5 shadow-surface">
+    <div className="liquid-glass space-y-4 rounded-2xl border border-warning/35 p-6 shadow-surface">
       <div className="flex items-center justify-between gap-2">
         <span className="inline-flex items-center gap-1.5 text-xs font-medium text-warning">
           <ShieldAlert className="h-4 w-4" strokeWidth={1.5} />
@@ -171,7 +171,7 @@ function MythVsFactCards({ cards }: { cards: MythCard[] }) {
   const [flipped, setFlipped] = useState<Record<number, boolean>>({});
 
   return (
-    <div className="space-y-3 rounded-xl border border-border-subtle bg-bg-surface p-5">
+    <div className="liquid-glass space-y-3 rounded-2xl p-6 shadow-surface">
       <div className="flex items-center gap-2 text-xs font-medium text-accent">
         <Sparkles className="h-4 w-4" strokeWidth={1.5} />
         <span>Myth vs Fact — Tap each card to check the reality</span>

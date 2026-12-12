@@ -69,7 +69,7 @@ export default function JournalPage() {
 
   if (isError || !data) {
     return (
-      <div className="mx-auto max-w-4xl rounded-xl border border-border-subtle bg-bg-surface p-8 text-center">
+      <div className="liquid-glass mx-auto max-w-4xl rounded-2xl p-8 text-center">
         <p className="text-sm text-text-secondary">We couldn&apos;t load your trade journal.</p>
         <Button size="sm" className="mt-4" onClick={() => refetch()}>
           Try again
@@ -80,28 +80,32 @@ export default function JournalPage() {
 
   return (
     <div className="mx-auto max-w-4xl space-y-8">
-      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-border-subtle pb-5">
+      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-border-subtle pb-6">
         <div>
-          <h1 className="text-2xl font-semibold tracking-tight text-text-primary">Trade Journal</h1>
-          <p className="mt-1 text-sm text-text-secondary">
+          <h1 className="mt-2 text-3xl font-medium tracking-[-0.04em] text-text-primary">
+            Trade Journal
+          </h1>
+          <p className="mt-1.5 text-sm text-text-secondary">
             Writing down why you placed each trade turns every simulated win or mistake into real
             pattern recognition.
           </p>
         </div>
         <Link href="/trade">
-          <Button size="sm">New virtual trade</Button>
+          <Button size="sm" variant="chrome">
+            New virtual trade
+          </Button>
         </Link>
       </div>
 
       {data.entries.length === 0 ? (
-        <div className="rounded-2xl border border-border-subtle bg-bg-surface p-10 text-center">
-          <NotebookPen className="mx-auto h-6 w-6 text-text-muted" strokeWidth={1.5} />
+        <div className="liquid-glass rounded-2xl p-10 text-center">
+          <NotebookPen className="mx-auto h-6 w-6 text-text-muted" strokeWidth={1.6} />
           <p className="mt-3 text-sm text-text-secondary">
             No trade notes yet. When placing your next order in Trade, jot down a sentence in
             &ldquo;Why are you making this trade?&rdquo;
           </p>
           <Link href="/trade">
-            <Button size="sm" className="mt-4">
+            <Button size="sm" variant="chrome" className="mt-4">
               Go to Trade
             </Button>
           </Link>
@@ -113,15 +117,14 @@ export default function JournalPage() {
             const isGain = Number(entry.outcomePnlMinor ?? "0") >= 0;
 
             return (
-              <div
-                key={entry.id}
-                className="rounded-2xl border border-border-subtle bg-bg-surface p-5 shadow-surface"
-              >
+              <div key={entry.id} className="liquid-glass rounded-2xl p-6 shadow-surface">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <span className="font-semibold text-text-primary">{entry.symbol}</span>
+                  <div className="flex flex-wrap items-center gap-2.5">
+                    <span className="font-mono font-semibold text-text-primary">
+                      {entry.symbol}
+                    </span>
                     <Badge>{entry.side === "BUY" ? "Buy" : "Sell"}</Badge>
-                    <span className="text-xs text-text-muted">
+                    <span className="font-mono text-xs text-text-muted">
                       {entry.quantity} units{" "}
                       {entry.fillPriceDisplay ? `at ${entry.fillPriceDisplay}` : ""}
                     </span>
@@ -136,19 +139,19 @@ export default function JournalPage() {
                         Result: {entry.outcomePnlDisplay}
                       </Badge>
                     ) : null}
-                    <span className="text-text-muted">
+                    <span className="font-mono text-text-muted">
                       {new Date(entry.createdAt).toLocaleDateString()}
                     </span>
                   </div>
                 </div>
 
-                <p className="mt-3 text-sm text-text-secondary">
+                <p className="mt-3.5 text-sm text-text-secondary">
                   <strong className="font-medium text-text-primary">Why I placed this: </strong>
                   {entry.reasonText}
                 </p>
 
                 {entry.reflectionPrompt ? (
-                  <div className="mt-4 rounded-xl border border-border-subtle bg-bg-elevated/50 p-4">
+                  <div className="mt-4 rounded-xl border border-border-subtle bg-bg-surface/65 p-4">
                     <p className="text-xs font-medium text-accent">{entry.reflectionPrompt}</p>
                     {entry.reflectionText ? (
                       <p className="mt-2 text-xs leading-relaxed text-text-primary">
@@ -163,7 +166,7 @@ export default function JournalPage() {
                             setDrafts((prev) => ({ ...prev, [entry.id]: e.target.value }))
                           }
                           placeholder="Jot down one takeaway..."
-                          className="h-9 flex-1 rounded-md border border-border-subtle bg-bg-surface px-3 text-xs text-text-primary focus:border-accent focus:outline-none"
+                          className="h-9 flex-1 rounded-lg border border-border-subtle bg-bg-surface px-3 text-xs text-text-primary focus:border-accent focus:outline-none"
                         />
                         <Button
                           size="sm"

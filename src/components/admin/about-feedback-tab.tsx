@@ -2,12 +2,13 @@
 
 import React, { useEffect, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { Check, Save } from "lucide-react";
+import { Check, Plus, Save, Trash2, Upload, User } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Skeleton } from "@/components/ui/skeleton";
+import { DEFAULT_TEAM_MEMBERS, type TeamMember } from "@/lib/about";
 
 interface AdminAboutResponse {
   about: {
@@ -19,7 +20,12 @@ interface AdminAboutResponse {
     originStory: string;
     isStoryApproved: boolean;
     builtNote: string;
-    socialLinksJson: Record<string, string>;
+    socialLinksJson: {
+      website?: string;
+      github?: string;
+      linkedin?: string;
+      teamMembers?: TeamMember[];
+    };
   };
   siteFeedbacks: Array<{
     id: string;
@@ -61,6 +67,7 @@ export function AboutFeedbackAdminTab() {
   const [website, setWebsite] = useState("");
   const [github, setGithub] = useState("");
   const [linkedin, setLinkedin] = useState("");
+  const [teamMembers, setTeamMembers] = useState<TeamMember[]>(DEFAULT_TEAM_MEMBERS);
   const [notice, setNotice] = useState<string | null>(null);
   const [correctionNotes, setCorrectionNotes] = useState<Record<string, string>>({});
 
@@ -76,12 +83,53 @@ export function AboutFeedbackAdminTab() {
       setWebsite(data.about.socialLinksJson?.website ?? "");
       setGithub(data.about.socialLinksJson?.github ?? "");
       setLinkedin(data.about.socialLinksJson?.linkedin ?? "");
+      const existingTeam = data.about.socialLinksJson?.teamMembers;
+      setTeamMembers(
+        Array.isArray(existingTeam) && existingTeam.length > 0
+          ? existingTeam
+          : DEFAULT_TEAM_MEMBERS
+      );
     }
   }, [data]);
+
+  function handleAvatarUpload(memberId: string, file: File | undefined) {
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      const img = new Image();
+      img.onload = () => {
+        const size = 256;
+        const canvas = document.createElement("canvas");
+        canvas.width = size;
+        canvas.height = size;
+        const ctx = canvas.getContext("2d");
+        if (!ctx) return;
+        const minSide = Math.min(img.width, img.height);
+        const sx = (img.width - minSide) / 2;
+        const sy = (img.height - minSide) / 2;
+        ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
+        const compressed = canvas.toDataURL("image/jpeg", 0.82);
+        setTeamMembers((prev) =>
+          prev.map((m) => (m.id === memberId ? { ...m, avatarUrl: compressed } : m))
+        );
+      };
+      img.src = String(reader.result);
+    };
+    reader.readAsDataURL(file);
+  }
 
   async function saveAbout(e: React.FormEvent) {
     e.preventDefault();
     setNotice(null);
+    const cleanedTeam = teamMembers
+      .map((m) => ({
+        ...m,
+        name: m.name.trim() || "Creator",
+        role: m.role.trim(),
+        bio: m.bio.trim(),
+        avatarUrl: m.avatarUrl.trim(),
+      }))
+      .filter((m) => m.name.length > 0);
     const r = await fetch("/api/admin/about", {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
@@ -93,11 +141,16 @@ export function AboutFeedbackAdminTab() {
         originStory,
         isStoryApproved,
         builtNote,
-        socialLinksJson: { website, github, linkedin },
+        socialLinksJson: {
+          website,
+          github,
+          linkedin,
+          teamMembers: cleanedTeam,
+        },
       }),
     });
     if (r.ok) {
-      setNotice("About page updated — live immediately on /about.");
+      setNotice("About page & team profiles updated — live immediately on /about.");
       queryClient.invalidateQueries({ queryKey: ["admin-about"] });
       queryClient.invalidateQueries({ queryKey: ["public-about"] });
     }
@@ -206,6 +259,180 @@ export function AboutFeedbackAdminTab() {
                 onChange={(e) => setLinkedin(e.target.value)}
                 placeholder="https://linkedin.com/in/..."
               />
+            </div>
+          </div>
+
+          {/* Creators & Team Profiles (with profile photos) */}
+          <div className="space-y-3 border-t border-border-subtle pt-4">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h3 className="text-xs font-semibold text-text-primary">
+                  Creators &amp; team profiles
+                </h3>
+                <p className="text-[11px] text-text-muted">
+                  Add everyone building the platform with their description and profile picture.
+                </p>
+              </div>
+              <Button
+                type="button"
+                size="sm"
+                variant="secondary"
+                onClick={() =>
+                  setTeamMembers((prev) => [
+                    ...prev,
+                    {
+                      id: `creator-${Date.now()}`,
+                      name: "New person",
+                      role: "Role or affiliation",
+                      bio: "",
+                      avatarUrl: "",
+                    },
+                  ])
+                }
+              >
+                <Plus className="h-3.5 w-3.5" strokeWidth={1.6} />
+                Add person
+              </Button>
+            </div>
+
+            <div className="space-y-3">
+              {teamMembers.map((member, idx) => (
+                <div
+                  key={member.id}
+                  className="space-y-3 rounded-xl border border-border-subtle bg-bg-elevated/40 p-4"
+                >
+                  <div className="flex flex-wrap items-center justify-between gap-3">
+                    <div className="flex items-center gap-3">
+                      <div className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-full border border-border-strong bg-bg-surface">
+                        {member.avatarUrl ? (
+                          // eslint-disable-next-line @next/next/no-img-element
+                          <img
+                            src={member.avatarUrl}
+                            alt={member.name}
+                            className="h-full w-full object-cover"
+                          />
+                        ) : (
+                          <User className="h-5 w-5 text-text-muted" strokeWidth={1.5} />
+                        )}
+                      </div>
+                      <span className="font-mono text-[11px] text-text-muted">
+                        Person {idx + 1}
+                      </span>
+                    </div>
+
+                    <div className="flex flex-wrap items-center gap-2">
+                      <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-border-subtle bg-bg-surface px-3 py-1.5 text-[11px] font-medium text-text-primary hover:border-border-strong">
+                        <Upload className="h-3 w-3 text-accent" strokeWidth={1.6} />
+                        <span>Upload photo</span>
+                        <input
+                          type="file"
+                          accept="image/*"
+                          className="sr-only"
+                          onChange={(e) => handleAvatarUpload(member.id, e.target.files?.[0])}
+                        />
+                      </label>
+                      {member.avatarUrl ? (
+                        <Button
+                          type="button"
+                          size="sm"
+                          variant="ghost"
+                          onClick={() =>
+                            setTeamMembers((prev) =>
+                              prev.map((m) =>
+                                m.id === member.id ? { ...m, avatarUrl: "" } : m
+                              )
+                            )
+                          }
+                        >
+                          Clear photo
+                        </Button>
+                      ) : null}
+                      {teamMembers.length > 1 ? (
+                        <Button
+                          type="button"
+                          size="sm"
+                          variant="ghost"
+                          aria-label={`Remove ${member.name}`}
+                          onClick={() =>
+                            setTeamMembers((prev) => prev.filter((m) => m.id !== member.id))
+                          }
+                        >
+                          <Trash2 className="h-3.5 w-3.5 text-loss" strokeWidth={1.6} />
+                        </Button>
+                      ) : null}
+                    </div>
+                  </div>
+
+                  <div className="grid gap-3 sm:grid-cols-2">
+                    <div>
+                      <label className="mb-1 block text-[11px] text-text-secondary">Name</label>
+                      <Input
+                        value={member.name}
+                        onChange={(e) =>
+                          setTeamMembers((prev) =>
+                            prev.map((m) =>
+                              m.id === member.id ? { ...m, name: e.target.value } : m
+                            )
+                          )
+                        }
+                      />
+                    </div>
+                    <div>
+                      <label className="mb-1 block text-[11px] text-text-secondary">
+                        Role / College
+                      </label>
+                      <Input
+                        value={member.role}
+                        onChange={(e) =>
+                          setTeamMembers((prev) =>
+                            prev.map((m) =>
+                              m.id === member.id ? { ...m, role: e.target.value } : m
+                            )
+                          )
+                        }
+                      />
+                    </div>
+                  </div>
+
+                  <div>
+                    <label className="mb-1 block text-[11px] text-text-secondary">
+                      Photo URL (optional if uploading above)
+                    </label>
+                    <Input
+                      value={member.avatarUrl.startsWith("data:") ? "" : member.avatarUrl}
+                      placeholder={
+                        member.avatarUrl.startsWith("data:")
+                          ? "Uploaded photo saved cleanly (paste URL to replace)"
+                          : "https://..."
+                      }
+                      onChange={(e) =>
+                        setTeamMembers((prev) =>
+                          prev.map((m) =>
+                            m.id === member.id ? { ...m, avatarUrl: e.target.value } : m
+                          )
+                        )
+                      }
+                    />
+                  </div>
+
+                  <div>
+                    <label className="mb-1 block text-[11px] text-text-secondary">
+                      Short bio / description
+                    </label>
+                    <Textarea
+                      rows={3}
+                      value={member.bio}
+                      onChange={(e) =>
+                        setTeamMembers((prev) =>
+                          prev.map((m) =>
+                            m.id === member.id ? { ...m, bio: e.target.value } : m
+                          )
+                        )
+                      }
+                    />
+                  </div>
+                </div>
+              ))}
             </div>
           </div>
 

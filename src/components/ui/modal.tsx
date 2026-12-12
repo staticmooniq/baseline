@@ -23,16 +23,17 @@ export function Modal({
   return (
     <Dialog.Root open={open} onOpenChange={onOpenChange}>
       <Dialog.Portal>
-        <Dialog.Overlay className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm transition-opacity" />
-        <Dialog.Content
-          className={cn(
-            "glass-modal fixed left-1/2 top-1/2 z-50 w-[calc(100%-2rem)] max-w-lg -translate-x-1/2 -translate-y-1/2 rounded-xl border border-border-strong p-6 shadow-floating focus:outline-none",
-            className
-          )}
-        >
+        <Dialog.Overlay className="fixed inset-0 z-50 bg-black/70 backdrop-blur-md transition-opacity duration-base" />
+        <div className="pointer-events-none fixed inset-0 z-50 flex items-center justify-center p-4">
+          <Dialog.Content
+            className={cn(
+              "glass-modal liquid-glass pointer-events-auto w-full max-w-lg rounded-2xl p-6 shadow-floating focus:outline-none",
+              className
+            )}
+          >
           <div className="flex items-start justify-between gap-4">
             <div>
-              <Dialog.Title className="text-base font-semibold text-text-primary">
+              <Dialog.Title className="text-base font-semibold tracking-tight text-text-primary">
                 {title}
               </Dialog.Title>
               {description ? (
@@ -43,13 +44,14 @@ export function Modal({
             </div>
             <Dialog.Close
               aria-label="Close dialog"
-              className="rounded-md p-1.5 text-text-muted transition-colors hover:bg-bg-subtle hover:text-text-primary"
+              className="rounded-full p-1.5 text-text-muted transition-colors hover:bg-bg-subtle hover:text-text-primary"
             >
               <X className="h-4 w-4" strokeWidth={1.5} />
             </Dialog.Close>
           </div>
-          <div className="mt-4">{children}</div>
-        </Dialog.Content>
+          <div className="mt-5">{children}</div>
+          </Dialog.Content>
+        </div>
       </Dialog.Portal>
     </Dialog.Root>
   );

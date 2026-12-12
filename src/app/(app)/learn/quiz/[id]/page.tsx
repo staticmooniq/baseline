@@ -101,19 +101,22 @@ export default function QuizPage() {
     <div className="mx-auto max-w-2xl space-y-8">
       <Link
         href={quiz.course ? `/learn/${quiz.course.slug}` : "/learn"}
-        className="inline-flex items-center gap-1.5 text-xs text-text-secondary hover:text-text-primary"
+        className="liquid-glass inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 font-mono text-[11px] text-text-secondary transition-colors hover:text-text-primary"
       >
-        <ArrowLeft className="h-3.5 w-3.5" strokeWidth={1.5} />
+        <ArrowLeft className="h-3.5 w-3.5" strokeWidth={1.6} />
         Back to {quiz.course?.title ?? "courses"}
       </Link>
 
-      <div className="border-b border-border-subtle pb-5">
-        <h1 className="text-2xl font-semibold tracking-tight text-text-primary">{quiz.title}</h1>
-        <p className="mt-1 text-sm text-text-secondary">{quiz.description}</p>
+      <div className="border-b border-border-subtle pb-6">
+        <p className="mono-eyebrow text-accent">[ KNOWLEDGE CHECK ]</p>
+        <h1 className="mt-2 text-2xl font-medium tracking-[-0.03em] text-text-primary sm:text-3xl">
+          {quiz.title}
+        </h1>
+        <p className="mt-1.5 text-sm text-text-secondary">{quiz.description}</p>
       </div>
 
       {result ? (
-        <div className="flex items-center gap-4 rounded-2xl border border-border-subtle bg-bg-surface p-5">
+        <div className="liquid-glass flex items-center gap-4 rounded-2xl p-6 shadow-floating">
           {result.passed ? <SuccessCheck className="h-10 w-10 shrink-0 text-gain" /> : null}
           <div>
             <p className="text-base font-semibold text-text-primary">
@@ -125,7 +128,7 @@ export default function QuizPage() {
       ) : null}
 
       {error ? (
-        <div className="rounded-lg border border-loss/30 bg-loss-soft px-4 py-3 text-xs text-loss">
+        <div className="rounded-xl border border-loss/30 bg-loss-soft px-4 py-3 text-xs text-loss">
           {error}
         </div>
       ) : null}
@@ -134,7 +137,7 @@ export default function QuizPage() {
         {quiz.questions.map((q, idx) => {
           const fb = result?.feedback.find((f) => f.questionId === q.id);
           return (
-            <div key={q.id} className="rounded-2xl border border-border-subtle bg-bg-surface p-5">
+            <div key={q.id} className="liquid-glass rounded-2xl p-6">
               <p className="text-sm font-medium text-text-primary">
                 <span className="mr-2 font-mono text-xs text-text-muted">Q{idx + 1}.</span>
                 {q.prompt}
@@ -159,8 +162,8 @@ export default function QuizPage() {
                           : isWrongChosen
                             ? "border-loss bg-loss-soft text-text-primary"
                             : chosen
-                              ? "border-accent bg-accent-soft text-text-primary font-medium"
-                              : "border-border-subtle bg-bg-elevated/40 text-text-secondary hover:border-border-strong"
+                              ? "border-accent bg-accent-soft font-medium text-text-primary"
+                              : "border-border-subtle bg-bg-surface/65 text-text-secondary hover:border-border-strong"
                       )}
                     >
                       <span>{opt}</span>
@@ -172,7 +175,7 @@ export default function QuizPage() {
               </div>
 
               {fb ? (
-                <p className="mt-3 rounded-lg bg-bg-elevated px-3.5 py-2.5 text-xs leading-relaxed text-text-secondary">
+                <p className="mt-3 rounded-xl bg-bg-elevated px-3.5 py-2.5 text-xs leading-relaxed text-text-secondary">
                   {fb.explanation}
                 </p>
               ) : null}
@@ -200,12 +203,12 @@ export default function QuizPage() {
                 </Link>
               ) : null}
               <Link href="/trade">
-                <Button>Try practising in Trade</Button>
+                <Button variant="chrome">Try practising in Trade</Button>
               </Link>
             </div>
           </>
         ) : (
-          <Button onClick={submitQuiz} disabled={!allAnswered || submitting}>
+          <Button variant="chrome" onClick={submitQuiz} disabled={!allAnswered || submitting}>
             {submitting ? "Checking answers..." : "Submit quiz"}
           </Button>
         )}

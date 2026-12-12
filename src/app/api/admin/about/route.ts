@@ -1,11 +1,19 @@
 import { NextRequest } from "next/server";
-import { FeedbackResolutionStatus } from "@prisma/client";
+import { FeedbackResolutionStatus, type Prisma } from "@prisma/client";
 import { z } from "zod";
 import { prisma } from "@/lib/db";
 import { requireAdminUser } from "@/lib/auth/admin";
 import { verifyRequestOrigin } from "@/lib/auth/session";
 import { ensureAboutContent } from "@/lib/about";
 import { jsonError, jsonOk, serverError } from "@/lib/api-response";
+
+const teamMemberSchema = z.object({
+  id: z.string().trim().min(1).max(60),
+  name: z.string().trim().min(1).max(80),
+  role: z.string().trim().max(140).default(""),
+  bio: z.string().trim().max(800).default(""),
+  avatarUrl: z.string().trim().max(220_000).default(""),
+});
 
 const aboutUpdateSchema = z.object({
   headline: z.string().trim().min(3),
@@ -15,7 +23,15 @@ const aboutUpdateSchema = z.object({
   originStory: z.string().trim().min(10),
   isStoryApproved: z.boolean(),
   builtNote: z.string().trim().min(5),
-  socialLinksJson: z.record(z.string(), z.string()).optional(),
+  socialLinksJson: z
+    .object({
+      website: z.string().optional(),
+      github: z.string().optional(),
+      linkedin: z.string().optional(),
+      teamMembers: z.array(teamMemberSchema).max(12).optional(),
+    })
+    .passthrough()
+    .optional(),
 });
 
 const resolveFeedbackSchema = z.object({
@@ -95,7 +111,9 @@ export async function PATCH(req: NextRequest) {
         originStory: parsed.data.originStory,
         isStoryApproved: parsed.data.isStoryApproved,
         builtNote: parsed.data.builtNote,
-        ...(parsed.data.socialLinksJson ? { socialLinksJson: parsed.data.socialLinksJson } : {}),
+        ...(parsed.data.socialLinksJson
+          ? { socialLinksJson: parsed.data.socialLinksJson as Prisma.InputJsonValue }
+          : {}),
         updatedById: admin.id,
       },
     });

@@ -8,6 +8,7 @@ import { BRAND } from "@/lib/brand";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Disclaimer } from "@/components/disclaimer";
+import { HeroMarketWave } from "@/components/motion/primitives";
 
 export default function LoginPage() {
   const router = useRouter();
@@ -53,18 +54,25 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="flex min-h-screen flex-col justify-between bg-bg-canvas px-4 py-8 sm:px-6">
-      <div className="mx-auto w-full max-w-md">
+    <div className="relative flex min-h-screen flex-col justify-between overflow-hidden bg-bg-canvas px-4 py-8 sm:px-6">
+      <div className="pointer-events-none fixed inset-0 opacity-35" aria-hidden="true">
+        <HeroMarketWave />
+        <div className="absolute inset-0 bg-gradient-to-b from-bg-canvas via-bg-canvas/70 to-bg-canvas" />
+      </div>
+
+      <div className="relative z-10 mx-auto w-full max-w-md pt-4">
         <Link
           href="/"
-          className="inline-flex items-center gap-1.5 text-xs text-text-secondary hover:text-text-primary"
+          className="liquid-glass inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 font-mono text-[11px] text-text-secondary transition-colors hover:text-text-primary"
         >
-          <ArrowLeft className="h-3.5 w-3.5" strokeWidth={1.5} />
+          <ArrowLeft className="h-3.5 w-3.5" strokeWidth={1.6} />
           Back to {BRAND.name}
         </Link>
 
-        <div className="mt-8 rounded-2xl border border-border-subtle bg-bg-surface p-6 shadow-surface sm:p-8">
-          <h1 className="text-xl font-semibold tracking-tight text-text-primary">Welcome back</h1>
+        <div className="liquid-glass glass-modal hero-appear mt-8 rounded-2xl p-6 shadow-floating sm:p-9">
+          <h1 className="mt-2 text-2xl font-medium tracking-[-0.03em] text-text-primary sm:text-3xl">
+            Welcome <em className="editorial-serif text-text-secondary">back</em>
+          </h1>
           <p className="mt-1.5 text-sm text-text-secondary">
             Pick up your courses and virtual portfolio right where you left off.
           </p>
@@ -72,7 +80,7 @@ export default function LoginPage() {
           {error ? (
             <div
               role="alert"
-              className="mt-4 rounded-lg border border-loss/30 bg-loss-soft px-3.5 py-2.5 text-xs text-loss"
+              className="mt-4 rounded-xl border border-loss/30 bg-loss-soft px-3.5 py-2.5 text-xs text-loss"
             >
               {error}
             </div>
@@ -115,7 +123,7 @@ export default function LoginPage() {
               />
             </div>
 
-            <Button type="submit" className="w-full" disabled={loading}>
+            <Button type="submit" variant="chrome" size="lg" className="w-full" disabled={loading}>
               {loading ? "Signing in..." : "Sign in"}
             </Button>
           </form>
@@ -123,14 +131,14 @@ export default function LoginPage() {
           {googleEnabled ? (
             <div className="mt-4">
               <a href="/api/auth/google">
-                <Button type="button" variant="secondary" className="w-full">
+                <Button type="button" variant="secondary" className="w-full rounded-full">
                   Continue with Google
                 </Button>
               </a>
             </div>
           ) : null}
 
-          <p className="mt-5 text-center text-xs text-text-secondary">
+          <p className="mt-6 text-center text-xs text-text-secondary">
             New to {BRAND.name}?{" "}
             <Link href="/auth/signup" className="font-medium text-accent hover:underline">
               Create a free account
@@ -138,7 +146,7 @@ export default function LoginPage() {
           </p>
         </div>
 
-        <div className="mt-5 flex justify-center">
+        <div className="mt-6 flex justify-center">
           <Disclaimer />
         </div>
       </div>

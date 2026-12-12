@@ -216,18 +216,18 @@ export function PriceChart({
   }, [candles, theme, chartType, timeframe, activeIndicators, smaData, emaData]);
 
   return (
-    <div className="rounded-xl border border-border-subtle bg-bg-surface p-4 shadow-surface">
+    <div className="liquid-glass rounded-2xl p-5 shadow-surface sm:p-6">
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-        <div className="flex items-center gap-1 rounded-lg bg-bg-elevated p-1">
+        <div className="liquid-glass flex items-center gap-1 rounded-full p-1">
           {TIMEFRAMES.map((tf) => (
             <button
               key={tf}
               type="button"
               onClick={() => onTimeframeChange(tf)}
               className={cn(
-                "rounded-md px-2.5 py-1 text-xs font-medium transition-colors",
+                "rounded-full px-3 py-1 font-mono text-[11px] font-medium transition-colors",
                 timeframe === tf
-                  ? "bg-bg-surface text-text-primary shadow-surface"
+                  ? "bg-bg-elevated text-text-primary shadow-surface"
                   : "text-text-secondary hover:text-text-primary"
               )}
             >
@@ -238,7 +238,7 @@ export function PriceChart({
 
         <div className="flex items-center gap-3">
           {hoverInfo ? (
-            <span className="tabular-nums text-xs text-text-secondary">
+            <span className="font-mono text-xs tabular-nums text-text-secondary">
               {hoverInfo.time} · {currencySymbol}
               {hoverInfo.price.toLocaleString()}
             </span>
@@ -246,15 +246,15 @@ export function PriceChart({
           <div
             role="group"
             aria-label="Chart view style"
-            className="flex items-center gap-1 rounded-lg bg-bg-elevated p-1"
+            className="liquid-glass flex items-center gap-1 rounded-full p-1"
           >
             <button
               type="button"
               onClick={() => setChartType("candle")}
               className={cn(
-                "rounded-md px-2.5 py-1 text-xs font-medium transition-colors",
+                "rounded-full px-3 py-1 text-xs font-medium transition-colors",
                 chartType === "candle"
-                  ? "bg-bg-surface text-text-primary shadow-surface"
+                  ? "bg-bg-elevated text-text-primary shadow-surface"
                   : "text-text-secondary hover:text-text-primary"
               )}
             >
@@ -264,9 +264,9 @@ export function PriceChart({
               type="button"
               onClick={() => setChartType("line")}
               className={cn(
-                "rounded-md px-2.5 py-1 text-xs font-medium transition-colors",
+                "rounded-full px-3 py-1 text-xs font-medium transition-colors",
                 chartType === "line"
-                  ? "bg-bg-surface text-text-primary shadow-surface"
+                  ? "bg-bg-elevated text-text-primary shadow-surface"
                   : "text-text-secondary hover:text-text-primary"
               )}
             >

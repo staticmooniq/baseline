@@ -91,15 +91,17 @@ export default function SettingsPage() {
 
   return (
     <div className="mx-auto max-w-2xl space-y-8">
-      <div className="border-b border-border-subtle pb-5">
-        <h1 className="text-2xl font-semibold tracking-tight text-text-primary">Settings</h1>
-        <p className="mt-1 text-sm text-text-secondary">
+      <div className="border-b border-border-subtle pb-6">
+        <h1 className="mt-2 text-3xl font-medium tracking-[-0.04em] text-text-primary">
+          Settings
+        </h1>
+        <p className="mt-1.5 text-sm text-text-secondary">
           Adjust appearance, practice hours, and manage your data.
         </p>
       </div>
 
       {/* Appearance & Tour */}
-      <section className="space-y-4 rounded-2xl border border-border-subtle bg-bg-surface p-5">
+      <section className="liquid-glass space-y-4 rounded-2xl p-6 shadow-surface">
         <div className="flex items-center justify-between gap-4">
           <div>
             <h2 className="text-sm font-medium text-text-primary">Appearance</h2>
@@ -149,7 +151,7 @@ export default function SettingsPage() {
       </section>
 
       {/* Start Over & Privacy (DPDP/GDPR) */}
-      <section className="space-y-4 rounded-2xl border border-border-subtle bg-bg-surface p-5">
+      <section className="liquid-glass space-y-4 rounded-2xl p-6 shadow-surface">
         <div className="flex items-center justify-between gap-4">
           <div>
             <h2 className="text-sm font-medium text-text-primary">Download my data</h2>
@@ -192,7 +194,7 @@ export default function SettingsPage() {
         </div>
       </section>
 
-      <section className="space-y-3 rounded-2xl border border-border-subtle bg-bg-surface p-6">
+      <section className="liquid-glass space-y-3 rounded-2xl p-6 shadow-surface">
         <h2 className="text-sm font-medium text-text-primary">About, sources &amp; transparency</h2>
         <p className="text-xs text-text-secondary">
           Read the story behind idkStock, open source licences, and the public corrections log.

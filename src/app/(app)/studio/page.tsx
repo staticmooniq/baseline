@@ -367,20 +367,19 @@ function StudioContent() {
   return (
     <div className="space-y-8">
       {/* Header */}
-      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-border-subtle pb-6">
+      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-border-subtle pb-7">
         <div>
-          <span className="text-xs font-medium text-accent">Portfolio Studio</span>
-          <h1 className="mt-1 text-2xl font-semibold tracking-tight text-text-primary sm:text-3xl">
-            Design your ideal portfolio
+          <h1 className="mt-2 text-3xl font-medium tracking-[-0.04em] text-text-primary sm:text-4xl">
+            Design your <em className="editorial-serif text-text-secondary">ideal</em> portfolio
           </h1>
-          <p className="mt-1 text-sm text-text-secondary">
+          <p className="mt-1.5 text-sm text-text-secondary">
             Define what a good portfolio means to you, compare it against your real simulated one,
             or request a custom educational design.
           </p>
         </div>
 
-        <div className="flex flex-col items-start gap-2 sm:items-end">
-          <div className="flex rounded-lg border border-border-subtle bg-bg-surface p-1 text-xs">
+        <div className="flex flex-col items-start gap-2.5 sm:items-end">
+          <div className="liquid-glass flex rounded-full p-1 text-xs">
             {[
               { id: "builder", label: "My ideal portfolio" },
               { id: "compare", label: "How mine really looks" },
@@ -391,7 +390,7 @@ function StudioContent() {
                 type="button"
                 onClick={() => setTab(t.id as typeof tab)}
                 className={cn(
-                  "rounded-md px-3 py-1.5 font-medium transition-colors",
+                  "rounded-full px-3.5 py-1.5 font-medium transition-colors",
                   tab === t.id
                     ? "bg-bg-elevated text-text-primary shadow-surface"
                     : "text-text-secondary hover:text-text-primary"
@@ -408,7 +407,7 @@ function StudioContent() {
       {/* TAB 1: My Ideal Portfolio Builder + Saved Blueprints */}
       {tab === "builder" ? (
         <div className="grid gap-8 lg:grid-cols-[1.2fr_1fr] lg:items-start">
-          <div className="rounded-2xl border border-border-subtle bg-bg-surface p-6 shadow-surface">
+          <div className="liquid-glass rounded-2xl p-6 shadow-floating sm:p-7">
             <div className="flex items-center justify-between text-xs text-text-muted">
               <span>Step-by-step builder</span>
               <span className="tabular-nums">
@@ -786,7 +785,7 @@ function StudioContent() {
                 }))}
             />
 
-            <div className="rounded-2xl border border-border-subtle bg-bg-surface p-5">
+            <div className="liquid-glass rounded-2xl p-6 shadow-surface">
               <h2 className="text-sm font-semibold text-text-primary">Your saved blueprints</h2>
               {(blueprintsQuery.data?.blueprints ?? []).length === 0 ? (
                 <p className="mt-2 text-xs text-text-muted">
@@ -915,7 +914,7 @@ function StudioContent() {
                 <Skeleton className="h-64 w-full" />
               ) : compareQuery.data ? (
                 <div className="grid gap-6 lg:grid-cols-[1.2fr_1fr]">
-                  <div className="space-y-4 rounded-2xl border border-border-subtle bg-bg-surface p-5">
+                  <div className="liquid-glass space-y-4 rounded-2xl p-6">
                     <h2 className="text-base font-semibold text-text-primary">
                       Blueprint vs actual mix
                     </h2>
@@ -947,7 +946,7 @@ function StudioContent() {
                     </div>
                   </div>
 
-                  <div className="space-y-4 rounded-2xl border border-border-subtle bg-bg-surface p-5">
+                  <div className="liquid-glass space-y-4 rounded-2xl p-6">
                     <h2 className="text-base font-semibold text-text-primary">
                       Plain-language gap summary
                     </h2>
@@ -991,7 +990,7 @@ function StudioContent() {
       {/* TAB 3: Build It For Me & My Requests */}
       {tab === "request" ? (
         <div className="grid gap-8 lg:grid-cols-[1.2fr_1fr] lg:items-start">
-          <div className="rounded-2xl border border-border-subtle bg-bg-surface p-6 shadow-surface">
+          <div className="liquid-glass rounded-2xl p-6 shadow-floating sm:p-7">
             <div className="border-b border-border-subtle pb-5">
               <div className="inline-flex items-center gap-1.5 text-xs font-medium text-accent">
                 <Sparkles className="h-3.5 w-3.5" strokeWidth={1.5} />
@@ -1177,7 +1176,7 @@ function StudioContent() {
           </div>
 
           {/* My Requests Sidebar */}
-          <div className="rounded-2xl border border-border-subtle bg-bg-surface p-5 shadow-surface">
+          <div className="liquid-glass rounded-2xl p-6 shadow-surface">
             <h2 className="text-base font-semibold text-text-primary">My requests</h2>
             <p className="mt-1 text-xs text-text-secondary">
               Requests are private to your account and our design team.

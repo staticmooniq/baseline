@@ -9,6 +9,7 @@ import {
   useSpring,
   useTransform,
 } from "framer-motion";
+import { useUiStore } from "@/stores/ui-store";
 
 /**
  * SSR-safe reduced-motion check that prevents server/client hydration text mismatches (#418).
@@ -32,10 +33,10 @@ export function FadeSlide({
   const reduced = useSafeReducedMotion();
   return (
     <motion.div
-      initial={reduced ? { opacity: 1 } : { opacity: 0, y: 14 }}
+      initial={reduced ? { opacity: 1 } : { opacity: 0, y: 18 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-40px" }}
-      transition={{ duration: 0.36, delay, ease: [0.22, 1, 0.36, 1] }}
+      transition={{ duration: 0.48, delay, ease: [0.16, 1, 0.3, 1] }}
       className={className}
     >
       {children}
@@ -70,13 +71,12 @@ export function CountUpNumber({
       return;
     }
 
-    const duration = 420;
+    const duration = 520;
     const startTime = performance.now();
     let raf = 0;
 
     const step = (now: number) => {
       const t = Math.min(1, (now - startTime) / duration);
-      // Cubic ease-out
       const eased = 1 - Math.pow(1 - t, 3);
       setDisplay(start + diff * eased);
       if (t < 1) {
@@ -111,14 +111,206 @@ export function SuccessCheck({ className }: { className?: string }) {
         strokeLinejoin="round"
         initial={reduced ? { pathLength: 1 } : { pathLength: 0 }}
         animate={{ pathLength: 1 }}
-        transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+        transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
       />
     </svg>
   );
 }
 
 /**
- * Signature landing hero line chart that subtly draws in across the background.
+ * Signature 2.0 Market Wave:
+ * Deterministic 60fps canvas dot/contour field inspired by Agent Wave architecture.
+ * Zero network cost, instant frame-0 paint, theme-aware, pointer-reactive on desktop.
+ */
+export function HeroMarketWave() {
+  const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const reduced = useSafeReducedMotion();
+  const theme = useUiStore((s) => s.theme);
+  const accent = useUiStore((s) => s.accent);
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    let raf = 0;
+    let visible = true;
+    let pointerX = 0.5;
+    let pointerY = 0.5;
+    let smoothX = 0.5;
+    let smoothY = 0.5;
+
+    const styles = getComputedStyle(document.documentElement);
+    const waveRgb = styles.getPropertyValue("--wave-rgb").trim() || "215, 224, 240";
+    const accentHex = styles.getPropertyValue("--accent-primary").trim() || "#4f8cff";
+
+    const resize = () => {
+      const rect = canvas.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.max(1, Math.floor(rect.width * dpr));
+      canvas.height = Math.max(1, Math.floor(rect.height * dpr));
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+
+    const drawFrame = (t: number) => {
+      const rect = canvas.getBoundingClientRect();
+      const w = rect.width;
+      const h = rect.height;
+      if (!w || !h) return;
+
+      smoothX += (pointerX - smoothX) * 0.08;
+      smoothY += (pointerY - smoothY) * 0.08;
+
+      ctx.clearRect(0, 0, w, h);
+
+      const cols = w < 640 ? 44 : 76;
+      const rows = w < 640 ? 16 : 22;
+      const baseY = h * 0.44;
+      const spanY = h * 0.46;
+
+      for (let r = 0; r < rows; r++) {
+        const depth = r / (rows - 1);
+        const rowY = baseY + Math.pow(depth, 1.32) * spanY;
+        const rowAlpha = (0.04 + Math.sin(depth * Math.PI) * 0.19) * (0.55 + depth * 0.45);
+
+        ctx.beginPath();
+        for (let c = 0; c < cols; c++) {
+          const u = c / (cols - 1);
+          const x = u * (w + 40) - 20;
+
+          const wave1 = Math.sin(u * 5.6 + t * 0.55 + r * 0.24) * (16 + depth * 22);
+          const wave2 = Math.cos(u * 9.2 - t * 0.34 + r * 0.4) * (7 + depth * 11);
+          const mouseDist = Math.hypot(u - smoothX, depth - smoothY);
+          const mouseLift = Math.exp(-mouseDist * mouseDist * 14) * -18;
+          const y = rowY + wave1 + wave2 + mouseLift;
+
+          if (c === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+
+          if (r % 2 === 0 && c % 2 === 0) {
+            const edgeFade = Math.sin(u * Math.PI);
+            const dotAlpha = rowAlpha * edgeFade * 1.45;
+            if (dotAlpha > 0.02) {
+              ctx.fillStyle =
+                r === Math.floor(rows * 0.45) && c % 8 === 0
+                  ? accentHex
+                  : `rgba(${waveRgb}, ${dotAlpha.toFixed(3)})`;
+              ctx.fillRect(x - 0.9, y - 0.9, 1.8, 1.8);
+            }
+          }
+        }
+        ctx.strokeStyle = `rgba(${waveRgb}, ${(rowAlpha * 0.42).toFixed(3)})`;
+        ctx.lineWidth = r % 5 === 0 ? 1.15 : 0.65;
+        ctx.stroke();
+      }
+    };
+
+    resize();
+    drawFrame(0.6);
+
+    const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    const onMove = (e: PointerEvent) => {
+      const rect = canvas.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      pointerX = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+      pointerY = Math.max(0, Math.min(1, (e.clientY - rect.top) / rect.height));
+    };
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        visible = entries[0]?.isIntersecting ?? true;
+      },
+      { threshold: 0.02 }
+    );
+    io.observe(canvas);
+    window.addEventListener("resize", resize);
+    if (finePointer && !reduced) {
+      window.addEventListener("pointermove", onMove, { passive: true });
+    }
+
+    const start = performance.now();
+    const tick = (now: number) => {
+      if (!reduced && visible) {
+        drawFrame((now - start) * 0.001 + 0.6);
+      }
+      if (!reduced) {
+        raf = requestAnimationFrame(tick);
+      }
+    };
+    if (!reduced) {
+      raf = requestAnimationFrame(tick);
+    }
+
+    return () => {
+      cancelAnimationFrame(raf);
+      io.disconnect();
+      window.removeEventListener("resize", resize);
+      window.removeEventListener("pointermove", onMove);
+    };
+  }, [reduced, theme, accent]);
+
+  return (
+    <canvas
+      ref={canvasRef}
+      aria-hidden="true"
+      className="pointer-events-none absolute inset-0 h-full w-full"
+    />
+  );
+}
+
+/**
+ * Editorial scroll-linked manifesto reveal (Orvante rhythm):
+ * Words transition calmly from muted to crisp ink as the reader scrolls across the statement.
+ */
+export function ManifestoScrollReveal({
+  tokens,
+  className,
+}: {
+  tokens: Array<{ text: string; serif?: boolean }>;
+  className?: string;
+}) {
+  const reduced = useSafeReducedMotion();
+  const containerRef = useRef<HTMLDivElement | null>(null);
+  const { scrollYProgress } = useScroll({
+    target: containerRef,
+    offset: ["start 84%", "end 42%"],
+  });
+  const [progress, setProgress] = useState(reduced ? 1 : 0.12);
+
+  useMotionValueEvent(scrollYProgress, "change", (v) => {
+    if (!reduced) setProgress(v);
+  });
+
+  const total = tokens.length;
+
+  return (
+    <div ref={containerRef} className={className}>
+      {tokens.map((tok, i) => {
+        const start = i / Math.max(total, 1);
+        const lit = reduced ? 1 : Math.max(0.24, Math.min(1, (progress - start * 0.85) * 4.5));
+        return (
+          <React.Fragment key={`${tok.text}-${i}`}>
+            <span
+              style={{ opacity: lit, transition: "opacity 120ms linear" }}
+              className={
+                tok.serif
+                  ? "editorial-serif inline-block font-normal text-accent"
+                  : "inline-block text-text-primary"
+              }
+            >
+              {tok.text}
+            </span>
+            {i < total - 1 ? " " : null}
+          </React.Fragment>
+        );
+      })}
+    </div>
+  );
+}
+
+/**
+ * Legacy chart hook retained for secondary views; crisp single-line SVG curve.
  */
 export function SignatureHeroChart() {
   const reduced = useSafeReducedMotion();
@@ -128,12 +320,12 @@ export function SignatureHeroChart() {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none absolute inset-x-0 bottom-0 top-12 overflow-hidden opacity-45"
+      className="pointer-events-none absolute inset-x-0 bottom-0 top-12 overflow-hidden opacity-35"
     >
       <svg viewBox="0 0 1200 320" preserveAspectRatio="none" className="h-full w-full">
         <defs>
           <linearGradient id="heroLineGrad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="var(--accent-primary)" stopOpacity="0.18" />
+            <stop offset="0%" stopColor="var(--accent-primary)" stopOpacity="0.16" />
             <stop offset="100%" stopColor="var(--accent-primary)" stopOpacity="0" />
           </linearGradient>
         </defs>
@@ -142,7 +334,7 @@ export function SignatureHeroChart() {
           fill="url(#heroLineGrad)"
           initial={reduced ? { opacity: 1 } : { opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ duration: 1.2, delay: 0.35 }}
+          transition={{ duration: 1.1, delay: 0.25 }}
         />
         <motion.path
           d={path}
@@ -153,7 +345,7 @@ export function SignatureHeroChart() {
           strokeLinecap="round"
           initial={reduced ? { pathLength: 1 } : { pathLength: 0 }}
           animate={{ pathLength: 1 }}
-          transition={{ duration: 1.5, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: 1.4, ease: [0.16, 1, 0.3, 1] }}
         />
       </svg>
     </div>
@@ -162,7 +354,6 @@ export function SignatureHeroChart() {
 
 /**
  * Hairline scroll-progress bar fixed subtly at the top of the viewport.
- * Runs exclusively via GPU scaleX transform and honors prefers-reduced-motion.
  */
 export function ScrollProgressBar({
   className,
@@ -179,8 +370,6 @@ export function ScrollProgressBar({
     restDelta: 0.001,
   });
 
-  if (reduced) return null;
-
   return (
     <motion.div
       role="progressbar"
@@ -191,7 +380,7 @@ export function ScrollProgressBar({
         className ??
         "pointer-events-none fixed inset-x-0 top-0 z-50 h-[2px] origin-left bg-accent/90"
       }
-      style={{ scaleX }}
+      style={reduced ? { scaleX: 1 } : { scaleX }}
     />
   );
 }
@@ -215,7 +404,7 @@ export function ScrollParallaxLayer({
     offset: ["start start", "end start"],
   });
   const y = useTransform(scrollYProgress, [0, 1], [0, reduced ? 0 : offset]);
-  const opacity = useTransform(scrollYProgress, [0, 0.8, 1], [1, 0.72, 0.28]);
+  const opacity = useTransform(scrollYProgress, [0, 0.85, 1], [1, 0.78, 0.35]);
 
   return (
     <motion.div ref={ref} style={reduced ? undefined : { y, opacity }} className={className}>
@@ -242,7 +431,7 @@ export function LessonScrollMeter() {
     <div className="space-y-1.5">
       <div className="flex items-center justify-between text-[11px] text-text-muted">
         <span>In this lesson</span>
-        <span className="tabular-nums font-medium text-text-secondary">
+        <span className="tabular-nums font-mono font-medium text-text-secondary">
           {reduced ? "Reading view" : `${percent}% read`}
         </span>
       </div>

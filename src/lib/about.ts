@@ -1,4 +1,30 @@
+import type { Prisma } from "@prisma/client";
 import { prisma } from "@/lib/db";
+
+export type TeamMember = {
+  id: string;
+  name: string;
+  role: string;
+  bio: string;
+  avatarUrl: string;
+};
+
+export const DEFAULT_TEAM_MEMBERS: TeamMember[] = [
+  {
+    id: "creator-1",
+    name: "Vismay",
+    role: "Founder · BCom FinTech & AI, Loyola College of Social Sciences",
+    bio: "Conceived idkStock so complete beginners can learn money and Indian markets from scratch without dense jargon or risking real savings.",
+    avatarUrl: "",
+  },
+  {
+    id: "creator-2",
+    name: "Co-creator",
+    role: "Collaborator · Edit role & bio in Admin",
+    bio: "Add a short description here from the Admin panel (/admin → About & reports) along with a profile picture.",
+    avatarUrl: "",
+  },
+];
 
 const DEFAULT_ABOUT = {
   id: "default",
@@ -22,7 +48,8 @@ const DEFAULT_ABOUT = {
     website: "",
     github: "",
     linkedin: "",
-  },
+    teamMembers: DEFAULT_TEAM_MEMBERS,
+  } as unknown as Prisma.InputJsonValue,
 };
 
 export async function ensureAboutContent() {

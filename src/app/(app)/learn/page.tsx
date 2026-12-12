@@ -18,6 +18,7 @@ import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Button } from "@/components/ui/button";
+import { FadeSlide } from "@/components/motion/primitives";
 
 interface CourseItem {
   id: string;
@@ -208,28 +209,29 @@ export default function LearnPage() {
   const dueReview = recsQuery.data?.dueReviews?.[0] ?? null;
 
   return (
-    <div className="space-y-8">
-      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-border-subtle pb-6">
+    <div className="space-y-10">
+      <FadeSlide className="flex flex-wrap items-end justify-between gap-4 border-b border-border-subtle pb-7">
         <div>
-          <h1 className="text-2xl font-semibold tracking-tight text-text-primary sm:text-3xl">
-            Learn at your own pace
+          <h1 className="mt-2 text-3xl font-medium tracking-[-0.04em] text-text-primary sm:text-4xl">
+            Learn at your <em className="editorial-serif text-text-secondary">own pace</em>
           </h1>
-          <p className="mt-1.5 text-sm text-text-secondary">
-            Every concept starts with an everyday story before introducing formal finance words.
+          <p className="mt-1.5 text-sm text-text-secondary sm:text-base">
+            Every concept starts with an everyday Indian story before introducing formal finance
+            words.
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2.5">
           <Link href="/learn/certificates">
             <Button variant="secondary" size="sm">
               Certificates &amp; badges
             </Button>
           </Link>
-          <div className="flex rounded-lg border border-border-subtle bg-bg-surface p-1">
+          <div className="liquid-glass flex rounded-full p-1">
             <button
               type="button"
               onClick={() => setTab("courses")}
-              className={`rounded-md px-3.5 py-1.5 text-xs font-medium transition-colors ${
+              className={`rounded-full px-4 py-1.5 text-xs font-medium transition-all ${
                 tab === "courses"
                   ? "bg-bg-elevated text-text-primary shadow-surface"
                   : "text-text-secondary hover:text-text-primary"
@@ -240,7 +242,7 @@ export default function LearnPage() {
             <button
               type="button"
               onClick={() => setTab("glossary")}
-              className={`rounded-md px-3.5 py-1.5 text-xs font-medium transition-colors ${
+              className={`rounded-full px-4 py-1.5 text-xs font-medium transition-all ${
                 tab === "glossary"
                   ? "bg-bg-elevated text-text-primary shadow-surface"
                   : "text-text-secondary hover:text-text-primary"
@@ -250,7 +252,7 @@ export default function LearnPage() {
             </button>
           </div>
         </div>
-      </div>
+      </FadeSlide>
 
       {tab === "courses" ? (
         <div className="space-y-10">
@@ -258,20 +260,20 @@ export default function LearnPage() {
           <div className="space-y-3">
             <div className="relative max-w-xl">
               <Search
-                className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-text-muted"
-                strokeWidth={1.5}
+                className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-text-muted"
+                strokeWidth={1.6}
               />
               <Input
                 value={librarySearch}
                 onChange={(e) => setLibrarySearch(e.target.value)}
                 placeholder="Search any topic or word (e.g. emergency fund, UPI, inflation)..."
-                className="pl-9"
+                className="pl-10"
                 aria-label="Search lessons and glossary"
               />
             </div>
 
             {debouncedSearch.length >= 2 ? (
-              <div className="rounded-2xl border border-border-subtle bg-bg-surface p-5">
+              <div className="liquid-glass rounded-2xl p-5 shadow-floating">
                 {searchQuery.isLoading ? (
                   <div className="space-y-2">
                     <Skeleton className="h-12 w-full" />
@@ -287,23 +289,21 @@ export default function LearnPage() {
                   <div className="space-y-4">
                     {(searchQuery.data?.lessons.length ?? 0) > 0 ? (
                       <div className="space-y-2">
-                        <p className="text-xs font-medium uppercase tracking-wider text-text-muted">
-                          Approved lessons
-                        </p>
-                        <div className="divide-y divide-border-subtle rounded-xl border border-border-subtle bg-bg-elevated/40">
+                        <p className="mono-eyebrow text-text-muted">Approved lessons</p>
+                        <div className="divide-y divide-border-subtle rounded-xl border border-border-subtle bg-bg-surface/65">
                           {searchQuery.data?.lessons.map((l) => (
                             <Link
                               key={l.id}
                               href={`/learn/lessons/${l.slug}`}
-                              className="flex items-center justify-between gap-4 px-4 py-3 transition-colors hover:bg-bg-elevated"
+                              className="flex items-center justify-between gap-4 px-4 py-3.5 transition-colors hover:bg-bg-elevated"
                             >
                               <div>
                                 <p className="text-sm font-medium text-text-primary">{l.title}</p>
                                 <p className="mt-0.5 text-xs text-text-secondary">{l.summary}</p>
                               </div>
-                              <div className="flex shrink-0 items-center gap-2 text-xs text-text-muted">
+                              <div className="flex shrink-0 items-center gap-2 font-mono text-xs text-text-muted">
                                 {l.trackTitle ? <span>{l.trackTitle}</span> : null}
-                                <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
+                                <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.6} />
                               </div>
                             </Link>
                           ))}
@@ -313,14 +313,12 @@ export default function LearnPage() {
 
                     {(searchQuery.data?.glossary.length ?? 0) > 0 ? (
                       <div className="space-y-2">
-                        <p className="text-xs font-medium uppercase tracking-wider text-text-muted">
-                          Glossary definitions
-                        </p>
+                        <p className="mono-eyebrow text-text-muted">Glossary definitions</p>
                         <div className="grid gap-2 sm:grid-cols-2">
                           {searchQuery.data?.glossary.map((g) => (
                             <div
                               key={g.id}
-                              className="rounded-xl border border-border-subtle bg-bg-elevated/40 p-3"
+                              className="rounded-xl border border-border-subtle bg-bg-surface/65 p-3.5"
                             >
                               <p className="text-xs font-medium text-text-primary">
                                 {g.plainLabel}{" "}
@@ -342,8 +340,8 @@ export default function LearnPage() {
 
           {/* Newly unlocked notification bar */}
           {(tracksQuery.data?.newlyUnlocked.length ?? 0) > 0 ? (
-            <div className="flex items-center gap-3 rounded-xl border border-accent/30 bg-accent/10 px-4 py-3 text-sm text-text-primary">
-              <Unlock className="h-4 w-4 shrink-0 text-accent" strokeWidth={1.5} />
+            <div className="flex items-center gap-3 rounded-2xl border border-accent/35 bg-accent/10 px-4 py-3.5 text-sm text-text-primary">
+              <Unlock className="h-4 w-4 shrink-0 text-accent" strokeWidth={1.6} />
               <span>
                 Unlocked new hidden module(s):{" "}
                 {(tracksQuery.data?.newlyUnlocked ?? [])
@@ -362,45 +360,53 @@ export default function LearnPage() {
             dueReview) ? (
             <section className="space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <h2 className="text-base font-semibold text-text-primary">Suggested for you</h2>
+                <h2 className="text-lg font-medium tracking-tight text-text-primary">
+                  Suggested for you
+                </h2>
                 {recsQuery.data.tuningNote ? (
-                  <span className="text-xs text-text-muted">{recsQuery.data.tuningNote}</span>
+                  <span className="font-mono text-[11px] text-text-muted">
+                    {recsQuery.data.tuningNote}
+                  </span>
                 ) : null}
               </div>
 
-              <div className="grid gap-4 lg:grid-cols-2">
+              <div className="grid gap-5 lg:grid-cols-2">
                 {recsQuery.data.dailyOneMinuteLesson ? (
-                  <div className="rounded-2xl border border-border-subtle bg-bg-surface p-5">
-                    <div className="flex items-center gap-2 text-xs text-accent">
-                      <Clock className="h-3.5 w-3.5" strokeWidth={1.5} />
-                      <span>Daily quick read</span>
+                  <div className="liquid-glass flex flex-col justify-between rounded-2xl p-6">
+                    <div>
+                      <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-wider text-accent">
+                        <Clock className="h-3.5 w-3.5" strokeWidth={1.6} />
+                        <span>Daily quick read</span>
+                      </div>
+                      <h3 className="mt-2.5 text-lg font-medium text-text-primary">
+                        {recsQuery.data.dailyOneMinuteLesson.title}
+                      </h3>
+                      <p className="mt-1 text-xs leading-relaxed text-text-secondary">
+                        {recsQuery.data.dailyOneMinuteLesson.summary}
+                      </p>
                     </div>
-                    <h3 className="mt-2 text-base font-medium text-text-primary">
-                      {recsQuery.data.dailyOneMinuteLesson.title}
-                    </h3>
-                    <p className="mt-1 text-xs leading-relaxed text-text-secondary">
-                      {recsQuery.data.dailyOneMinuteLesson.summary}
-                    </p>
                     <Link
                       href={`/learn/lessons/${recsQuery.data.dailyOneMinuteLesson.slug}`}
-                      className="mt-4 inline-block"
+                      className="mt-5 inline-block"
                     >
                       <Button size="sm" variant="secondary">
                         Read ({recsQuery.data.dailyOneMinuteLesson.estimatedMinutes} min)
-                        <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
+                        <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.6} />
                       </Button>
                     </Link>
                   </div>
                 ) : null}
 
                 {dueReview ? (
-                  <div className="rounded-2xl border border-border-subtle bg-bg-surface p-5">
-                    <div className="flex items-center gap-2 text-xs text-text-muted">
-                      <RotateCcw className="h-3.5 w-3.5 text-accent" strokeWidth={1.5} />
+                  <div className="liquid-glass rounded-2xl p-6">
+                    <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-wider text-text-muted">
+                      <RotateCcw className="h-3.5 w-3.5 text-accent" strokeWidth={1.6} />
                       <span>Memory refresher ({dueReview.conceptTag})</span>
                     </div>
-                    <p className="mt-2 text-sm font-medium text-text-primary">{dueReview.prompt}</p>
-                    <div className="mt-3 space-y-1.5">
+                    <p className="mt-2.5 text-sm font-medium text-text-primary">
+                      {dueReview.prompt}
+                    </p>
+                    <div className="mt-3 space-y-2">
                       {dueReview.options.map((opt, idx) => (
                         <button
                           key={opt}
@@ -409,17 +415,17 @@ export default function LearnPage() {
                             setSelectedReviewOption(idx);
                             setReviewOutcome(null);
                           }}
-                          className={`w-full rounded-lg border px-3 py-2 text-left text-xs transition-colors ${
+                          className={`w-full rounded-xl border px-3.5 py-2.5 text-left text-xs transition-colors ${
                             selectedReviewOption === idx
                               ? "border-accent bg-accent/10 text-text-primary"
-                              : "border-border-subtle bg-bg-elevated/50 text-text-secondary hover:border-border-strong"
+                              : "border-border-subtle bg-bg-surface/65 text-text-secondary hover:border-border-strong"
                           }`}
                         >
                           {opt}
                         </button>
                       ))}
                     </div>
-                    <div className="mt-3 flex flex-wrap items-center gap-3">
+                    <div className="mt-4 flex flex-wrap items-center gap-3">
                       <Button
                         size="sm"
                         disabled={selectedReviewOption === null || spacedAnswerMutation.isPending}
@@ -451,26 +457,24 @@ export default function LearnPage() {
               </div>
 
               {recsQuery.data.revisitThese.length > 0 ? (
-                <div className="rounded-2xl border border-border-subtle bg-bg-surface p-5">
-                  <p className="text-xs font-medium uppercase tracking-wider text-text-muted">
-                    Revisit these concepts
-                  </p>
+                <div className="liquid-glass rounded-2xl p-5">
+                  <p className="mono-eyebrow text-text-muted">Revisit these concepts</p>
                   <div className="mt-3 flex flex-wrap gap-2">
                     {recsQuery.data.revisitThese.map((item) =>
                       item.recommendedLesson ? (
                         <Link
                           key={item.conceptTag}
                           href={`/learn/lessons/${item.recommendedLesson.slug}`}
-                          className="inline-flex items-center gap-1.5 rounded-lg border border-border-subtle bg-bg-elevated px-3 py-1.5 text-xs text-text-primary hover:border-border-strong"
+                          className="inline-flex items-center gap-1.5 rounded-full border border-border-subtle bg-bg-surface/75 px-3.5 py-1.5 text-xs text-text-primary hover:border-border-strong"
                         >
                           <span>{item.recommendedLesson.title}</span>
-                          <span className="text-text-muted">({item.conceptTag})</span>
-                          <ArrowRight className="h-3 w-3 text-text-muted" strokeWidth={1.5} />
+                          <span className="font-mono text-text-muted">({item.conceptTag})</span>
+                          <ArrowRight className="h-3 w-3 text-text-muted" strokeWidth={1.6} />
                         </Link>
                       ) : (
                         <span
                           key={item.conceptTag}
-                          className="rounded-lg border border-border-subtle bg-bg-elevated px-3 py-1.5 text-xs text-text-secondary"
+                          className="rounded-full border border-border-subtle bg-bg-surface/75 px-3.5 py-1.5 text-xs text-text-secondary"
                         >
                           {item.conceptTag}
                         </span>
@@ -481,12 +485,12 @@ export default function LearnPage() {
               ) : null}
 
               {recsQuery.data.recommendedNext.length > 0 ? (
-                <div className="divide-y divide-border-subtle rounded-2xl border border-border-subtle bg-bg-surface">
+                <div className="liquid-glass divide-y divide-border-subtle rounded-2xl">
                   {recsQuery.data.recommendedNext.slice(0, 3).map((rec) => (
                     <Link
                       key={rec.slug}
                       href={`/learn/lessons/${rec.slug}`}
-                      className="flex flex-wrap items-center justify-between gap-3 px-5 py-3.5 transition-colors hover:bg-bg-elevated/50"
+                      className="flex flex-wrap items-center justify-between gap-3 px-6 py-4 transition-colors hover:bg-bg-elevated/45"
                     >
                       <div>
                         <p className="text-sm font-medium text-text-primary">{rec.title}</p>
@@ -494,9 +498,9 @@ export default function LearnPage() {
                           {rec.trackOrCourse} · {rec.reason}
                         </p>
                       </div>
-                      <span className="inline-flex items-center gap-1.5 text-xs text-accent">
+                      <span className="inline-flex items-center gap-1.5 font-mono text-xs text-accent">
                         {rec.estimatedMinutes} min
-                        <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
+                        <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.6} />
                       </span>
                     </Link>
                   ))}
@@ -509,7 +513,9 @@ export default function LearnPage() {
           <section className="space-y-4">
             <div className="flex flex-wrap items-baseline justify-between gap-2">
               <div>
-                <h2 className="text-lg font-semibold text-text-primary">Learning tracks</h2>
+                <h2 className="text-lg font-medium tracking-tight text-text-primary">
+                  Learning tracks
+                </h2>
                 <p className="text-xs text-text-secondary">
                   Small 3 to 5 minute lessons, arranged from everyday money habits to building a
                   portfolio.
@@ -524,7 +530,7 @@ export default function LearnPage() {
                 <Skeleton className="h-28 w-full" />
               </div>
             ) : tracksQuery.isError ? (
-              <div className="rounded-xl border border-border-subtle bg-bg-surface p-6 text-center">
+              <div className="liquid-glass rounded-2xl p-6 text-center">
                 <p className="text-sm text-text-secondary">
                   We couldn&apos;t load the learning tracks right now.
                 </p>
@@ -533,30 +539,28 @@ export default function LearnPage() {
                 </Button>
               </div>
             ) : (
-              <div className="space-y-3">
+              <div className="liquid-glass divide-y divide-border-subtle rounded-2xl">
                 {(tracksQuery.data?.tracks ?? []).map((track, idx) => (
                   <div
                     key={track.id}
-                    className="rounded-2xl border border-border-subtle bg-bg-surface p-5 transition-colors hover:border-border-strong"
+                    className="p-5 transition-colors hover:bg-bg-elevated/35 sm:p-6"
                   >
                     <div className="flex flex-wrap items-start justify-between gap-4">
                       <div className="max-w-2xl">
-                        <div className="flex flex-wrap items-center gap-2 text-xs text-text-muted">
-                          <span className="font-mono">
-                            {idx + 1 < 10 ? `0${idx + 1}` : idx + 1}
-                          </span>
+                        <div className="flex flex-wrap items-center gap-2 font-mono text-[11px] text-text-muted">
+                          <span>{idx + 1 < 10 ? `0${idx + 1}` : idx + 1}</span>
                           <span>·</span>
                           <span>{track.moduleCount} modules</span>
                           <span>·</span>
                           <span className="inline-flex items-center gap-1">
-                            <Compass className="h-3 w-3" strokeWidth={1.5} />
+                            <Compass className="h-3 w-3" strokeWidth={1.6} />
                             {track.region === "INDIA" ? "India focus" : "Global"}
                           </span>
                           {track.hiddenCount > 0 ? (
                             <>
                               <span>·</span>
                               <span className="inline-flex items-center gap-1">
-                                <Lock className="h-3 w-3" strokeWidth={1.5} />
+                                <Lock className="h-3 w-3" strokeWidth={1.6} />
                                 {track.unlockedHiddenCount} of {track.hiddenCount} hidden unlocked
                               </span>
                             </>
@@ -565,7 +569,7 @@ export default function LearnPage() {
                             <Badge>In review / Coming soon</Badge>
                           ) : null}
                         </div>
-                        <h3 className="mt-1.5 text-base font-semibold text-text-primary">
+                        <h3 className="mt-1.5 text-base font-medium text-text-primary">
                           {track.title}
                         </h3>
                         <p className="mt-1 text-sm text-text-secondary">{track.subtitle}</p>
@@ -574,24 +578,24 @@ export default function LearnPage() {
                       <Link href={`/learn/tracks/${track.slug}`}>
                         <Button
                           size="sm"
-                          variant={track.approvedLessonCount > 0 ? "primary" : "secondary"}
+                          variant={track.approvedLessonCount > 0 ? "chrome" : "secondary"}
                         >
                           {track.approvedLessonCount > 0 ? "Explore track" : "Preview outline"}
-                          <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
+                          <ArrowRight className="h-4 w-4" strokeWidth={1.6} />
                         </Button>
                       </Link>
                     </div>
 
                     {track.approvedLessonCount > 0 ? (
                       <div className="mt-4">
-                        <div className="flex justify-between text-xs text-text-muted tabular-nums">
+                        <div className="flex justify-between font-mono text-[11px] tabular-nums text-text-muted">
                           <span>
                             {track.completedCount} of {track.approvedLessonCount} approved lessons
                             done
                           </span>
                           <span>{track.progressPercent}%</span>
                         </div>
-                        <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-bg-subtle">
+                        <div className="mt-1.5 h-1 w-full overflow-hidden rounded-full bg-bg-subtle">
                           <div
                             className="h-full rounded-full bg-accent transition-all duration-slow"
                             style={{ width: `${track.progressPercent}%` }}
@@ -605,10 +609,12 @@ export default function LearnPage() {
             )}
           </section>
 
-          {/* Starter Core Courses (interactive onboarding courses) */}
+          {/* Starter Core Courses */}
           <section className="space-y-4">
             <div>
-              <h2 className="text-lg font-semibold text-text-primary">Core starter courses</h2>
+              <h2 className="text-lg font-medium tracking-tight text-text-primary">
+                Core starter courses
+              </h2>
               <p className="text-xs text-text-secondary">
                 Fast guided courses tied directly to simulator unlocks and course quizzes.
               </p>
@@ -620,7 +626,7 @@ export default function LearnPage() {
                 <Skeleton className="h-36 w-full" />
               </div>
             ) : coursesQuery.isError ? (
-              <div className="rounded-xl border border-border-subtle bg-bg-surface p-8 text-center">
+              <div className="liquid-glass rounded-2xl p-8 text-center">
                 <p className="text-sm text-text-secondary">
                   We couldn&apos;t load the courses right now.
                 </p>
@@ -631,17 +637,14 @@ export default function LearnPage() {
             ) : (
               <div className="space-y-4">
                 {(coursesQuery.data?.courses ?? []).map((course, idx) => (
-                  <div
-                    key={course.id}
-                    className="rounded-2xl border border-border-subtle bg-bg-surface p-6 transition-colors hover:border-border-strong"
-                  >
+                  <div key={course.id} className="liquid-glass rounded-2xl p-6 shadow-surface">
                     <div className="flex flex-wrap items-start justify-between gap-4">
                       <div className="max-w-2xl">
-                        <div className="flex flex-wrap items-center gap-2 text-xs text-text-muted">
-                          <span className="font-mono">0{idx + 1}</span>
+                        <div className="flex flex-wrap items-center gap-2 font-mono text-[11px] text-text-muted">
+                          <span>0{idx + 1}</span>
                           <span>·</span>
                           <span className="inline-flex items-center gap-1">
-                            <Clock className="h-3.5 w-3.5" strokeWidth={1.5} />
+                            <Clock className="h-3.5 w-3.5" strokeWidth={1.6} />
                             {course.estimatedMinutes} min
                           </span>
                           <span>·</span>
@@ -657,7 +660,7 @@ export default function LearnPage() {
                           {course.isOutlineOnly ? <Badge>Coming soon</Badge> : null}
                         </div>
 
-                        <h3 className="mt-2 text-lg font-semibold text-text-primary">
+                        <h3 className="mt-2 text-lg font-medium text-text-primary">
                           {course.title}
                         </h3>
                         <p className="mt-1 text-sm text-text-secondary">{course.subtitle}</p>
@@ -665,9 +668,9 @@ export default function LearnPage() {
 
                       {!course.isOutlineOnly ? (
                         <Link href={`/learn/${course.slug}`}>
-                          <Button size="sm">
+                          <Button size="sm" variant="chrome">
                             {course.completedLessonCount > 0 ? "Continue" : "Open course"}
-                            <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
+                            <ArrowRight className="h-4 w-4" strokeWidth={1.6} />
                           </Button>
                         </Link>
                       ) : (
@@ -681,13 +684,13 @@ export default function LearnPage() {
 
                     {!course.isOutlineOnly ? (
                       <div className="mt-5">
-                        <div className="flex justify-between text-xs text-text-muted tabular-nums">
+                        <div className="flex justify-between font-mono text-[11px] tabular-nums text-text-muted">
                           <span>
                             {course.completedLessonCount} of {course.lessonCount} lessons completed
                           </span>
                           <span>{course.progressPercent}%</span>
                         </div>
-                        <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-bg-subtle">
+                        <div className="mt-1.5 h-1 w-full overflow-hidden rounded-full bg-bg-subtle">
                           <div
                             className="h-full rounded-full bg-accent transition-all duration-slow"
                             style={{ width: `${course.progressPercent}%` }}
@@ -699,7 +702,7 @@ export default function LearnPage() {
                         {course.modules.map((m) => (
                           <span
                             key={m.id}
-                            className="rounded-md bg-bg-elevated px-2.5 py-1 text-xs text-text-secondary"
+                            className="rounded-full border border-border-subtle bg-bg-elevated px-3 py-1 text-xs text-text-secondary"
                           >
                             {m.title}
                           </span>
@@ -716,14 +719,14 @@ export default function LearnPage() {
         <div className="space-y-6">
           <div className="relative max-w-md">
             <Search
-              className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-text-muted"
-              strokeWidth={1.5}
+              className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-text-muted"
+              strokeWidth={1.6}
             />
             <Input
               value={glossarySearch}
               onChange={(e) => setGlossarySearch(e.target.value)}
               placeholder="Search any finance word (e.g. limit order, inflation)..."
-              className="pl-9"
+              className="pl-10"
               aria-label="Search glossary terms"
             />
           </div>
@@ -734,23 +737,25 @@ export default function LearnPage() {
               <Skeleton className="h-20 w-full" />
             </div>
           ) : (glossaryQuery.data?.terms ?? []).length === 0 ? (
-            <div className="rounded-xl border border-border-subtle bg-bg-surface p-8 text-center text-sm text-text-secondary">
+            <div className="liquid-glass rounded-2xl p-8 text-center text-sm text-text-secondary">
               No matching word found yet. Try asking the Study Guide in the top bar!
             </div>
           ) : (
-            <div className="divide-y divide-border-subtle rounded-2xl border border-border-subtle bg-bg-surface">
+            <div className="liquid-glass divide-y divide-border-subtle rounded-2xl">
               {(glossaryQuery.data?.terms ?? []).map((t) => (
-                <div key={t.id} className="p-5">
+                <div key={t.id} className="p-6">
                   <div className="flex flex-wrap items-baseline justify-between gap-2">
-                    <div className="flex flex-wrap items-baseline gap-2">
-                      <BookOpen className="h-3.5 w-3.5 text-accent" strokeWidth={1.5} />
-                      <h3 className="text-sm font-semibold text-text-primary">{t.plainLabel}</h3>
+                    <div className="flex flex-wrap items-baseline gap-2.5">
+                      <BookOpen className="h-3.5 w-3.5 text-accent" strokeWidth={1.6} />
+                      <h3 className="text-sm font-medium text-text-primary">{t.plainLabel}</h3>
                       <span className="font-mono text-xs text-text-muted">({t.term})</span>
                     </div>
                     <Badge>{t.category}</Badge>
                   </div>
                   <p className="mt-2 text-sm text-text-secondary">{t.shortExplanation}</p>
-                  <p className="mt-1.5 text-xs text-text-muted">Example: {t.exampleText}</p>
+                  <p className="mt-1.5 font-mono text-[11px] text-text-muted">
+                    Example: {t.exampleText}
+                  </p>
                 </div>
               ))}
             </div>

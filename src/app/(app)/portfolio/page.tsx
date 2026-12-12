@@ -347,40 +347,39 @@ function PortfolioContent() {
       </div>
 
       {/* Main Valuation Header */}
-      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-border-subtle pb-6">
+      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-border-subtle pb-7">
         <div>
-          <span className="text-xs text-text-muted">{p.styleLabel} portfolio</span>
-          <h1 className="mt-1 text-2xl font-semibold tracking-tight text-text-primary sm:text-3xl">
+          <h1 className="mt-2 text-3xl font-medium tracking-[-0.04em] text-text-primary sm:text-4xl">
             {p.name}
           </h1>
           <div className="mt-3 flex flex-wrap items-baseline gap-4">
-            <span className="tabular-nums text-3xl font-semibold text-text-primary">
+            <span className="tabular-nums text-4xl font-medium tracking-[-0.04em] text-text-primary">
               <CountUpNumber value={p.totalValueNumeric} formatter={formatVal} />
             </span>
 
             <span
-              className={`inline-flex items-center gap-1 text-xs font-medium tabular-nums ${
+              className={`inline-flex items-center gap-1 font-mono text-xs font-medium tabular-nums ${
                 isDayPositive ? "text-gain" : "text-loss"
               }`}
             >
               {isDayPositive ? (
-                <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.75} />
+                <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.8} />
               ) : (
-                <ArrowDownRight className="h-3.5 w-3.5" strokeWidth={1.75} />
+                <ArrowDownRight className="h-3.5 w-3.5" strokeWidth={1.8} />
               )}
               {p.dayChangeDisplay} ({p.dayChangePercent > 0 ? "+" : ""}
               {p.dayChangePercent}%) today
             </span>
 
             <span
-              className={`inline-flex items-center gap-1 text-xs font-medium tabular-nums ${
+              className={`inline-flex items-center gap-1 font-mono text-xs font-medium tabular-nums ${
                 isTotalPositive ? "text-gain" : "text-loss"
               }`}
             >
               {isTotalPositive ? (
-                <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.75} />
+                <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.8} />
               ) : (
-                <ArrowDownRight className="h-3.5 w-3.5" strokeWidth={1.75} />
+                <ArrowDownRight className="h-3.5 w-3.5" strokeWidth={1.8} />
               )}
               {p.totalPnlDisplay} ({p.totalPnlPercent > 0 ? "+" : ""}
               {p.totalPnlPercent}%) overall
@@ -390,8 +389,8 @@ function PortfolioContent() {
 
         <div className="flex flex-col items-start gap-2 sm:items-end">
           <Link href="/trade">
-            <Button size="sm">
-              <CandlestickChart className="h-4 w-4" strokeWidth={1.5} />
+            <Button size="sm" variant="chrome">
+              <CandlestickChart className="h-4 w-4" strokeWidth={1.6} />
               Make a virtual trade
             </Button>
           </Link>
@@ -402,12 +401,14 @@ function PortfolioContent() {
       {/* Plain-Language Health Checks */}
       <section className="space-y-4">
         <div className="flex items-center justify-between">
-          <h2 className="text-base font-semibold text-text-primary">Portfolio health checks</h2>
+          <h2 className="text-lg font-medium tracking-tight text-text-primary">
+            Portfolio health checks
+          </h2>
           <Disclaimer />
         </div>
 
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          <div className="rounded-xl border border-border-subtle bg-bg-surface p-4">
+          <div className="liquid-glass rounded-2xl p-5">
             <TermTooltip
               plainLabel="Ups and downs"
               formalTerm="Volatility"
@@ -415,13 +416,13 @@ function PortfolioContent() {
               compact
               className="text-xs text-text-secondary"
             />
-            <p className="mt-2 tabular-nums text-lg font-semibold text-text-primary">
+            <p className="mt-2.5 tabular-nums text-2xl font-medium text-text-primary">
               {p.health.volatilityPercent}%
             </p>
             <p className="text-xs text-text-muted">{p.health.volatilityLabel}</p>
           </div>
 
-          <div className="rounded-xl border border-border-subtle bg-bg-surface p-4">
+          <div className="liquid-glass rounded-2xl p-5">
             <TermTooltip
               plainLabel="Biggest drop from peak"
               formalTerm="Max drawdown"
@@ -429,13 +430,13 @@ function PortfolioContent() {
               compact
               className="text-xs text-text-secondary"
             />
-            <p className="mt-2 tabular-nums text-lg font-semibold text-text-primary">
+            <p className="mt-2.5 tabular-nums text-2xl font-medium text-text-primary">
               -{p.health.maxDrawdownPercent}%
             </p>
             <p className="text-xs text-text-muted">Estimated worst swing</p>
           </div>
 
-          <div className="rounded-xl border border-border-subtle bg-bg-surface p-4">
+          <div className="liquid-glass rounded-2xl p-5">
             <TermTooltip
               plainLabel="Return for risk taken"
               formalTerm="Sharpe ratio"
@@ -443,13 +444,13 @@ function PortfolioContent() {
               compact
               className="text-xs text-text-secondary"
             />
-            <p className="mt-2 tabular-nums text-lg font-semibold text-text-primary">
+            <p className="mt-2.5 tabular-nums text-2xl font-medium text-text-primary">
               {p.health.sharpeRatio}
             </p>
             <p className="text-xs text-text-muted">Higher = smoother efficiency</p>
           </div>
 
-          <div className="rounded-xl border border-border-subtle bg-bg-surface p-4">
+          <div className="liquid-glass rounded-2xl p-5">
             <TermTooltip
               plainLabel="How spread out you are"
               formalTerm="Diversification score"
@@ -457,7 +458,7 @@ function PortfolioContent() {
               compact
               className="text-xs text-text-secondary"
             />
-            <p className="mt-2 tabular-nums text-lg font-semibold text-text-primary">
+            <p className="mt-2.5 tabular-nums text-2xl font-medium text-text-primary">
               {p.health.diversificationScore} / 100
             </p>
             <p className="text-xs text-text-muted">{p.health.diversificationLabel}</p>
@@ -501,7 +502,7 @@ function PortfolioContent() {
       <div className="grid gap-6 lg:grid-cols-2">
         <AllocationRing title="Spread across asset types" slices={p.allocationByAssetType} />
 
-        <div className="rounded-xl border border-border-subtle bg-bg-surface p-5 shadow-surface">
+        <div className="liquid-glass rounded-2xl p-6 shadow-surface">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <TermTooltip
               plainLabel={`Compared with ${p.benchmarkComparison.label}`}
@@ -575,7 +576,7 @@ function PortfolioContent() {
       </div>
 
       {/* Portfolio Tools Suite */}
-      <section className="rounded-2xl border border-border-subtle bg-bg-surface p-5 shadow-surface">
+      <section className="liquid-glass rounded-2xl p-6 shadow-surface">
         <div className="flex flex-wrap items-center justify-between gap-4 border-b border-border-subtle pb-4">
           <div>
             <h2 className="text-base font-semibold text-text-primary">
@@ -905,36 +906,36 @@ function PortfolioContent() {
       </section>
 
       {/* Tasteful Portfolio Studio CTA */}
-      <section className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-accent/25 bg-accent-soft/40 p-6">
+      <section className="liquid-glass flex flex-wrap items-center justify-between gap-4 rounded-2xl bg-accent-soft/30 p-7">
         <div className="max-w-xl">
-          <div className="flex items-center gap-2 text-xs font-medium text-accent">
-            <Layers className="h-4 w-4" strokeWidth={1.5} />
+          <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-wider text-accent">
+            <Layers className="h-4 w-4" strokeWidth={1.6} />
             Portfolio Studio
           </div>
-          <h2 className="mt-1.5 text-lg font-semibold text-text-primary">
+          <h2 className="mt-2 text-2xl font-medium tracking-[-0.03em] text-text-primary">
             Skip the guesswork. We&apos;ll build it for you.
           </h2>
           <p className="mt-1 text-sm text-text-secondary">
             Tell us what you want. Our team designs a portfolio around you.
           </p>
         </div>
-        <div className="flex flex-wrap gap-2">
+        <div className="flex flex-wrap gap-2.5">
           <Link href="/studio">
             <Button variant="secondary" size="sm">
               Build my ideal blueprint
             </Button>
           </Link>
           <Link href="/studio?tab=request">
-            <Button size="sm">
+            <Button size="sm" variant="chrome">
               Request custom design
-              <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
+              <ArrowRight className="h-4 w-4" strokeWidth={1.6} />
             </Button>
           </Link>
         </div>
       </section>
 
       {/* Holdings Table */}
-      <section className="rounded-2xl border border-border-subtle bg-bg-surface p-5 shadow-surface">
+      <section className="liquid-glass rounded-2xl p-6 shadow-surface">
         <h2 className="text-base font-semibold text-text-primary">What you hold</h2>
 
         {p.holdings.length === 0 ? (
@@ -1014,7 +1015,7 @@ function PortfolioContent() {
       </section>
 
       {/* Recent Trades + Journal Link */}
-      <section className="rounded-2xl border border-border-subtle bg-bg-surface p-5 shadow-surface">
+      <section className="liquid-glass rounded-2xl p-6 shadow-surface">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h2 className="text-base font-semibold text-text-primary">Recent completed trades</h2>
           <div className="flex gap-3 text-xs">

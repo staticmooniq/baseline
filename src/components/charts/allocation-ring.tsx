@@ -29,7 +29,7 @@ export function AllocationRing({ slices, title }: { slices: AllocationSlice[]; t
 
   return (
     <div
-      className="rounded-xl border border-border-subtle bg-bg-surface p-5 shadow-surface"
+      className="liquid-glass rounded-2xl p-6 shadow-surface"
       aria-label={title}
     >
       <h3 className="text-sm font-medium text-text-primary">{title}</h3>

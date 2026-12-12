@@ -34,9 +34,9 @@ export function TermTooltip({
               type="button"
               onClick={() => setOpen((prev) => !prev)}
               aria-label={`What does ${plainLabel} (${formalTerm}) mean?`}
-              className="inline-flex shrink-0 items-center gap-1 rounded-full border border-border-subtle bg-bg-subtle px-1.5 py-0.5 text-[11px] font-normal text-text-secondary transition-colors hover:border-border-strong hover:text-text-primary"
+              className="liquid-glass inline-flex shrink-0 items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-normal text-text-secondary transition-colors hover:text-text-primary"
             >
-              <HelpCircle className="h-3 w-3" strokeWidth={1.5} />
+              <HelpCircle className="h-3 w-3 text-accent" strokeWidth={1.6} />
               {!compact ? <span className="hidden sm:inline">What does this mean?</span> : null}
             </button>
           </Tooltip.Trigger>
@@ -44,14 +44,17 @@ export function TermTooltip({
         <Tooltip.Portal>
           <Tooltip.Content
             sideOffset={6}
-            className="glass-modal z-50 max-w-xs rounded-lg border border-border-strong p-3.5 text-xs shadow-floating"
+            className="glass-modal liquid-glass z-50 max-w-xs rounded-xl p-4 text-xs shadow-floating"
           >
             <div className="font-medium text-text-primary">
-              {plainLabel} <span className="font-normal text-text-muted">({formalTerm})</span>
+              {plainLabel}{" "}
+              <span className="font-mono text-[11px] font-normal text-text-muted">
+                ({formalTerm})
+              </span>
             </div>
             <p className="mt-1.5 leading-relaxed text-text-secondary">{explanation}</p>
             {example ? (
-              <p className="mt-2 rounded-md bg-bg-subtle/70 px-2.5 py-1.5 text-[11px] leading-relaxed text-text-secondary">
+              <p className="mt-2.5 rounded-lg border border-border-subtle bg-bg-subtle/60 px-2.5 py-2 text-[11px] leading-relaxed text-text-secondary">
                 Example: {example}
               </p>
             ) : null}

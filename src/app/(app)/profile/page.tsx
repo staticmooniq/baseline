@@ -75,8 +75,10 @@ export default function ProfilePage() {
     <div className="mx-auto max-w-3xl space-y-8">
       <div className="flex flex-wrap items-center justify-between gap-4 border-b border-border-subtle pb-6">
         <div>
-          <h1 className="text-2xl font-semibold text-text-primary">{user?.name}</h1>
-          <p className="mt-1 text-xs text-text-muted">
+          <h1 className="mt-2 text-3xl font-medium tracking-[-0.04em] text-text-primary">
+            {user?.name}
+          </h1>
+          <p className="mt-1 font-mono text-xs text-text-muted">
             {user?.email} ·{" "}
             {user?.profile?.skillLevel === "SOME_KNOWLEDGE" ? "Some knowledge" : "Beginner path"}
           </p>
@@ -84,7 +86,7 @@ export default function ProfilePage() {
 
         <div className="flex items-center gap-3">
           <Badge tone="accent">
-            <Flame className="h-3.5 w-3.5" strokeWidth={1.5} />
+            <Flame className="h-3.5 w-3.5" strokeWidth={1.6} />
             {user?.profile?.currentStreak ?? 0}-day streak
           </Badge>
           <Badge>{user?.profile?.xp ?? 0} XP</Badge>
@@ -92,7 +94,7 @@ export default function ProfilePage() {
       </div>
 
       {/* Earned Badges & Certificates */}
-      <section className="rounded-2xl border border-border-subtle bg-bg-surface p-5">
+      <section className="liquid-glass rounded-2xl p-6 shadow-surface">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2 text-sm font-semibold text-text-primary">
             <Award className="h-4 w-4 text-accent" strokeWidth={1.5} />
@@ -124,7 +126,7 @@ export default function ProfilePage() {
       {/* Public Profile Opt-In */}
       <form
         onSubmit={saveProfile}
-        className="space-y-4 rounded-2xl border border-border-subtle bg-bg-surface p-5 text-xs"
+        className="liquid-glass space-y-4 rounded-2xl p-6 text-xs shadow-surface"
       >
         <h2 className="text-sm font-semibold text-text-primary">Community visibility</h2>
         <label className="flex cursor-pointer items-center justify-between gap-4">
