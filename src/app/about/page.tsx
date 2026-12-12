@@ -95,7 +95,7 @@ export default function AboutPage() {
       <ScrollProgressBar ariaLabel="About page scroll progress" />
       <header className="glass-surface sticky top-0 z-30 border-b border-border-subtle">
         <div className="mx-auto flex h-16 max-w-4xl items-center justify-between px-4 sm:px-6">
-          <Link href="/" className="text-sm font-semibold tracking-tight text-text-primary">
+          <Link href="/dashboard" className="text-sm font-semibold tracking-tight text-text-primary">
             {BRAND.name}
           </Link>
           <div className="flex items-center gap-4 text-xs">
