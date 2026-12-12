@@ -120,6 +120,9 @@ interface RecommendationsResponse {
 export default function LearnPage() {
   const queryClient = useQueryClient();
   const [tab, setTab] = useState<"courses" | "glossary">("courses");
+  const [levelFilter, setLevelFilter] = useState<"all" | "basic" | "intermediate" | "advanced">(
+    "basic"
+  );
   const [librarySearch, setLibrarySearch] = useState("");
   const [debouncedSearch, setDebouncedSearch] = useState("");
   const [glossarySearch, setGlossarySearch] = useState("");
@@ -509,19 +512,41 @@ export default function LearnPage() {
             </section>
           ) : null}
 
-          {/* Full 12-Track Library */}
+          {/* Full 12-Track Library grouped by 3 Levels */}
           <section className="space-y-4">
-            <div className="flex flex-wrap items-baseline justify-between gap-2">
+            <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
                 <h2 className="text-lg font-medium tracking-tight text-text-primary">
                   Learning tracks
                 </h2>
                 <p className="text-xs text-text-secondary">
-                  Small 3 to 5 minute lessons, arranged from everyday money habits to building a
-                  portfolio.
+                  Organized into Basic, Intermediate, and Advanced so you always know where to
+                  start.
                 </p>
               </div>
-              <Badge>12 tracks</Badge>
+              <div className="flex flex-wrap gap-1 rounded-xl border border-border-subtle bg-bg-elevated p-1 text-xs">
+                {(
+                  [
+                    { id: "basic", label: "1. Basic (Start here)" },
+                    { id: "intermediate", label: "2. Intermediate" },
+                    { id: "advanced", label: "3. Advanced" },
+                    { id: "all", label: "All (12)" },
+                  ] as const
+                ).map((lvl) => (
+                  <button
+                    key={lvl.id}
+                    type="button"
+                    onClick={() => setLevelFilter(lvl.id)}
+                    className={`rounded-lg px-3 py-1.5 font-medium transition-colors ${
+                      levelFilter === lvl.id
+                        ? "bg-accent text-accent-contrast"
+                        : "text-text-secondary hover:text-text-primary"
+                    }`}
+                  >
+                    {lvl.label}
+                  </button>
+                ))}
+              </div>
             </div>
 
             {tracksQuery.isLoading ? (
@@ -540,7 +565,25 @@ export default function LearnPage() {
               </div>
             ) : (
               <div className="liquid-glass divide-y divide-border-subtle rounded-2xl">
-                {(tracksQuery.data?.tracks ?? []).map((track, idx) => (
+                {(tracksQuery.data?.tracks ?? [])
+                  .filter((track) => {
+                    if (levelFilter === "all") return true;
+                    const basicSlugs = new Set([
+                      "money-basics",
+                      "banking-and-insurance",
+                      "markets-101",
+                    ]);
+                    const interSlugs = new Set([
+                      "reading-companies",
+                      "reading-charts",
+                      "building-portfolios",
+                      "trading-practice",
+                    ]);
+                    if (levelFilter === "basic") return basicSlugs.has(track.slug);
+                    if (levelFilter === "intermediate") return interSlugs.has(track.slug);
+                    return !basicSlugs.has(track.slug) && !interSlugs.has(track.slug);
+                  })
+                  .map((track, idx) => (
                   <div
                     key={track.id}
                     className="p-5 transition-colors hover:bg-bg-elevated/35 sm:p-6"

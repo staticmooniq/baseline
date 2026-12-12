@@ -162,6 +162,11 @@ export default function DashboardPage() {
     }).format(val);
 
   const isPositiveTotal = port ? Number(port.totalPnlMinor) >= 0 : true;
+  const totalLessons = liveCourses.reduce((acc, c) => acc + c.lessonCount, 0);
+  const totalDone = liveCourses.reduce((acc, c) => acc + c.completedLessonCount, 0);
+  const overallPct = totalLessons > 0 ? Math.round((totalDone / totalLessons) * 100) : 0;
+  const currentLevelLabel =
+    overallPct >= 75 ? "Advanced" : overallPct >= 35 ? "Intermediate" : "Basic";
 
   return (
     <div className="space-y-10">
@@ -188,6 +193,30 @@ export default function DashboardPage() {
         <Disclaimer />
       </FadeSlide>
 
+      {/* Overall Curriculum Progress Bar */}
+      {totalLessons > 0 ? (
+        <FadeSlide
+          delay={0.02}
+          className="liquid-glass rounded-2xl p-5 shadow-surface sm:px-7"
+        >
+          <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+            <div className="flex items-center gap-2.5">
+              <Badge tone="accent">{currentLevelLabel} level</Badge>
+              <span className="font-medium text-text-primary">Overall learning progress</span>
+            </div>
+            <span className="font-mono text-[11px] tabular-nums text-text-muted">
+              {totalDone} / {totalLessons} lessons ({overallPct}%)
+            </span>
+          </div>
+          <div className="mt-2.5 h-2 w-full overflow-hidden rounded-full bg-bg-subtle">
+            <div
+              className="h-full rounded-full bg-accent transition-all duration-slow"
+              style={{ width: `${overallPct}%` }}
+            />
+          </div>
+        </FadeSlide>
+      ) : null}
+
       {/* Primary Split Studio Focus */}
       <div className="grid gap-8 lg:grid-cols-[1.15fr_1fr]">
         {/* Next Step in Learning */}
@@ -211,6 +240,16 @@ export default function DashboardPage() {
 
             {recommendedCourse ? (
               <div className="mt-5">
+                <div className="mb-2 inline-flex items-center gap-2 rounded-full border border-border-subtle bg-bg-elevated px-3 py-1 font-mono text-[11px] text-accent">
+                  <span>
+                    Next: Lesson{" "}
+                    {Math.min(
+                      recommendedCourse.lessonCount,
+                      recommendedCourse.completedLessonCount + 1
+                    )}{" "}
+                    of {recommendedCourse.lessonCount}
+                  </span>
+                </div>
                 <h2 className="text-2xl font-medium tracking-tight text-text-primary">
                   {recommendedCourse.title}
                 </h2>
