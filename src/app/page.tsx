@@ -270,7 +270,7 @@ export default function LandingPage() {
       </header>
 
       {/* Signature First-Screen Hero — Live Sub-Pixel Smooth Candles v2 */}
-      <section className="relative -mt-[60px] flex min-h-[100dvh] flex-col justify-between overflow-hidden border-b border-border-subtle pt-24">
+      <section className="relative -mt-[60px] flex min-h-[100dvh] flex-col justify-center overflow-hidden border-b border-border-subtle pt-16 sm:pt-20">
         <div className="pointer-events-none absolute inset-0">
           <div
             aria-hidden="true"
@@ -288,11 +288,8 @@ export default function LandingPage() {
           />
         </div>
 
-        {/* Top breathing negative space */}
-        <div className="h-8 sm:h-16" aria-hidden="true" />
-
-        {/* Lower-centered editorial stack */}
-        <div className="relative z-10 mx-auto flex w-full max-w-4xl flex-col items-center px-4 pb-16 text-center sm:px-6 sm:pb-24">
+        {/* Centered-upper editorial stack */}
+        <div className="relative z-10 mx-auto flex w-full max-w-4xl flex-col items-center px-4 pb-24 text-center sm:px-6 sm:pb-32">
 
           <h1 className="text-[2.6rem] font-medium leading-[1.02] tracking-[-0.045em] text-text-primary sm:text-6xl lg:text-[4.65rem]">
             <span className="hero-mask-line">
