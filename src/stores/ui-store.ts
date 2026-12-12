@@ -15,6 +15,8 @@ interface UiState {
   setTheme: (theme: ThemeMode) => void;
   accent: AccentPreset;
   setAccent: (accent: AccentPreset) => void;
+  smoothMotion: boolean;
+  setSmoothMotion: (enabled: boolean) => void;
   tutorOpen: boolean;
   setTutorOpen: (open: boolean) => void;
   tutorContext: TutorPageContext;
@@ -28,6 +30,8 @@ export const useUiStore = create<UiState>((set) => ({
   setTheme: (theme) => set({ theme }),
   accent: "emerald",
   setAccent: (accent) => set({ accent }),
+  smoothMotion: true,
+  setSmoothMotion: (smoothMotion) => set({ smoothMotion }),
   tutorOpen: false,
   setTutorOpen: (tutorOpen) => set({ tutorOpen }),
   tutorContext: {},

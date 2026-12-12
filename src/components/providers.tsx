@@ -23,6 +23,8 @@ export function Providers({ children }: { children: React.ReactNode }) {
   const setTheme = useUiStore((s) => s.setTheme);
   const accent = useUiStore((s) => s.accent);
   const setAccent = useUiStore((s) => s.setAccent);
+  const smoothMotion = useUiStore((s) => s.smoothMotion);
+  const setSmoothMotion = useUiStore((s) => s.setSmoothMotion);
 
   // Sync theme & accent attributes on <html> and restore saved preferences
   useEffect(() => {
@@ -40,7 +42,12 @@ export function Providers({ children }: { children: React.ReactNode }) {
     ) {
       setAccent(savedAccent);
     }
-  }, [setTheme, setAccent]);
+    const savedMotion = window.localStorage.getItem("idkstock_smooth_motion");
+    const cookieOff = document.cookie.includes("idkstock_smooth_motion=0");
+    if (savedMotion === "0" || cookieOff) {
+      setSmoothMotion(false);
+    }
+  }, [setTheme, setAccent, setSmoothMotion]);
 
   useEffect(() => {
     document.documentElement.setAttribute("data-theme", theme);
@@ -51,6 +58,13 @@ export function Providers({ children }: { children: React.ReactNode }) {
     document.documentElement.setAttribute("data-accent", accent);
     window.localStorage.setItem("idkstock_accent", accent);
   }, [accent]);
+
+  useEffect(() => {
+    const val = smoothMotion ? "1" : "0";
+    window.localStorage.setItem("idkstock_smooth_motion", val);
+    document.cookie = `idkstock_smooth_motion=${val}; path=/; max-age=31536000; SameSite=Lax`;
+    document.documentElement.setAttribute("data-low-power", smoothMotion ? "false" : "true");
+  }, [smoothMotion]);
 
   // Low-end device blur graceful fallback + lightweight PWA offline shell
   useEffect(() => {
@@ -72,9 +86,11 @@ export function Providers({ children }: { children: React.ReactNode }) {
     }
   }, []);
 
-  // Buttery, balanced smooth scrolling (respects prefers-reduced-motion)
+  // Buttery, balanced smooth scrolling (respects Smooth Motion toggle + prefers-reduced-motion)
   useEffect(() => {
-    if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
+    if (!smoothMotion || window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) {
+      return;
+    }
     const lenis = new Lenis({
       lerp: 0.09,
       smoothWheel: true,
@@ -90,7 +106,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
       cancelAnimationFrame(rafId);
       lenis.destroy();
     };
-  }, []);
+  }, [smoothMotion]);
 
   return (
     <QueryClientProvider client={queryClient}>

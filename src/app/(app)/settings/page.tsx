@@ -16,6 +16,8 @@ export default function SettingsPage() {
   const queryClient = useQueryClient();
   const theme = useUiStore((s) => s.theme);
   const setTheme = useUiStore((s) => s.setTheme);
+  const smoothMotion = useUiStore((s) => s.smoothMotion);
+  const setSmoothMotion = useUiStore((s) => s.setSmoothMotion);
   const setTourOpen = useUiStore((s) => s.setTourOpen);
 
   const [resetOpen, setResetOpen] = useState(false);
@@ -123,6 +125,34 @@ export default function SettingsPage() {
               </button>
             ))}
           </div>
+        </div>
+
+        <div className="flex items-center justify-between gap-4 border-t border-border-subtle pt-4">
+          <div>
+            <h2 className="text-sm font-medium text-text-primary">Smooth motion</h2>
+            <p className="text-xs text-text-secondary">
+              Buttery smooth scrolling and subtle glass effects. Turn off for standard scrolling on
+              older devices.
+            </p>
+          </div>
+          <button
+            type="button"
+            role="switch"
+            aria-checked={smoothMotion}
+            aria-label="Toggle smooth motion"
+            onClick={() => setSmoothMotion(!smoothMotion)}
+            className={`relative inline-flex h-7 w-12 shrink-0 cursor-pointer items-center rounded-full p-0.5 transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400/60 ${
+              smoothMotion
+                ? "bg-emerald-500 shadow-[0_0_12px_rgba(16,185,129,0.35)]"
+                : "border border-border-strong bg-bg-elevated"
+            }`}
+          >
+            <span
+              className={`pointer-events-none inline-block h-6 w-6 rounded-full bg-white shadow-sm transition-transform duration-200 ${
+                smoothMotion ? "translate-x-5" : "translate-x-0"
+              }`}
+            />
+          </button>
         </div>
 
         <div className="flex items-center justify-between gap-4 border-t border-border-subtle pt-4">
